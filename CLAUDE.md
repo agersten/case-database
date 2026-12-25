@@ -77,6 +77,7 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 | Clicking outside closes the case, Backup and sharing, and Add case boxes, but not the edit windows | A stray click shouldn't lose edits. Add case asks first if anything is typed |
 | Import adds rather than replaces | Importing can't wipe out existing cases |
 | CSV cells starting with `=`, `+`, `-` or `@` get a leading apostrophe | Stops spreadsheets from running them as formulas; removed again on import |
+| Dark mode backgrounds are near-black neutral gray (`--bg` `#0c0c0c`, `--surface` `#191919`) | The owner chose this over the earlier purple tint, a lighter charcoal, true black, blue slate and soft gray |
 | Sample organs are plain ("Lung", not "Left upper lobe") | The owner uses this category for the organ, without laterality |
 
 ## Tried, and not kept
