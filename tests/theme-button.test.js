@@ -7,7 +7,7 @@ const check=async(page,mode)=>{const dark=mode==='dark';
   assert.equal(await page.isVisible('#themeBtn .sun'),dark);assert.equal(await page.isVisible('#themeBtn .moon'),!dark);
   for(const a of ['title','aria-label'])assert.equal(await page.getAttribute('#themeBtn',a),dark?'Light mode':'Dark mode');
   assert.equal((await page.textContent('#themeBtn')).trim(),'')};
-const layout=async()=>{const [t,s,d]=await p.evaluate(()=>['#themeBtn','#saveBtn','#dataBtn'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return {l:r.left,r:r.right,y:r.top,h:r.height}}));
+const layout=async()=>{const [t,s,d]=await p.evaluate(()=>['#themeBtn','#saveBtn','#importBtn'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return {l:r.left,r:r.right,y:r.top,h:r.height}}));
   assert.equal(s.l-t.r,d.l-s.r,'equal gaps');assert.equal(t.h,s.h,'same height');assert.equal(t.y,s.y,'lined up')};
 for(const mode of ['light','dark']){await check(p,mode);await layout();if(shots)await p.screenshot({path:OUT+'/theme-'+mode+'.png',clip:{x:0,y:0,width:1280,height:100}});if(mode==='light'){await p.click('#themeBtn');await p.mouse.move(2,690)}}
 await p.setViewportSize({width:340,height:700});await layout();await p.setViewportSize({width:1280,height:700});

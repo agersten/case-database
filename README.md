@@ -36,7 +36,7 @@ A searchable collection of pathology cases that can quickly be filtered, sorted,
 **Your cases are stored in your browser, not in the app file.** They exist only in that browser on that computer, and clearing its browsing data erases them.
 
 - **Save backups regularly.** Click the floppy disk button at the top, or open **Backup and sharing**.
-- **To restore a backup or move to another computer,** save a backup, and then import the backup file on the **Backup and sharing** menu. Importing adds to the cases already there and doesn't remove any.
+- **To restore a backup or move to another computer,** save a backup, and then import the backup file with the import button at the top (an arrow going into a file) or on the **Backup and sharing** menu. Importing adds to the cases already there and doesn't remove any.
 
 ## Privacy
 
