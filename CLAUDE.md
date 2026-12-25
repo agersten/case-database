@@ -26,6 +26,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 - **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
 - **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
 - **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup. "Save these as CSV" in the filter bar exports only what is on screen.
+- The bottom of Backup and sharing shows "Case Database Version ..." and "Created by Adam Gersten". View-only copies don't have that box, so they don't show it.
 - Light and dark mode (a moon or sun button in the header, showing what a click switches to), colored organ system labels, and a blue microscope beside the title and on the browser tab.
 
 ## How it's built
@@ -122,7 +123,9 @@ Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac co
 
 ## Version numbers
 
-`.github/workflows/release.yml` makes a GitHub release each time a change to `case-database.html` reaches `main`, adding one to the last number (v0.30, v0.31, ...) and attaching the app file. For a bigger jump, such as v1.0, the owner makes that release by hand and the next one carries on from it. The app itself does not show its version.
+**Raise `VERSION` (near the top of the script in `case-database.html`) with every change to the app**, normally by 0.01 (0.31, 0.32, ...), or to whatever number the owner asks for. It shows at the bottom of Backup and sharing.
+
+When a change to `case-database.html` reaches `main`, `.github/workflows/release.yml` reads `VERSION`, makes a GitHub release with that number and attaches the app file. If the number was already released it stops with an error. Numbers only go from the app to GitHub, so don't renumber releases by hand there.
 
 ## Known problems
 
