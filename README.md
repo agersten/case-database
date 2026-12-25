@@ -24,7 +24,7 @@ A searchable collection of good example pathology cases, organized by diagnosis.
 - **Step through** cases in large, readable text with the arrow keys.
 - **Edit or delete** several cases together, with Undo.
 - **Share** a view-only copy that others can search but not edit, with or without case numbers and comments.
-- **Import and export** backups and CSV spreadsheets.
+- **Import and export** backups and CSV spreadsheets, including of filtered and sorted lists.
 - **Switch** between light and dark mode.
 
 ## Keeping your cases safe
