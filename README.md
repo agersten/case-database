@@ -36,14 +36,14 @@ A searchable collection of pathology cases that can quickly be filtered, sorted,
 **Your cases are stored in your browser, not in the app file.** They exist only in that browser on that computer, and clearing its browsing data erases them.
 
 - **Save backups regularly.** Click the floppy disk button at the top, or open **Backup and sharing**.
-- **To restore a backup or move to another computer,** save a backup, and then import the backup on the Backup and sharing menu. Importing adds to the cases already there and doesn't remove any.
+- **To restore a backup or move to another computer,** save a backup, and then import the backup file on the **Backup and sharing** menu. Importing adds to the cases already there and doesn't remove any.
 
 ## Privacy
 
 - The app doesn't send your cases anywhere. It is built to block contact with any server.
 - Nothing is encrypted. Anyone who can use your browser profile, or open a backup, can read your cases.
 - Case numbers can count as patient identifiers. Keep backups, CSV files and view-only copies in an approved location. Leaving case numbers and comments out of a view-only copy does not remove identifying details typed into other boxes.
-- **Never add real case data to this repository,** including in screenshots, tests or issues.
+- **Never add real case data to this Github repository,** including in screenshots, tests or issues.
 
 ## Updating to a new version
 
