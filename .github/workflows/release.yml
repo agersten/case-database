@@ -1,7 +1,7 @@
-# Makes a new numbered release whenever a change to the app reaches main.
-# It adds one to the last number: v0.30, v0.31, v0.32 ...
-# To jump to a bigger number, such as v1.0, make that release by hand on
-# GitHub. The next automatic one carries on from it (v1.1).
+# Makes a new release whenever a change to the app reaches main.
+# The number comes from the VERSION line in case-database.html, so the app and
+# GitHub always agree. If that number was already released, this stops with an
+# error: raise VERSION in the app and merge again.
 name: Release
 
 on:
@@ -26,9 +26,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(git tag --list 'v*' | grep -E '^v[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
-          next="${last%.*}.$(( 10#${last##*.} + 1 ))"
-          git log --no-merges --format='- %s' "$last..$GITHUB_SHA" -- case-database.html > "$RUNNER_TEMP/notes.md"
+          version=$(sed -nE "s/^const VERSION = '([0-9]+\.[0-9]+)';.*/\1/p" case-database.html)
+          if [ -z "$version" ]; then echo "::error::No VERSION number found in case-database.html"; exit 1; fi
+          next="v$version"
+          if git rev-parse -q --verify "refs/tags/$next" > /dev/null; then
+            echo "::error::$next was already released. Raise VERSION in case-database.html and merge again."; exit 1
+          fi
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2> /dev/null || true)
+          git log --no-merges --format='- %s' "${last:+$last..}$GITHUB_SHA" -- case-database.html > "$RUNNER_TEMP/notes.md"
           gh release create "$next" case-database.html \
             --target "$GITHUB_SHA" --title "$next" --latest \
             --notes-file "$RUNNER_TEMP/notes.md"

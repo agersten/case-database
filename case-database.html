@@ -109,6 +109,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tag button{background:none;border:0;cursor:pointer;padding:0 5px;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.check{display:flex;gap:8px;align-items:center}
 dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:24px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.about{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}.about b{color:var(--ink);font-weight:600}
 dialog::backdrop{background:#120e1e99}[data-theme=dark] dialog::backdrop{background:#050505a5}
 dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0 0 22px}dt{color:var(--muted)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .job{border-top:1px solid var(--line);padding:16px 0}.job h3{margin:0;font-size:15px}.job p{margin:2px 0 10px;color:var(--muted)}
@@ -161,6 +162,8 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 <script>
 'use strict';
 const SHELL = '<!doctype html>\n' + document.documentElement.outerHTML; // must run first: used to make view-only copies
+
+const VERSION = '0.31'; // raise this with every change to the app; GitHub reads it to number the release
 
 /* ============================== CATEGORIES ==============================
    To add a category, add a line here. Existing cases are kept as they are.
@@ -738,7 +741,8 @@ function dataDialog() {
     job('Import', 'Choose a backup file, or a CSV with at least “Case number” and “Diagnosis” columns. Imported cases are added to the ones already here.', file),
     job('Spreadsheet', 'Saves every case as a CSV that opens in Excel. To save only some, search or filter first, then click “Save these as CSV” above the list.', h('button', {class:'btn', onclick:() => { download(`case-database-${stamp()}.csv`, toCSV(), 'text/csv'); }}, 'Save CSV')),
     job('Sample cases', '30 made-up cases for trying out the views.', hasSample ? h('button', {class:'btn', onclick:() => { if (commit(s => { s.cases = s.cases.filter(c => !c.sample); }, 0)) { dataDialog(); toast('Sample cases removed.'); } }}, 'Remove sample cases') : h('button', {class:'btn', onclick:() => { loadSamples(); dataDialog(); }}, 'Load sample cases')),
-    h('div', {class:'actions'}, closeBtn()));
+    h('div', {class:'actions'}, closeBtn()),
+    h('div', {class:'about'}, h('div', {}, h('b', {}, 'Case Database'), ' Version ' + VERSION), h('div', {}, 'Created by Adam Gersten')));
   dlg.className = 'backup';
 }
 const toastEl = $('#toast'); let toastTimer;
