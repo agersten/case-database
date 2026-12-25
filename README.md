@@ -17,7 +17,7 @@ A searchable collection of pathology cases that can quickly be filtered, sorted,
 1. Download `case-database.html` from the [latest release](https://github.com/agersten/case-database/releases/latest).
 2. Put it in a folder where it can stay. Moving or renaming it later can make your saved cases seem to disappear.
 3. Double-click it to open it in Chrome or Edge.
-4. Click **Add case**, or load the 30 made-up sample cases to look around first. You can remove them in one click.
+4. Click **Add case**, import a CSV file or backup, or load the 30 made-up sample cases to look around first. You can remove them in one click.
 
 ## What you can do
 
