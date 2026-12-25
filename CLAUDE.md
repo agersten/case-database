@@ -25,6 +25,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 - **Case screen:** large text, with previous/next arrows (and arrow keys) that follow the current filter and sort order.
 - **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
 - **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
+- **Empty screen:** "No cases yet" has Add case, Import and Load sample cases, all solid blue. Import opens the same file chooser as Backup and sharing, but goes straight to the cases afterward.
 - **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup. "Save these as CSV" in the filter bar exports only what is on screen.
 - The bottom of Backup and sharing shows "Case Database Version ..." and "Created by Adam Gersten". View-only copies don't have that box, so they don't show it.
 - Light and dark mode (a moon or sun button in the header, showing what a click switches to), colored organ system labels, and a blue microscope beside the title and on the browser tab.
@@ -145,7 +146,6 @@ When a change to `case-database.html` reaches `main`, `.github/workflows/release
 
 Offered or discussed, none approved:
 
-- An Import button on the empty "No cases yet" screen
 - Closing the Add case box after each save
 - Brighter, more distinct organ system colors in dark mode
 - Quiz mode that hides the diagnosis, for teaching

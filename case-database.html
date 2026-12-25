@@ -424,8 +424,8 @@ function render() {
   FILTERS.forEach(fillMenu);
   $('#selectBtn').hidden = viewer || !!pick || view !== 'table'; $('#pickBar').hidden = !pick || none;
   if (none) return void $('#results').replaceChildren(h('div', {class:'empty'}, h('h2', {}, 'No cases yet'),
-    h('p', {}, viewer ? 'This copy was made from an empty database.' : 'Add your first case, import from backup file or CSV, or load 30 made-up ones to see how the views work. You can remove them in one click. More details in Backup and sharing menu.'),
-    !viewer && h('div', {class:'actions', style:'justify-content:center'}, h('button', {class:'btn primary', onclick:addCase}, 'Add case'), h('button', {class:'btn', onclick:loadSamples}, 'Load sample cases'))));
+    h('p', {}, viewer ? 'This copy was made from an empty database.' : 'Add your first case, import from backup file or CSV, or load 30 made-up sample cases to see how the views work. You can remove them in one click. More details in Backup and sharing menu.'),
+    !viewer && h('div', {class:'actions', style:'justify-content:center'}, h('button', {class:'btn primary', onclick:addCase}, 'Add case'), h('button', {class:'btn primary', onclick:() => importPicker(false).click()}, 'Import'), h('button', {class:'btn primary', onclick:loadSamples}, 'Load sample cases'))));
   const list = shown = matches();
   $('#csvBtn').hidden = viewer || !!pick || !active() || !list.length;
   $('#count').textContent = active() ? `${list.length} of ${plural(state.cases.length, 'case')}` : plural(state.cases.length, 'case');
@@ -731,7 +731,7 @@ function remove(c) {
 }
 function dataDialog() {
   const job = (title, note, ...kids) => h('div', {class:'job'}, h('h3', {}, title), h('p', {}, note), kids);
-  const file = h('input', {type:'file', accept:'.json,.csv', 'aria-label':'Backup or CSV file to import', onchange:e => importFile(e.target.files[0])});
+  const file = importPicker(true);
   const incl = k => h('input', {type:'checkbox', checked:true, id:'inc-' + k});
   const num = incl('caseNumber'), com = incl('comments'), hasSample = state.cases.some(c => c.sample);
   openDlg(h('h2', {}, 'Backup and sharing'),
@@ -796,7 +796,9 @@ function parseCSV(s) {
   if (cur || row.length) { row.push(cur); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim()));
 }
-async function importFile(file) {
+// menuAfter: show Backup and sharing again when done (the empty screen goes straight to the cases instead)
+const importPicker = menuAfter => h('input', {type:'file', accept:'.json,.csv', 'aria-label':'Backup or CSV file to import', onchange:e => importFile(e.target.files[0], menuAfter)});
+async function importFile(file, menuAfter) {
   if (!file) return;
   let incoming, skipped = 0, ignored = [];
   try {
@@ -830,7 +832,7 @@ async function importFile(file) {
     s.unsaved += added + updated;
   }, 0);
   if (!ok) return;
-  dataDialog();
+  if (menuAfter) dataDialog();
   toast([`${added} added`, updated && `${updated} updated`, same && `${same} already here`, skipped && `${skipped} skipped (no case number or diagnosis)`, ignored.length && `columns not imported: ${ignored.join(', ')}`].filter(Boolean).join(', ') + '.');
 }
 function loadSamples() {
