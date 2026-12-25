@@ -1,6 +1,6 @@
 # Case Database
 
-A searchable collection of pathology cases that can quickly be filtered, sorted, and organized in different ways with easy CSV exports. It is a single file that opens in your web browser but is not online so real accession numbers can be used for easy copy/paste into EMR or digital image viewing software. There is nothing to install and no account.
+A searchable pathology case information viewer that can quickly be filtered, sorted, and organized in different ways with easy CSV exports. It is a single file that opens in your web browser but is not online so real accession numbers can be used for easy copy/paste into EMR or digital image viewing software. There is nothing to install and no account.
 
 **Light mode**
 
