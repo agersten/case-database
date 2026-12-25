@@ -19,7 +19,7 @@ A searchable collection of pathology cases that can quickly be filtered, sorted,
 ## What you can do
 
 - **Record** the case number, diagnosis, organ system, organ, specimen type, stains and IHC, molecular findings and comments.
-- **Browse** cases in a sortable table or grouped by diagnosis.
+- **Browse** cases in a sortable table or grouped by diagnosis and organ system.
 - **Find** cases by searching everything at once, or by combining filters.
 - **Step through** cases in large, readable text with the arrow keys.
 - **Edit or delete** several cases together, with Undo.
