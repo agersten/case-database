@@ -29,7 +29,7 @@ await p.screenshot({path:S+'/table.png'});
 // edit, delete, undo
 await x.grantPermissions(['clipboard-read','clipboard-write']);const clip=()=>p.evaluate(()=>navigator.clipboard.readText());
 const row=p.locator('tr',{hasText:'S26-2'});await row.locator('.slide').click();assert(await p.isVisible('#dlg'));await p.keyboard.press('Escape');
-const th=()=>p.evaluate(()=>document.documentElement.dataset.theme);assert.equal(await th(),'light');await p.click('#themeBtn');assert.equal(await th(),'dark');await p.reload();assert.equal(await th(),'dark');assert.equal(await p.textContent('#themeBtn'),'Light mode');await p.click('#themeBtn');assert.equal(await th(),'light');
+const th=()=>p.evaluate(()=>document.documentElement.dataset.theme);assert.equal(await th(),'light');await p.click('#themeBtn');assert.equal(await th(),'dark');await p.reload();assert.equal(await th(),'dark');assert.equal(await p.getAttribute('#themeBtn','aria-label'),'Light mode');await p.click('#themeBtn');assert.equal(await th(),'light');
 await p.locator('tr',{hasText:'SAMPLE-05'}).locator('.copy').click();assert.equal(await clip(),'SAMPLE-05');assert.match(await T(),/Copied SAMPLE-05/);assert(!await p.isVisible('#dlg'));
 await p.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject()});await row.locator('.copy').click();await p.waitForSelector('#toast:has-text("Copied S26-2")');assert.equal(await clip(),'S26-2');
 await nav('browse');const dx=()=>p.locator('.dx').count();const full=await dx();

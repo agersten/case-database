@@ -26,7 +26,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 - **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
 - **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
 - **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup. "Save these as CSV" in the filter bar exports only what is on screen.
-- Light and dark mode, colored organ system labels, and a blue microscope beside the title and on the browser tab.
+- Light and dark mode (a moon or sun button in the header, showing what a click switches to), colored organ system labels, and a blue microscope beside the title and on the browser tab.
 
 ## How it's built
 
@@ -126,7 +126,7 @@ Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac co
 - View-only copies are snapshots and don't update.
 - Entries such as `t(14;18)` that were split by an early version stay split until edited by hand.
 - In dark mode, the Skin, Bone and soft tissue, and Gastrointestinal labels look alike. The names are still readable.
-- The browser tab icon follows the computer's or browser's dark setting, not the app's Dark mode button.
+- The browser tab icon follows the computer's or browser's dark setting, not the app's moon/sun button.
 - At about 1280 pixels wide the header is nearly full. Check that it stays on one line when adding anything to it.
 - A few automated checks fail now and then: `everything` (damaged browser data, or importing after storage is cleared) and `none-selected`. They passed when repeated, and older versions did the same. The likely cause is that these checks write straight to browser storage, but this was not proven. Run a failed check again before assuming the app is broken. `never-loses-cases` has never lost a case.
 
