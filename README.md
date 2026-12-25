@@ -1,6 +1,6 @@
 # Case Database
 
-A searchable collection of good example pathology cases, organized by diagnosis. It is a single file that opens in your web browser. There is nothing to install and no account, and it works offline.
+A searchable collection of pathology cases that can quickly be filtered, sorted, and organized in different ways with easy CSV exports. It is a single file that opens in your web browser. There is nothing to install and no account, and it works offline.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/table-dark.png">
