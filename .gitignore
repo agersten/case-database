@@ -1,0 +1,12 @@
+# Case data must never be saved here
+case-database-*.json
+case-database-*.csv
+case-database-*.html
+case-index-*.json
+case-index-*.csv
+case-index-*.html
+*.csv
+
+# Made by the tests
+tests/.out/
+node_modules/

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy stops the page from contacting any server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Case Index</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f8;--surface:#fff;--ink:#221d33;--muted:#655f78;--line:#dcd8e4;--accent:#2f73d0;--on:#fff;--hl:#dfebfc;--tint:#efecf7;--bad:#a3203c;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+html[data-theme=dark]{color-scheme:dark;--bg:#16131f;--surface:#1f1b2b;--ink:#ece9f4;--muted:#aaa3be;--line:#3a344d;--accent:#6ba6f5;--on:#0d1a2e;--hl:#1c3354;--tint:#2b2540;--bad:#ff9bab}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html:not([data-ready]) :is(main,nav,#ownerBtns){visibility:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header,main{max-width:1240px;margin:0 auto;padding-inline:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:18px 0}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+nav{display:flex;gap:4px;margin-right:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted)}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+#backupNote{color:var(--muted);font-size:13px}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.pair{display:flex;gap:8px}.btn.icon{padding:7px 10px;display:flex;align-items:center}
+.btn.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.btn.danger{color:var(--bad)}
+main{padding-block:20px 60px}
+#tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input:not([type=checkbox]):not([type=file]),select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+#tools #q{flex:1 1 280px;width:auto}#tools select{flex:0 1 170px;width:auto}
+#status{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:13px;min-height:28px;margin-bottom:6px}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1000px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
+th{padding:0;white-space:nowrap;font-size:13px}
+th button{background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--muted);font-weight:600;width:100%;text-align:left}
+th[aria-sort] button{color:var(--ink)}
+td{overflow-wrap:break-word;max-width:240px}td.diagnosis{font-weight:600;min-width:170px}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#selectBtn{margin-left:auto}
+/* While a search or filter is on, this bar turns blue and stays in view */
+#stick{position:sticky;top:0;z-index:2;background:var(--bg)}
+#status.filtered{background:var(--hl);border:1px solid var(--accent);border-radius:8px;color:var(--ink);font-size:15px;padding:8px 12px;margin-bottom:10px;flex-wrap:wrap;gap:8px 12px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:320px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:2px 6px 2px 12px;font-size:14px;cursor:pointer}
+.chip:hover{background:var(--hl)}.chip span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip span+span{font-size:17px;line-height:1}
+#tools .on{background:var(--hl);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);font-weight:600}
+#pickBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+#pickBar span{margin-right:auto}#pickBar b{font-variant-numeric:tabular-nums}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+th.box,td.box{width:40px;padding:10px 0 10px 12px;line-height:0}td.box input{margin-top:4px}
+tr.picked{background:var(--tint)}
+.effect{grid-column:1/-1;margin:0;padding:10px 12px;background:var(--tint);border-radius:6px;min-height:43px}
+/* Case numbers look like a slide label with a painted end */
+.slide{font:13px/1.4 var(--mono);background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--accent);border-radius:3px;padding:3px 8px;white-space:nowrap;cursor:pointer;display:inline-block}
+.slide:hover{border-color:var(--accent)}
+.num{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.copy{background:none;border:0;border-radius:4px;padding:4px;cursor:pointer;color:var(--muted);line-height:0}
+.copy:hover{color:var(--ink);background:var(--tint)}
+.copy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+.organ{margin:0 0 28px}.organ h2{font-size:17px;margin:0;border-bottom:2px solid var(--ink)}
+.organ.closed{margin-bottom:10px}
+.organ h2 button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;font-weight:inherit;text-align:left;cursor:pointer}
+.organ h2 button:hover{background:var(--tint)}.organ h2 .count{margin-left:auto}
+.organ h2 svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(90deg)}.closed h2 svg{transform:none}
+.count{color:var(--muted);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.dx{display:grid;grid-template-columns:minmax(200px,2fr) 3fr;gap:8px 20px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dx h3{font-size:15px;font-weight:600;margin:0;overflow-wrap:anywhere}.labels{display:flex;flex-wrap:wrap;gap:6px;align-items:start}
+.empty{padding:48px 20px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.empty p{color:var(--muted);margin:4px auto 18px;max-width:52ch}.empty h2{font-size:18px;margin:0}
+#add{max-width:760px}#add h2,dialog h2{font-size:19px;margin:0 0 14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{min-width:0}.f.wide,.actions{grid-column:1/-1}.f label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.f small{color:var(--muted);display:block;margin-top:3px}.f .err{color:var(--bad)}
+.f .req{color:var(--muted);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.tags:empty{display:none}
+.tag{background:var(--tint);border-radius:4px;padding:2px 4px 2px 8px;font-size:14px;overflow-wrap:anywhere}
+.tag button{background:none;border:0;cursor:pointer;padding:0 5px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.check{display:flex;gap:8px;align-items:center}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:24px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#120e1e99}
+dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0 0 22px}dt{color:var(--muted)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.job{border-top:1px solid var(--line);padding:16px 0}.job h3{margin:0;font-size:15px}.job p{margin:2px 0 10px;color:var(--muted)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:16px;max-width:calc(100vw - 24px);z-index:9}
+#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#problem{background:var(--surface);border:2px solid var(--bad);border-radius:8px;padding:12px 16px;margin-bottom:16px}
+@media(max-width:640px){form,.dx{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}#tools select{flex:1 1 140px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Case Index</h1>
+  <nav aria-label="Views">
+    <button data-view="table">Table</button>
+    <button data-view="browse">By diagnosis</button>
+    <button data-view="add">Add case</button>
+  </nav>
+  <span id="backupNote"></span>
+  <button class="btn" id="themeBtn">Dark mode</button>
+  <span class="pair" id="ownerBtns">
+    <button class="btn icon" id="saveBtn" title="Save backup file" aria-label="Save backup file"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3H14l3 3v9.500a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 3 15.500z"/><path d="M6.500 3v4h6V3M6 17v-6h8v6"/></svg></button>
+    <button class="btn" id="dataBtn">Backup and sharing</button>
+  </span>
+</header>
+<main>
+  <div id="problem" role="alert" hidden></div>
+  <div id="tools"></div>
+  <div id="stick"><div id="status"><b id="flag">Filtered</b><span id="count" role="status"></span><span id="chips"></span><button class="btn" id="clear">Clear all</button><button class="link" id="selectBtn">Select cases</button></div>
+  <div id="pickBar" role="region" aria-label="Selected cases" hidden></div></div>
+  <section id="results"></section>
+  <section id="add" hidden></section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="embedded">null</script>
+<script>
+'use strict';
+const SHELL = '<!doctype html>\n' + document.documentElement.outerHTML; // must run first: used to make view-only copies
+
+/* ============================== CATEGORIES ==============================
+   To add a category, add a line here. Existing cases are kept as they are.
+   type:    'text' one line | 'tags' several values | 'long' paragraph
+   options: starting suggestions; anything typed before is suggested too
+   filter:  show a filter menu      sticky: can carry over to the next case
+   wide:    full width in the form  Never change a key once it is in use. */
+const FIELDS = [
+  {key:'caseNumber', label:'Case number', type:'text', required:true},
+  {key:'diagnosis', label:'Diagnosis', type:'text', required:true, suggest:true},
+  {key:'organSystem', label:'Organ system', type:'text', suggest:true, filter:true, sticky:true, options:['Bone and soft tissue','Breast','Cardiovascular','Endocrine','Gastrointestinal','Genitourinary','Gynecologic','Head and neck','Hematopathology','Hepatobiliary and pancreas','Neuropathology','Skin','Thoracic']},
+  {key:'site', label:'Site', type:'text', suggest:true, filter:true},
+  {key:'specimen', label:'Specimen type', type:'text', suggest:true, filter:true, sticky:true, options:['Biopsy','Core biopsy','Cytology','Excision','Fine needle aspiration','Frozen section','Resection']},
+  {key:'stains', label:'Stains and IHC', type:'tags', filter:true, wide:true},
+  {key:'molecular', label:'Molecular', type:'tags', filter:true, wide:true},
+  {key:'comments', label:'Comments', type:'long', wide:true},
+];
+/* ======================================================================= */
+
+const KEY = 'caseIndex.v1';
+const $ = s => document.querySelector(s);
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === false || v == null) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat(Infinity).filter(x => x != null && x !== false));
+  return e;
+};
+const embedded = JSON.parse($('#embedded').textContent);
+const viewer = !!embedded;
+const text = v => Array.isArray(v) ? v.join(', ') : (v || '');
+const norm = s => String(s).toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const cmp = new Intl.Collator(undefined, {numeric:true, sensitivity:'base'}).compare;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'}); };
+const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+const labelFor = k => FIELDS.find(f => f.key === k).label;
+
+/* ---------- storage ---------- */
+/* Browsers sometimes hand a freshly opened page an old or empty view of localStorage.
+   Saving on top of that would erase cases, so every save also goes to a second store
+   (IndexedDB) with a revision number, and the copy with the highest number always wins. */
+let state = {cases:[], unsaved:0, lastBackup:null, rev:0}, blocked = false, db = null;
+const rev = s => s.rev || 0;
+function problem(msg) { $('#problem').textContent = msg; $('#problem').hidden = false; }
+function readLocal() { // the saved state, null when there is none, or 'damaged'
+  try { const raw = localStorage.getItem(KEY); if (!raw) return null; const s = JSON.parse(raw); return Array.isArray(s.cases) ? s : 'damaged'; }
+  catch { return 'damaged'; }
+}
+function load() { // pick up a newer save from another tab, never an older one
+  if (viewer) { state.cases = embedded.cases; return; }
+  const s = readLocal();
+  if (s && s !== 'damaged' && rev(s) >= rev(state)) state = s;
+}
+function openDb() {
+  return new Promise(done => {
+    setTimeout(done, 3000, null);
+    try {
+      const q = indexedDB.open('caseIndex', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('kv');
+      q.onsuccess = () => done(q.result); q.onerror = () => done(null);
+    } catch { done(null); }
+  });
+}
+function readDb(key = 'state') {
+  return new Promise(done => {
+    if (!db) return done(null);
+    setTimeout(done, 3000, null);
+    try { const g = db.transaction('kv').objectStore('kv').get(key); g.onsuccess = () => done(key !== 'state' || Array.isArray(g.result?.cases) ? g.result ?? null : null); g.onerror = () => done(null); }
+    catch { done(null); }
+  });
+}
+function writeDb() { try { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(state, 'state'); t.commit?.(); } catch { /* localStorage still has it */ } }
+// Display settings (dark mode, collapsed headings) are kept in both stores too
+function savePref(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+  try { db.transaction('kv', 'readwrite').objectStore('kv').put(value, key); } catch {}
+}
+async function boot() {
+  if (viewer) return load();
+  db = await openDb();
+  const [t, c] = await Promise.all([readDb(THEME), readDb(FOLD)]);
+  if (t) { theme = t; paint(); }
+  if (c) try { folded = new Set(JSON.parse(c)); } catch {}
+  const local = readLocal(), copy = await readDb();
+  // First run with nothing found: look once more with a fresh page before believing it is empty
+  if (db && !local && !copy && performance.getEntriesByType('navigation')[0]?.type !== 'reload') { location.reload(); return new Promise(() => {}); }
+  if (local === 'damaged') {
+    if (!copy) { blocked = true; return problem('The saved cases could not be read from this browser. Saving is turned off so nothing gets overwritten. Your last backup file still has your cases.'); }
+    try { localStorage.setItem(KEY + '.damaged', localStorage.getItem(KEY)); } catch {}
+    state = copy;
+  } else state = local && (!copy || rev(local) >= rev(copy)) ? local : copy || state;
+  if (local !== state && state.cases.length) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  if (copy !== state) writeDb();
+}
+function commit(change, counts = 1) {
+  load(); // pick up changes made in another tab first
+  if (blocked) return false;
+  const before = JSON.stringify(state);
+  change(state); state.unsaved += counts; state.rev = rev(state) + 1;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { state = JSON.parse(before); problem('That change was NOT saved: this browser refused to store it. Make a backup, then check that you are not in a private window.'); return false; }
+  writeDb(); render(); return true;
+}
+addEventListener('storage', e => { if (!viewer && !blocked && e.key === KEY) { load(); render(); } });
+document.addEventListener('visibilitychange', async () => { // coming back to this tab: another one may have saved
+  if (viewer || blocked || document.hidden) return;
+  const copy = await readDb(); if (copy && rev(copy) > rev(state)) { state = copy; render(); }
+});
+
+/* ---------- search, filter, sort ---------- */
+let view = 'table', sort = {key:'added', dir:-1}; // newest first until a column is clicked
+const filters = {}, BLANK = ' blank'; // saved values never start with a space, so this can't clash
+const values = k => {
+  const m = new Map();
+  for (const c of state.cases) for (const v of [c[k]].flat()) if (v && !m.has(norm(v))) m.set(norm(v), v);
+  return [...m.values()].sort(cmp);
+};
+function matches() {
+  const terms = norm($('#q').value).split(/\s+/).filter(Boolean);
+  return state.cases.filter(c => {
+    const hay = norm(FIELDS.map(f => text(c[f.key])).join(' \n '));
+    return terms.every(t => hay.includes(t)) &&
+      Object.entries(filters).every(([k, v]) => !v || (v === BLANK ? !text(c[k]) : [c[k]].flat().some(x => x && norm(x) === v)));
+  });
+}
+const active = () => $('#q').value.trim() || Object.values(filters).some(Boolean);
+
+function buildTools() {
+  $('#tools').append(h('input', {id:'q', type:'search', placeholder:'Search everything (press /)', 'aria-label':'Search cases', oninput:render}),
+    ...FIELDS.filter(f => f.filter).map(f => h('select', {id:'flt-' + f.key, 'aria-label':'Filter by ' + f.label, onchange:e => { filters[f.key] = e.target.value; render(); }})));
+}
+function showFilters() {
+  const q = $('#q').value.trim(), on = !!active();
+  const chip = (label, off) => h('button', {class:'chip', title:'Remove this filter', 'aria-label':'Remove filter ' + label, onclick:() => { off(); render(); $('#q').focus(); }}, h('span', {}, label), h('span', {'aria-hidden':'true'}, '×'));
+  $('#status').classList.toggle('filtered', on);
+  $('#flag').hidden = $('#clear').hidden = $('#chips').hidden = !on;
+  $('#q').classList.toggle('on', !!q);
+  $('#chips').replaceChildren(...(q ? [chip(`Search: ${q}`, () => { $('#q').value = ''; })] : []),
+    ...FIELDS.filter(f => f.filter).flatMap(f => {
+      const s = $('#flt-' + f.key); s.classList.toggle('on', !!filters[f.key]);
+      return filters[f.key] ? [chip(`${f.label}: ${s.selectedOptions[0].textContent}`, () => { filters[f.key] = ''; })] : [];
+    }));
+}
+function clearAll() { $('#q').value = ''; for (const k in filters) filters[k] = ''; render(); }
+
+/* ---------- views ---------- */
+const selecting = () => !!String(getSelection());
+const opens = c => ({role:'button', tabindex:'0', onclick:e => { e.stopPropagation(); if (!selecting()) showCase(c.id); }, onkeydown:e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCase(c.id); } }});
+function copyBtn(c) {
+  const b = h('button', {type:'button', class:'copy', title:'Copy case number', 'aria-label':'Copy case number ' + c.caseNumber, onclick:e => { e.stopPropagation(); copyText(c.caseNumber); }});
+  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+  return b;
+}
+async function copyText(t) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(t); }
+  catch { // older browsers
+    const a = h('textarea', {style:'position:fixed;opacity:0'}), back = document.activeElement; a.value = t; (dlg.open ? dlg : document.body).append(a); a.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); back?.focus();
+  }
+  toast(ok ? `Copied ${t}.` : 'This browser blocked copying.');
+}
+const slide = c => h('span', {class:'num'}, h('button', {class:'slide', onclick:e => { e.stopPropagation(); showCase(c.id); }}, c.caseNumber), copyBtn(c));
+
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const adding = view === 'add', none = !state.cases.length;
+  $('#add').hidden = !adding; $('#results').hidden = adding;
+  $('#tools').hidden = $('#status').hidden = adding || none;
+  $('#backupNote').textContent = viewer ? `View-only copy, ${day(embedded.made)}` :
+    state.unsaved ? `${plural(state.unsaved, 'change')} not backed up` : state.lastBackup ? `Backed up ${day(state.lastBackup)}` : '';
+  for (const f of FIELDS.filter(f => f.filter)) {
+    const opts = values(f.key);
+    if (filters[f.key] && filters[f.key] !== BLANK && !opts.some(o => norm(o) === filters[f.key])) filters[f.key] = '';
+    const s = $('#flt-' + f.key);
+    s.replaceChildren(h('option', {value:''}, f.label), h('option', {value:BLANK}, 'None selected'), ...opts.map(o => h('option', {value:norm(o)}, o)));
+    s.value = filters[f.key] || '';
+  }
+  $('#selectBtn').hidden = viewer || !!pick || view !== 'table'; $('#pickBar').hidden = !pick || none;
+  if (adding) return;
+  if (none) return void $('#results').replaceChildren(h('div', {class:'empty'}, h('h2', {}, 'No cases yet'),
+    h('p', {}, viewer ? 'This copy was made from an empty index.' : 'Add your first case, or load a few made-up ones to see how the views work. You can remove them in one click.'),
+    !viewer && h('div', {class:'actions', style:'justify-content:center'}, h('button', {class:'btn primary', onclick:() => go('add')}, 'Add case'), h('button', {class:'btn', onclick:loadSamples}, 'Load sample cases'))));
+  const list = matches();
+  $('#count').textContent = active() ? `${list.length} of ${plural(state.cases.length, 'case')}` : plural(state.cases.length, 'case');
+  showFilters();
+  $('#results').replaceChildren(!list.length ? h('div', {class:'empty'}, h('h2', {}, 'No matching cases'), h('p', {}, 'Try fewer words or clear a filter.')) : view === 'table' ? table(list) : browse(list));
+  syncPick();
+}
+function table(list) {
+  list.sort((a, b) => {
+    const x = text(a[sort.key]), y = text(b[sort.key]);
+    return !x || !y ? (!x) - (!y) : cmp(x, y) * sort.dir;
+  });
+  const sortBy = k => { sort = {key:k, dir: sort.key === k ? -sort.dir : 1}; render(); $('#sort-' + k).focus(); };
+  return h('div', {class:'scroll'}, h('table', {},
+    h('thead', {}, h('tr', {}, pick && h('th', {class:'box', scope:'col'}, h('input', {type:'checkbox', id:'pickAll', 'aria-label':'Select all cases shown', onclick:e => { for (const c of list) e.target.checked ? pick.add(c.id) : pick.delete(c.id); syncPick(); }})), FIELDS.map(f => h('th', {scope:'col', 'aria-sort': sort.key === f.key && (sort.dir > 0 ? 'ascending' : 'descending')},
+      h('button', {id:'sort-' + f.key, onclick:() => sortBy(f.key)}, f.label + (sort.key === f.key ? (sort.dir > 0 ? ' ▲' : ' ▼') : '')))))),
+    h('tbody', {}, list.map(c => h('tr', {'data-id':c.id, onmousedown:e => { if (pick && e.shiftKey) e.preventDefault(); }, onclick:e => { if (pick) togglePick(c.id, e.shiftKey); else if (!selecting()) showCase(c.id); }},
+      pick && h('td', {class:'box'}, h('input', {type:'checkbox', 'aria-label':'Select ' + c.caseNumber})), FIELDS.map(f =>
+      h('td', {class:f.key}, f.key === 'caseNumber' ? slide(c) : f.key === 'diagnosis' ? h('div', pick ? {} : opens(c), c.diagnosis) : h('div', {class:'clip'}, text(c[f.key])))))))));
+}
+/* ---------- select mode: change several cases at once ---------- */
+let pick = null, lastPick = null; // pick is a Set of case ids while select mode is on
+const rowsShown = () => [...document.querySelectorAll('tbody tr')];
+function setPicking(on) { pick = on ? new Set() : null; lastPick = null; render(); $(on ? '#pickAll' : '#selectBtn')?.focus(); }
+function togglePick(id, range) {
+  const on = !pick.has(id), ids = rowsShown().map(t => t.dataset.id), a = ids.indexOf(lastPick), b = ids.indexOf(id);
+  for (const x of range && a >= 0 ? ids.slice(Math.min(a, b), Math.max(a, b) + 1) : [id]) on ? pick.add(x) : pick.delete(x);
+  lastPick = id; syncPick();
+}
+function syncPick() {
+  if (!pick) return;
+  const all = new Set(state.cases.map(c => c.id)); for (const id of pick) if (!all.has(id)) pick.delete(id);
+  const rows = rowsShown(), n = rows.filter(t => pick.has(t.dataset.id)).length, away = pick.size - n;
+  for (const t of rows) { const on = pick.has(t.dataset.id); t.classList.toggle('picked', on); t.querySelector('.box input').checked = on; }
+  const box = $('#pickAll'); if (box) { box.checked = n > 0 && n === rows.length; box.indeterminate = n > 0 && n < rows.length; }
+  $('#pickCount').textContent = pick.size ? `${pick.size} selected` : 'Click the cases you want to change';
+  $('#pickAway').textContent = away ? ` (${away} not shown by the current search)` : '';
+  $('#pickEdit').disabled = $('#pickDelete').disabled = !pick.size;
+}
+function buildPickBar() {
+  $('#pickBar').append(h('span', {}, h('b', {id:'pickCount', role:'status'}), h('span', {id:'pickAway'})),
+    h('button', {class:'btn primary', id:'pickEdit', onclick:batchEdit}, 'Edit'), h('button', {class:'btn danger', id:'pickDelete', onclick:batchDelete}, 'Delete'), h('button', {class:'btn', onclick:() => setPicking(false)}, 'Done'));
+}
+const picked = () => state.cases.filter(c => pick.has(c.id));
+function batchEdit() {
+  const ACTIONS = {text:[['set', 'Change to'], ['clear', 'Clear']], tags:[['add', 'Add'], ['remove', 'Remove']], long:[['append', 'Add to the end']]};
+  const field = h('select', {id:'bField', onchange:() => { setup(); }}, FIELDS.filter(f => f.key !== 'caseNumber').map(f => h('option', {value:f.key}, f.label)));
+  const action = h('select', {id:'bAction', onchange:() => { value.value = ''; suggest(); show(); }});
+  const list = h('datalist', {id:'bList'}), value = h('input', {id:'bValue', list:'bList', autocomplete:'off', oninput:() => show()});
+  const valueBox = h('div', {class:'f wide'}, h('label', {for:'bValue'}, 'Value'), value, list);
+  const effect = h('p', {class:'effect', id:'bEffect', role:'status'}), go = h('button', {class:'btn primary', id:'bGo'});
+  const f = () => FIELDS.find(x => x.key === field.value);
+  function setup() {
+    action.replaceChildren(...ACTIONS[f().type].filter(([a]) => a !== 'clear' || !f().required).map(([a, l]) => h('option', {value:a}, l)));
+    value.value = ''; suggest(); show();
+  }
+  function suggest() {
+    const seen = new Set(), src = action.value === 'remove' ? picked().flatMap(c => c[f().key] || []).sort(cmp) : f().type === 'long' ? [] : [...values(f().key), ...(f().options || [])];
+    list.replaceChildren(...src.filter(v => !seen.has(norm(v)) && seen.add(norm(v))).map(v => h('option', {value:v})));
+    valueBox.hidden = action.value === 'clear';
+  }
+  // Returns the new value for one case, or undefined when nothing would change
+  function next(c) {
+    const k = f().key, old = c[k], typed = value.value.trim().replace(/\s+/g, ' ');
+    if (action.value === 'clear') return old ? '' : undefined;
+    if (!typed) return undefined;
+    if (action.value === 'append') return old ? old + '\n' + typed : typed;
+    if (action.value === 'set') {
+      const v = [...state.cases.filter(x => !pick.has(x.id)).map(x => x[k]), ...(f().options || [])].find(x => x && norm(x) === norm(typed)) || typed;
+      return old === v ? undefined : v;
+    }
+    const tags = splitTags(typed), have = old || [];
+    const out = action.value === 'add' ? tags.reduce((l, t) => l.some(x => norm(x) === norm(t)) ? l : [...l, t], have) : have.filter(x => !tags.some(t => norm(t) === norm(x)));
+    return out.length === have.length ? undefined : out;
+  }
+  function show() {
+    const all = picked(), hit = all.filter(c => next(c) !== undefined), same = all.length - hit.length;
+    const gone = ['set', 'clear'].includes(action.value) ? group(hit.filter(c => c[f().key]), f().key, '').map(g => `${g.name} (${g.cases.length})`) : [];
+    effect.textContent = !value.value.trim() && action.value !== 'clear' ? 'Enter a value to see what will change.' :
+      !hit.length ? 'None of the selected cases would change.' :
+      `${plural(hit.length, 'case')} will change.` + (same ? ` ${same} will stay the same.` : '') + (gone.length ? ` Replaces: ${gone.slice(0, 6).join(', ')}${gone.length > 6 ? `, and ${gone.length - 6} more` : ''}.` : '');
+    go.disabled = !hit.length; go.textContent = hit.length ? `Change ${plural(hit.length, 'case')}` : 'Change cases';
+  }
+  function apply(e) {
+    e.preventDefault();
+    const now = new Date().toISOString(), k = f().key, label = f().label.toLowerCase(), plan = new Map(picked().map(c => [c.id, next(c)]).filter(x => x[1] !== undefined)), before = new Map();
+    if (!plan.size) return;
+    if (!commit(s => { s.cases = s.cases.map(c => { if (!plan.has(c.id)) return c; before.set(c.id, c[k]); return {...c, [k]:plan.get(c.id), updated:now}; }); }, plan.size)) return;
+    dlg.close();
+    toast(`Changed ${label} on ${plural(before.size, 'case')}.`, 'Undo', () => commit(s => { s.cases = s.cases.map(c => before.has(c.id) && c.updated === now ? {...c, [k]:before.get(c.id), updated:new Date().toISOString()} : c); }, before.size), 20000);
+  }
+  editing = null;
+  openDlg(h('h2', {}, `Edit ${plural(pick.size, 'case')}`), h('form', {novalidate:true, onsubmit:apply},
+    h('div', {class:'f'}, h('label', {for:'bField'}, 'Category'), field), h('div', {class:'f'}, h('label', {for:'bAction'}, 'What to do'), action), valueBox, effect,
+    h('div', {class:'actions'}, go, h('button', {type:'button', class:'btn', onclick:() => dlg.close()}, 'Cancel'))));
+  setup(); field.focus();
+}
+function batchDelete() {
+  const gone = picked(), n = plural(gone.length, 'case'); editing = null;
+  openDlg(h('h2', {}, `Delete ${n}?`), h('div', {class:'labels', style:'margin-bottom:20px;max-height:40vh;overflow:auto'}, gone.map(c => h('span', {class:'tag', style:'padding-right:8px'}, c.caseNumber))),
+    h('div', {class:'actions'}, h('button', {class:'btn', onclick:() => dlg.close()}, 'Cancel'), h('button', {class:'btn danger', id:'bDelete', onclick:() => {
+      const ids = new Set(gone.map(c => c.id));
+      if (!commit(s => { s.cases = s.cases.filter(c => !ids.has(c.id)); }, gone.length)) return;
+      dlg.close();
+      toast(`Deleted ${n}.`, 'Undo', () => commit(s => { for (const c of gone) if (!s.cases.some(x => x.id === c.id)) s.cases.push(c); }, gone.length), 20000);
+    }}, `Delete ${n}`)));
+}
+function group(list, k, missing) {
+  const m = new Map();
+  for (const c of list) { const n = norm(c[k] || ''); if (!m.has(n)) m.set(n, {name:c[k] || missing, blank:!n, cases:[]}); m.get(n).cases.push(c); }
+  return [...m.values()].sort((a, b) => a.blank - b.blank || cmp(a.name, b.name));
+}
+// Collapsed headings are remembered. A search opens every group so no match is hidden.
+const FOLD = 'caseIndex.collapsed';
+let folded = new Set(), searchFolded = new Set(), lastSearch = '';
+try { folded = new Set(JSON.parse(localStorage.getItem(FOLD)) || []); } catch {}
+function browse(list) {
+  const search = active() ? JSON.stringify([$('#q').value, filters]) : '';
+  if (search !== lastSearch) { searchFolded = new Set(); lastSearch = search; }
+  const shut = search ? searchFolded : folded, organs = group(list, 'organSystem', 'No organ system');
+  const id = o => o.blank ? '' : norm(o.name);
+  const keep = () => { if (!search) savePref(FOLD, JSON.stringify([...folded])); render(); };
+  const allShut = organs.every(o => shut.has(id(o)));
+  const all = h('button', {class:'link', id:'foldAll', onclick:() => { organs.forEach(o => allShut ? shut.delete(id(o)) : shut.add(id(o))); keep(); $('#foldAll').focus(); }}, allShut ? 'Expand all' : 'Collapse all');
+  return h('div', {}, h('div', {style:'margin-bottom:8px'}, all), organs.map((o, n) => {
+    const closed = shut.has(id(o));
+    const head = h('button', {id:'organ-' + n, 'aria-expanded':String(!closed), onclick:() => { closed ? shut.delete(id(o)) : shut.add(id(o)); keep(); $('#organ-' + n).focus(); }}, h('span', {class:'chev'}), o.name, h('span', {class:'count'}, plural(o.cases.length, 'case')));
+    head.firstChild.outerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg>';
+    return h('section', {class:'organ' + (closed ? ' closed' : '')}, h('h2', {}, head),
+      !closed && group(o.cases, 'diagnosis', 'No diagnosis').map(d => h('div', {class:'dx'},
+        h('h3', {}, d.name, ' ', h('span', {class:'count'}, d.cases.length)),
+        h('div', {class:'labels'}, d.cases.sort((a, b) => cmp(a.caseNumber, b.caseNumber)).map(slide)))));
+  }));
+}
+function go(v) {
+  view = v; pick = null; render(); scrollTo(0, 0);
+  if (v === 'add') { addForm.refresh(); addForm.first(); }
+}
+
+/* ---------- case form (used for adding and editing) ---------- */
+let formNo = 0;
+function makeForm(existing, onSaved, onCancel) {
+  const p = 'f' + (++formNo) + '-', get = {}, set = {}, lists = {}, errs = {}, el = {};
+  const fields = FIELDS.map(f => {
+    const id = p + f.key, err = errs[f.key] = h('small', {class:'err', id:id + '-err', role:'alert'});
+    let body;
+    if (f.type === 'long') {
+      el[f.key] = h('textarea', {id, rows:4}); body = el[f.key];
+      get[f.key] = () => el[f.key].value.trim(); set[f.key] = v => el[f.key].value = v || '';
+    } else {
+      const dl = f.suggest || f.type === 'tags' ? lists[f.key] = h('datalist', {id:id + '-list'}) : null;
+      const inp = el[f.key] = h('input', {id, list:dl && dl.id, autocomplete:'off', 'aria-required':f.required && 'true', 'aria-describedby':err.id});
+      body = [inp, dl];
+      if (f.type === 'tags') {
+        let tags = []; const box = h('div', {class:'tags'});
+        const draw = () => box.replaceChildren(...tags.map(t => h('span', {class:'tag'}, t, h('button', {type:'button', 'aria-label':'Remove ' + t, onclick:() => { tags = tags.filter(x => x !== t); draw(); inp.focus(); }}, '×'))));
+        const take = () => { for (const t of splitTags(inp.value)) if (!tags.some(x => norm(x) === norm(t))) tags.push(t); inp.value = ''; draw(); };
+        inp.addEventListener('keydown', e => {
+          if (e.key === ',' || (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && inp.value.trim())) { e.preventDefault(); take(); }
+          else if (e.key === 'Backspace' && !inp.value && tags.length) { tags = tags.slice(0, -1); draw(); }
+        });
+        inp.addEventListener('change', take);
+        body = [box, inp, dl, h('small', {}, 'Press comma or Enter after each one')];
+        get[f.key] = () => { take(); return [...tags]; }; set[f.key] = v => { tags = [...(v || [])]; inp.value = ''; draw(); };
+      } else { get[f.key] = () => inp.value.trim().replace(/\s+/g, ' '); set[f.key] = v => inp.value = v || ''; }
+    }
+    return h('div', {class:'f' + (f.wide ? ' wide' : '')}, h('label', {for:id}, f.label, f.required && h('span', {class:'req'}, ' (required)')), body, err);
+  });
+  const keep = h('input', {type:'checkbox', id:p + 'keep', checked:true});
+  const sticky = FIELDS.filter(f => f.sticky).map(f => f.label.toLowerCase()).join(' and ');
+  const dup = h('small', {role:'status'}); fields[0].append(dup);
+  const checkDup = () => {
+    const n = norm(get.caseNumber()), hit = n && state.cases.filter(c => c.id !== existing?.id && norm(c.caseNumber) === n);
+    dup.textContent = hit && hit.length ? `Already in the index as: ${hit.map(c => c.diagnosis).join('; ')}. You can still save this as another entry.` : '';
+  };
+  el.caseNumber.addEventListener('input', checkDup);
+  const form = h('form', {novalidate:true, onsubmit:save, onkeydown:e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } }}, fields,
+    h('div', {class:'actions'}, h('button', {class:'btn primary'}, existing ? 'Save changes' : 'Save case'),
+      onCancel && h('button', {type:'button', class:'btn', onclick:onCancel}, 'Cancel'),
+      !existing && sticky && h('label', {class:'check'}, keep, `Keep ${sticky} for the next case`)));
+  const snap = () => JSON.stringify(FIELDS.map(f => f.type === 'tags' ? [get[f.key]()] : get[f.key]()));
+  let clean;
+  function refresh() { for (const f of FIELDS) if (lists[f.key]) { const seen = new Set();
+    lists[f.key].replaceChildren(...[...values(f.key), ...(f.options || [])].filter(v => !seen.has(norm(v)) && seen.add(norm(v))).map(v => h('option', {value:v}))); } checkDup(); }
+  function save(e) {
+    e.preventDefault();
+    const v = {}; let bad;
+    for (const f of FIELDS) {
+      v[f.key] = get[f.key]();
+      const miss = f.required && !v[f.key].length;
+      errs[f.key].textContent = miss ? `Enter a ${f.label.toLowerCase()}` : '';
+      if (miss) bad ||= el[f.key];
+      // reuse the spelling already in the index, so one diagnosis stays one group
+      if (f.suggest && v[f.key]) { const same = [...state.cases.filter(c => c.id !== existing?.id).map(c => c[f.key]), ...(f.options || [])].find(x => x && norm(x) === norm(v[f.key])); if (same) v[f.key] = same; }
+    }
+    if (bad) return bad.focus();
+    const now = new Date().toISOString();
+    const ok = commit(s => {
+      const i = existing ? s.cases.findIndex(c => c.id === existing.id) : -1;
+      if (i >= 0) s.cases[i] = {...s.cases[i], ...v, updated:now};
+      else s.cases.push({...(existing || {id:newId(), added:now}), ...v, updated:now});
+    });
+    if (!ok) return;
+    if (!existing) { for (const f of FIELDS) if (!(keep.checked && f.sticky)) set[f.key](null); refresh(); clean = snap(); el.caseNumber.focus(); }
+    onSaved(v);
+  }
+  if (existing) for (const f of FIELDS) set[f.key](existing[f.key]);
+  refresh(); clean = snap();
+  return {node:form, refresh, dirty:() => snap() !== clean, first:() => el.caseNumber.focus()};
+}
+const splitTags = s => s.split(/[,;\n]/).map(t => t.trim()).filter(Boolean);
+const addForm = viewer ? null : makeForm(null, v => toast(`Saved ${v.caseNumber}. ${plural(state.cases.length, 'case')} in the index.`));
+
+/* ---------- dialogs ---------- */
+const dlg = $('#dlg'); let editing = null;
+const okToLeave = () => !editing || !editing.dirty() || confirm('Discard your changes to this case?');
+dlg.addEventListener('cancel', e => { if (!okToLeave()) e.preventDefault(); });
+dlg.addEventListener('close', () => { editing = null; document.body.append(toastEl); });
+function openDlg(...kids) { dlg.replaceChildren(...kids); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+const closeBtn = () => h('button', {class:'btn', onclick:() => dlg.close()}, 'Close');
+
+function showCase(id) {
+  const c = state.cases.find(x => x.id === id); if (!c) return; editing = null;
+  openDlg(h('h2', {}, c.diagnosis), h('dl', {}, [...FIELDS.filter(f => f.key !== 'diagnosis' && text(c[f.key])).map(f => [h('dt', {}, f.label), h('dd', {}, f.key === 'caseNumber' ? h('span', {class:'num'}, c.caseNumber, copyBtn(c)) : text(c[f.key]))]), [h('dt', {}, 'Added'), h('dd', {}, day(c.added))]]),
+    h('div', {class:'actions'}, closeBtn(), !viewer && h('button', {class:'btn primary', onclick:() => editCase(c)}, 'Edit'), !viewer && h('button', {class:'btn danger', onclick:() => remove(c)}, 'Delete')));
+}
+function editCase(c) {
+  editing = makeForm(c, v => { showCase(c.id); toast(`Saved ${v.caseNumber}.`); }, () => { if (okToLeave()) showCase(c.id); });
+  openDlg(h('h2', {}, 'Edit case'), editing.node); editing.first();
+}
+function remove(c) {
+  if (!commit(s => { s.cases = s.cases.filter(x => x.id !== c.id); })) return;
+  dlg.close();
+  toast(`Deleted ${c.caseNumber}.`, 'Undo', () => commit(s => { if (!s.cases.some(x => x.id === c.id)) s.cases.push(c); }));
+}
+function dataDialog() {
+  const job = (title, note, ...kids) => h('div', {class:'job'}, h('h3', {}, title), h('p', {}, note), kids);
+  const file = h('input', {type:'file', accept:'.json,.csv', 'aria-label':'Backup or CSV file to import', onchange:e => importFile(e.target.files[0])});
+  const incl = k => h('input', {type:'checkbox', checked:true, id:'inc-' + k});
+  const num = incl('caseNumber'), com = incl('comments'), hasSample = state.cases.some(c => c.sample);
+  openDlg(h('h2', {}, 'Backup and sharing'),
+    job('Back up', 'Cases are stored in this browser. Clearing its browsing data erases them, so save a backup file regularly to an approved location.', h('button', {class:'btn primary', onclick:backup}, 'Save backup file')),
+    job('View-only copy', 'Makes a separate file others can open to search and browse, but not edit. It does not update itself; make a new one when you want to share changes. Diagnoses, sites and other entries are always included.',
+      h('div', {class:'actions'}, h('label', {class:'check'}, num, 'Include case numbers'), h('label', {class:'check'}, com, 'Include comments'), h('button', {class:'btn', onclick:() => viewCopy(num.checked, com.checked)}, 'Save view-only copy'))),
+    job('Import', 'Choose a backup file, or a CSV with at least “Case number” and “Diagnosis” columns. Imported cases are added to the ones already here.', file),
+    job('Spreadsheet', 'Saves every case as a CSV that opens in Excel.', h('button', {class:'btn', onclick:() => { download(`case-index-${stamp()}.csv`, toCSV(), 'text/csv'); }}, 'Save CSV')),
+    job('Sample cases', 'Made-up cases for trying out the views.', hasSample ? h('button', {class:'btn', onclick:() => { if (commit(s => { s.cases = s.cases.filter(c => !c.sample); }, 0)) { dataDialog(); toast('Sample cases removed.'); } }}, 'Remove sample cases') : h('button', {class:'btn', onclick:() => { loadSamples(); dataDialog(); }}, 'Load sample cases')),
+    h('div', {class:'actions'}, closeBtn()));
+}
+const toastEl = $('#toast'); let toastTimer;
+function toast(msg, action, fn, ms = action ? 10000 : 5000) {
+  clearTimeout(toastTimer);
+  const t = toastEl; t.replaceChildren(h('span', {}, msg), action ? h('button', {onclick:() => { t.hidden = true; fn(); }}, action) : '');
+  (dlg.open ? dlg : document.body).append(t); // stay visible above an open dialog
+  t.hidden = false; toastTimer = setTimeout(() => t.hidden = true, ms);
+}
+
+/* ---------- files ---------- */
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], {type:type + ';charset=utf-8'}));
+  const a = h('a', {href:url, download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function backup() {
+  load(); if (blocked) return;
+  if (!state.cases.length) return toast('There are no cases to back up yet.');
+  download(`case-index-backup-${stamp()}.json`, JSON.stringify({app:'case-index', version:1, made:new Date().toISOString(), cases:state.cases}, null, 1), 'application/json');
+  commit(s => { s.unsaved = 0; s.lastBackup = new Date().toISOString(); }, 0);
+  toast('Backup file sent to your downloads.');
+}
+function viewCopy(withNumbers, withComments) {
+  let cases = state.cases.map(c => { const o = {id:newId(), added:c.added}; for (const f of FIELDS) o[f.key] = c[f.key]; if (!withComments) o.comments = ''; return o; });
+  if (!withNumbers) { cases.sort((a, b) => cmp(a.diagnosis, b.diagnosis)); cases.forEach((c, i) => c.caseNumber = 'Example ' + (i + 1)); }
+  const json = JSON.stringify({made:new Date().toISOString(), cases}).replace(/</g, '\\u003c');
+  download(`case-index-view-only-${stamp()}.html`, SHELL.replace('id="embedded">null', () => 'id="embedded">' + json), 'text/html');
+  toast('View-only copy sent to your downloads.');
+}
+function toCSV() {
+  const q = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const row = c => [...FIELDS.map(f => Array.isArray(c[f.key]) ? c[f.key].join('; ') : c[f.key] || ''), c.added || ''];
+  return '\ufeff' + [[...FIELDS.map(f => f.label), 'Added'], ...state.cases.map(row)].map(r => r.map(q).join(',')).join('\r\n');
+}
+function parseCSV(s) {
+  const rows = []; let row = [], cur = '', quoted = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) { if (ch === '"') { if (s[i+1] === '"') { cur += '"'; i++; } else quoted = false; } else cur += ch; }
+    else if (ch === '"' && !cur) quoted = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (ch !== '\r') cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+async function importFile(file) {
+  if (!file) return;
+  let incoming, skipped = 0, ignored = [];
+  try {
+    const s = (await file.text()).replace(/^\ufeff/, ''), now = new Date().toISOString();
+    const isDate = d => typeof d === 'string' && !isNaN(new Date(d));
+    if (/\.json$/i.test(file.name)) {
+      const d = JSON.parse(s);
+      if (d.app !== 'case-index' || !Array.isArray(d.cases)) throw 'That is not a Case Index backup file.';
+      incoming = d.cases.filter(c => c && typeof c === 'object').map(c => ({...c, id:String(c.id || newId()), added:isDate(c.added) ? c.added : now, updated:isDate(c.updated) ? c.updated : ''}));
+    } else {
+      const [head = [], ...rows] = parseCSV(s);
+      const keys = head.map(x => { const n = norm(x.trim()); return n === 'added' ? 'added' : FIELDS.find(f => norm(f.label) === n || norm(f.key) === n)?.key; });
+      for (const k of ['caseNumber', 'diagnosis']) if (!keys.includes(k)) throw `The first row needs a “${labelFor(k)}” column.`;
+      ignored = head.filter((x, i) => !keys[i] && x.trim());
+      incoming = rows.map(r => { const c = {id:newId(), added:now, updated:now};
+        keys.forEach((k, i) => { const v = (r[i] || '').trim().replace(/^'(?=[=+\-@])/, ''); if (k === 'added') { if (isDate(v)) c.added = new Date(v).toISOString(); } else if (k) c[k] = v; }); return c; });
+    }
+    for (const c of incoming) for (const f of FIELDS) c[f.key] = f.type === 'tags' ? (Array.isArray(c[f.key]) ? c[f.key].map(String) : splitTags(String(c[f.key] || ''))) : String(c[f.key] ?? '').trim();
+  } catch (e) { return toast(typeof e === 'string' ? e : 'That file could not be read. Nothing was imported.'); }
+  const total = incoming.length;
+  incoming = incoming.filter(c => c.caseNumber && c.diagnosis); skipped = total - incoming.length;
+  let added = 0, updated = 0, same = 0;
+  const pair = c => norm(c.caseNumber) + '|' + norm(c.diagnosis);
+  const ok = commit(s => {
+    const byId = new Map(s.cases.map((c, i) => [c.id, i])), pairs = new Set(s.cases.map(pair));
+    for (const c of incoming) {
+      if (byId.has(c.id)) { const i = byId.get(c.id); if (c.updated > (s.cases[i].updated || '')) { s.cases[i] = c; updated++; } else same++; }
+      else if (pairs.has(pair(c))) same++;
+      else { byId.set(c.id, s.cases.push(c) - 1); pairs.add(pair(c)); added++; }
+    }
+    s.unsaved += added + updated;
+  }, 0);
+  if (!ok) return;
+  dataDialog();
+  toast([`${added} added`, updated && `${updated} updated`, same && `${same} already here`, skipped && `${skipped} skipped (no case number or diagnosis)`, ignored.length && `columns not imported: ${ignored.join(', ')}`].filter(Boolean).join(', ') + '.');
+}
+function loadSamples() {
+  const rows = [
+    ['Adenocarcinoma, acinar predominant','Thoracic','Right upper lobe','Resection',['TTF-1+','Napsin A+','p40-'],['EGFR L858R'],'Made-up example. Clean acinar pattern with a small lepidic component at the edge.'],
+    ['Adenocarcinoma, acinar predominant','Thoracic','Left lower lobe','Core biopsy',['TTF-1+','p40-'],['KRAS G12C'],''],
+    ['Squamous cell carcinoma','Thoracic','Right hilum','Biopsy',['p40+','TTF-1-'],[],'Made-up example. Obvious keratin pearls.'],
+    ['Celiac disease','Gastrointestinal','Duodenum','Biopsy',['CD3+'],[],'Made-up example. Total villous blunting.'],
+    ['Gastrointestinal stromal tumor','Gastrointestinal','Stomach','Resection',['CD117+','DOG1+','Desmin-'],['KIT exon 11'],''],
+    ['Invasive lobular carcinoma','Breast','Left breast','Core biopsy',['ER+','E-cadherin-'],['CDH1'],'Made-up example. Single-file pattern.'],
+    ['Papillary thyroid carcinoma','Endocrine','Right thyroid lobe','Fine needle aspiration',[],['BRAF V600E'],'Made-up example. Many pseudoinclusions.'],
+    ['Melanoma, superficial spreading','Skin','Back','Excision',['SOX10+','PRAME+'],['BRAF V600E'],''],
+  ];
+  const now = Date.now();
+  if (commit(s => rows.forEach((r, i) => { const t = new Date(now - i * 864e5).toISOString();
+    s.cases.push({id:newId(), sample:true, added:t, updated:t, caseNumber:'SAMPLE-0' + (i + 1), diagnosis:r[0], organSystem:r[1], site:r[2], specimen:r[3], stains:r[4], molecular:r[5], comments:r[6]}); }), 0)) toast('Sample cases loaded.');
+}
+
+/* ---------- light and dark ---------- */
+const THEME = 'caseIndex.theme', systemDark = matchMedia('(prefers-color-scheme: dark)');
+let theme = null; try { theme = localStorage.getItem(THEME); } catch {}
+function paint() { // follows the computer's setting until the button is used
+  const dark = theme ? theme === 'dark' : systemDark.matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#themeBtn').textContent = dark ? 'Light mode' : 'Dark mode';
+}
+$('#themeBtn').onclick = () => { theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; savePref(THEME, theme); paint(); };
+systemDark.addEventListener('change', paint);
+paint();
+
+/* ---------- start ---------- */
+buildTools(); buildPickBar(); $('#selectBtn').onclick = () => setPicking(true);
+if (viewer) { $('nav [data-view=add]').remove(); $('#ownerBtns').remove(); }
+else { $('#add').append(h('h2', {}, 'Add case'), addForm.node); $('#dataBtn').onclick = dataDialog; $('#saveBtn').onclick = backup; }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.view));
+$('#clear').onclick = clearAll;
+addEventListener('keydown', e => { if (e.key === '/' && !dlg.open && view !== 'add' && !e.target.matches('input,textarea,select')) { e.preventDefault(); $('#q').focus(); } });
+addEventListener('beforeunload', e => { if (addForm?.dirty() || editing?.dirty()) e.preventDefault(); });
+boot().then(() => { render(); document.documentElement.dataset.ready = ''; });
+</script>
+</body>
+</html>

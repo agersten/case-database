@@ -1,0 +1,8 @@
+const {APP,APPFILE,PREV,OUT,FIX}=require('./lib.js');
+const {chromium,setFilter}=require('./lib.js'),assert=require('assert');(async()=>{const b=await chromium.launch();const p=await b.newPage();p.setDefaultTimeout(5000);const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(APP);
+await p.evaluate(()=>commit(s=>{s.cases.push({id:'real',caseNumber:'MINE-1',diagnosis:'Mine',organSystem:'',site:'',specimen:'',stains:[],molecular:[],comments:'',added:'2026-01-01',updated:''})}));
+const imp=async()=>{if(!await p.evaluate(()=>dlg.open))await p.click('#dataBtn');await p.setInputFiles('dialog input[type=file]',FIX+'/30-made-up-cases.json');await p.waitForTimeout(300)};const n=()=>p.evaluate(()=>state.cases.length);
+await imp();assert.equal(await n(),31);console.log(await p.textContent('#toast'));await imp();assert.equal(await n(),31);
+await p.keyboard.press('Escape');await setFilter(p,'molecular','BRAF V600E');console.log(await p.textContent('#count'));await p.click('#clear');await setFilter(p,'organSystem','None selected');console.log(await p.textContent('#count'));await p.click('#clear');
+console.log(await p.evaluate(()=>[...new Set(state.cases.map(c=>c.organSystem))].filter(x=>x&&!FIELDS[2].options.includes(x))),await p.evaluate(()=>[...new Set(state.cases.map(c=>c.specimen))].filter(x=>x&&!FIELDS[4].options.includes(x))));
+await p.click('#dataBtn');await p.click('dialog >> text=/Remove sample/');assert.equal(await n(),1);assert.equal(await p.evaluate(()=>state.cases[0].caseNumber),'MINE-1');assert.deepEqual(errs,[]);console.log('IMPORT PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})

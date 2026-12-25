@@ -1,0 +1,13 @@
+const {APP,APPFILE,PREV,OUT,FIX}=require('./lib.js');
+// backups and stored cases from the version named Case Index still work
+const {chromium}=require('./lib.js'),assert=require('assert'),fs=require('fs');const U=APP,shots=!!process.env.SHOTS;(async()=>{const b=await chromium.launch();const x=await b.newContext({viewport:{width:1280,height:620},deviceScaleFactor:shots?2:1,acceptDownloads:true});const p=await x.newPage();p.setDefaultTimeout(5000);const errs=[];p.on('pageerror',e=>errs.push(e.message));const D=OUT+'/n'+process.pid;
+const save=async(sel,f)=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click(sel)]);await d.saveAs(f);return d.suggestedFilename()};const recs=()=>p.evaluate(()=>state.cases.map(c=>[c.caseNumber,c.diagnosis,c.organSystem,c.site,c.stains,c.molecular,c.comments,c.added]));
+await p.goto('file://'+FIX+'/old-case-index.html');await p.click('text=Load sample cases');await p.waitForTimeout(150);const want=await recs();await save('#saveBtn',D+'old.json');await p.click('#dataBtn');await save('text=Save CSV',D+'old.csv');
+await p.evaluate(require('./lib.js').wipe);await p.goto(U);assert.equal(await p.title(),'Case Database');
+for(const e of ['json','csv']){await p.evaluate(require('./lib.js').wipe);await p.reload();await p.click('#dataBtn');await p.setInputFiles('input[type=file]',D+'old.'+e);await p.waitForFunction(n=>state.cases.length===n,want.length);assert.deepEqual(await recs(),want,e);await p.keyboard.press('Escape')}
+assert.match(await save('#saveBtn',D+'new.json'),/^case-database-backup-.*json$/);await p.click('#dataBtn');assert.match(await save('text=Save CSV',D+'new.csv'),/^case-database-.*csv$/);assert.match(await save('text=Save view-only copy',D+'v.html'),/^case-database-view-only-/);
+const v=await x.newPage();await v.goto('file://'+D+'v.html');assert.equal(await v.title(),'Case Database');
+await p.evaluate(require('./lib.js').wipe);await p.reload();await p.click('#dataBtn');await p.setInputFiles('input[type=file]',D+'new.json');await p.waitForFunction(n=>state.cases.length===n,want.length);await p.keyboard.press('Escape');
+assert(!/\bindex\b/i.test(await p.evaluate(()=>document.body.innerText)));await p.evaluate(()=>{document.querySelector('#toast').hidden=true;commit(()=>{},128)});await p.mouse.move(2,610);
+assert(await p.evaluate(()=>{const c=s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top+r.height/2};return Math.abs(c('h1')-c('#dataBtn'))<12}),'header one line');if(shots){await p.screenshot({path:OUT+'/name-light.png'})}
+for(const e of ['old.json','old.csv','new.json','new.csv','v.html'])fs.unlinkSync(D+e);assert.deepEqual(errs,[]);console.log('NAME PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})

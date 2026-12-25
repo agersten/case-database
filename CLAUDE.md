@@ -1,0 +1,143 @@
+# Case Database
+
+Notes for a Claude session that has not seen the earlier conversation. Read this before changing anything.
+
+## What it is and who it's for
+
+A personal, searchable collection of good example cases, organized by diagnosis. The owner is a pathologist and not a programmer. They add and edit cases; colleagues or trainees may be given a view-only copy to browse.
+
+The whole app is one file, `case-database.html`. It is opened by double-clicking it in Chrome or Edge. There is no server, account, install or build step, and it works offline.
+
+It was called "Case Index" (`case-index.html`) until the rename. Some internal names still say so on purpose (see "Never change these").
+
+## Privacy: read first
+
+- Real case numbers can count as patient identifiers. Never put real case data in this repo, in tests, in screenshots or in examples. Use made-up cases only.
+- The app file itself contains no case data. **Backups (`.json`), CSV exports and view-only copies (`.html`) do.** Never commit them, even though the repo is private. `.gitignore` blocks their usual file names, but a renamed file would get past it.
+- The app must not contact any server. A Content-Security-Policy in the page enforces this. Do not add web fonts, CDNs, analytics or remote images.
+- The app does not encrypt anything. Cases are readable by anyone who can use that browser profile or open a backup.
+
+## What it does
+
+- **Table:** sortable columns; column titles, case count and filter bar stay in place while scrolling. Clicking a row opens the case. A small button copies the case number.
+- **By diagnosis:** organ system headings (collapsible, remembered), then diagnosis, then organ, then case numbers.
+- **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also offer "only cases with all of these". Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered.
+- **Case screen:** large text, with previous/next arrows (and arrow keys) that follow the current filter and sort order.
+- **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
+- **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
+- **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup. "Save these as CSV" in the filter bar exports only what is on screen.
+- Light and dark mode, colored organ system labels, and a blue microscope beside the title and on the browser tab.
+
+## How it's built
+
+Plain HTML, CSS and JavaScript in one file, with no framework or dependencies. The script is divided by `/* ---------- section ---------- */` comments: storage, search/filter/sort, views, select mode, case form, dialogs, files, light and dark, start.
+
+- **`FIELDS`** (near the top of the script) defines every category. The form, table, filters, CSV and batch edit are all built from it. To add a category, add one line; existing cases just show it as blank. Its comment explains the options.
+- `h(tag, props, ...children)` builds page elements. It inserts text safely; keep using it rather than `innerHTML` for anything a person typed.
+- `commit(change, counts)` is the **only** way to change saved data. It picks up other tabs' changes, applies the change, raises the revision number, saves and redraws.
+- `render()` redraws the current page from `state`.
+- One `<dialog id="dlg">` is reused for every pop-up. `openDlg(...)` fills it, and its `className` (`case`, `backup`, `add`) decides whether clicking outside closes it.
+- `ORGAN_COLORS` holds 13 light/dark color pairs. Organ systems typed in by hand reuse one of them, always the same one for the same name.
+- View-only copies: `SHELL` captures the page's own source before anything else runs, and cases are placed in the `#embedded` element. When that element isn't `null`, the page runs in `viewer` mode with editing removed.
+- `html[data-ready]` is set when start-up finishes; automated checks should wait for it.
+
+## How it stores data
+
+Cases live in the browser on the owner's computer, not in the HTML file. Clearing browsing data erases them, so backups matter.
+
+Each save goes to two places:
+
+1. `localStorage`, key `caseIndex.v1`
+2. IndexedDB, database `caseIndex`, store `kv`, key `state`
+
+The saved object is `{cases, unsaved, lastBackup, rev}`. On start-up the copy with the higher `rev` wins. If one copy is damaged the other is used; if there is no good copy, the app shows a warning and turns saving off so nothing is overwritten. Display settings (`caseIndex.theme`, `caseIndex.collapsed`) are kept in both places too.
+
+A case is `{id, added, updated, caseNumber, diagnosis, organSystem, site, specimen, stains[], molecular[], comments}`, plus `sample: true` for made-up ones. Text dates are ISO format.
+
+Backups are JSON: `{app: 'case-index', version: 1, made, cases}`. Importing adds to what is there: a case with the same `id` is updated only if the imported one is newer, and one with the same case number and diagnosis is skipped.
+
+### Never change these
+
+Changing any of them can make the owner's existing cases or old backups stop loading:
+
+- the `caseIndex...` storage names
+- the `'case-index'` mark inside backup files
+- any `key` in `FIELDS`. The Organ category's key is `site` because it was once called Site; only the label changed.
+- the file name `case-database.html`, without a plan. Some browsers tie saved data to the file's name and folder.
+
+## Decisions and why
+
+| Decision | Why |
+|---|---|
+| Local file, not a website | Case numbers may be patient identifiers, so data stays on the owner's computer |
+| Two stores with a revision number | A newly opened page was sometimes given an old or empty copy of `localStorage`; saving over it could have lost cases |
+| Same case number allowed more than once, with a notice | One accession can hold more than one good example |
+| Organ systems, specimen types and diagnoses are suggestions, not fixed lists | New ones can simply be typed; existing spelling is reused so groups don't split |
+| Commas and semicolons inside parentheses don't separate entries | `t(14;18)` was being split in two |
+| Clicking outside closes the case, Backup and sharing, and Add case boxes, but not the edit windows | A stray click shouldn't lose edits. Add case asks first if anything is typed |
+| Import adds rather than replaces | Importing can't wipe out existing cases |
+| CSV cells starting with `=`, `+`, `-` or `@` get a leading apostrophe | Stops spreadsheets from running them as formulas; removed again on import |
+| Sample organs are plain ("Lung", not "Left upper lobe") | The owner uses this category for the organ, without laterality |
+
+## Tried, and not kept
+
+- **Save / Save as to one backup file** (File System Access API). It was built and worked in Chromium, with warnings before replacing a fuller backup, but the owner shelved it: permission prompts and extra choices could confuse other users. Each backup is still a separate download. Don't bring it back unless asked.
+- **`localStorage` alone.** Not reliable enough when opening the file directly; see above.
+- **Selectable case number text.** Replaced by the copy button, so clicking the number opens the case.
+- **Removed on request:** the date added column, hint text inside the form boxes, and Add case as a full page.
+- **Designs turned down:** colored table blocks or whole tinted rows (chose small labels), a solid blue Add case button (chose the outline), and other microscope drawings.
+- **A gray label for new organ systems.** The owner preferred reusing the existing colors.
+- **CSS-only frozen column titles.** They don't work when the table also scrolls sideways, so narrow windows use a small script (`freezeTitles`).
+
+## How the owner likes to work
+
+- Use plain, non-technical language, and keep explanations short.
+- **Show a preview image before changing the app** when a change affects how it looks, in light and dark mode where it matters. Offer two or three options when they ask for mockups, with a recommendation. Update the real file once they approve. Small changes with exact instructions can go straight in.
+- When they say "talk this through with me first", don't build anything yet.
+- Keep the interface simple and uncluttered. Other people may use it.
+- The main color is the blue already in use (`--accent`: `#2f73d0` light, `#6ba6f5` dark).
+- Say honestly what was and wasn't tested.
+- With each new version, include the steps for switching safely: check the case count and save a backup; close all tabs with the app; replace the file in the same folder under the same name; open it in the same browser and check the count; if it's wrong, import the backup before adding anything.
+
+## Testing
+
+The checks are in `tests/`. They use Playwright with Chromium, open the app file directly and contain only made-up cases.
+
+```bash
+node tests/run.js                  # everything, about 30 seconds
+node tests/run.js add-case import  # only checks whose names contain these words
+```
+
+Playwright and Chromium must be installed; Claude Code cloud sessions already have them.
+
+- `SHOTS=1 node tests/run.js` also saves preview images in `tests/.out/`, which git ignores.
+- `APP=path/to/file.html` checks a different copy of the app.
+- Before replacing the app, check that cases saved by the last version survive: `git show HEAD:case-database.html > /tmp/previous.html`, then `PREV=/tmp/previous.html node tests/run.js new-version`. Without `PREV`, an older version in `tests/fixtures/` is used. (`renamed-file` also uses `PREV`.)
+- `tests/fixtures/` holds two old versions of the app, kept to prove that their cases and backups still load, and a made-up backup file.
+
+When a request changes how the app behaves, update the matching check and add new ones for new features.
+
+Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac computer, or opening the CSVs in Excel.
+
+## Known problems
+
+- Data exists only in one browser on one computer. There is no sync. Moving to another computer means importing a backup.
+- Backups pile up as separate files in the downloads folder.
+- View-only copies are snapshots and don't update.
+- Entries such as `t(14;18)` that were split by an early version stay split until edited by hand.
+- In dark mode, the Skin, Bone and soft tissue, and Gastrointestinal labels look alike. The names are still readable.
+- The browser tab icon follows the computer's or browser's dark setting, not the app's Dark mode button.
+- At about 1280 pixels wide the header is nearly full. Check that it stays on one line when adding anything to it.
+- A few automated checks fail now and then: `everything` (damaged browser data, or importing after storage is cleared) and `none-selected`. They passed when repeated, and older versions did the same. The likely cause is that these checks write straight to browser storage, but this was not proven. Run a failed check again before assuming the app is broken. `never-loses-cases` has never lost a case.
+
+## Ideas for later
+
+Offered or discussed, none approved:
+
+- An Import button on the empty "No cases yet" screen
+- Closing the Add case box after each save
+- Brighter, more distinct organ system colors in dark mode
+- Quiz mode that hides the diagnosis, for teaching
+- An image gallery with representative photos (images must be free of patient labels)
+- More categories, such as teaching points, a rating, where the slide is filed, or a whole-slide image link
+- Save / Save as, if the owner changes their mind

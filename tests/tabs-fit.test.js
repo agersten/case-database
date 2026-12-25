@@ -1,0 +1,4 @@
+const {APP,APPFILE,PREV,OUT,FIX}=require('./lib.js');
+const {chromium}=require('./lib.js'),assert=require('assert');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:700}});await p.goto(APP);await p.click('text=Load sample cases');const f=s=>p.$eval(s,e=>getComputedStyle(e).fontSize);assert.equal(await f('h1'),'28px');assert.equal(await f('nav button'),'21px');
+for(const w of [1280,1024,768,390]){await p.setViewportSize({width:w,height:700});const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(o<=0,w+' overflows '+o)}
+await p.setViewportSize({width:390,height:700});await p.screenshot({path:OUT+'/phone.png'});await p.setViewportSize({width:1280,height:700});await p.click('#themeBtn');await p.screenshot({path:OUT+'/final-dark.png'});console.log('TABS PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})

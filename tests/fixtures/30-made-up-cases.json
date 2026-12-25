@@ -1,0 +1,564 @@
+{
+ "app": "case-index",
+ "version": 1,
+ "made": "2026-12-01T15:00:00.000Z",
+ "cases": [
+  {
+   "id": "test-case-01",
+   "sample": true,
+   "added": "2026-11-01T15:00:00.000Z",
+   "updated": "2026-11-01T15:00:00.000Z",
+   "caseNumber": "TEST-01",
+   "diagnosis": "Adenocarcinoma, acinar predominant",
+   "organSystem": "Thoracic",
+   "site": "Lung",
+   "specimen": "Resection",
+   "stains": [
+    "TTF-1+",
+    "Napsin A+",
+    "p40-"
+   ],
+   "molecular": [
+    "EGFR L858R"
+   ],
+   "comments": "Made-up test case. Classic acinar pattern with minor lepidic component."
+  },
+  {
+   "id": "test-case-02",
+   "sample": true,
+   "added": "2026-11-02T15:00:00.000Z",
+   "updated": "2026-11-02T15:00:00.000Z",
+   "caseNumber": "TEST-02",
+   "diagnosis": "Adenocarcinoma, acinar predominant",
+   "organSystem": "Thoracic",
+   "site": "Lung",
+   "specimen": "Core biopsy",
+   "stains": [
+    "TTF-1+",
+    "Napsin A+"
+   ],
+   "molecular": [
+    "KRAS G12C"
+   ],
+   "comments": "Made-up test case."
+  },
+  {
+   "id": "test-case-03",
+   "sample": true,
+   "added": "2026-11-03T15:00:00.000Z",
+   "updated": "2026-11-03T15:00:00.000Z",
+   "caseNumber": "TEST-03",
+   "diagnosis": "Adenocarcinoma, solid predominant",
+   "organSystem": "Thoracic",
+   "site": "Lung",
+   "specimen": "Resection",
+   "stains": [
+    "TTF-1+",
+    "p40-"
+   ],
+   "molecular": [
+    "ALK rearrangement"
+   ],
+   "comments": "Made-up test case. Solid sheets with focal signet ring features."
+  },
+  {
+   "id": "test-case-04",
+   "sample": true,
+   "added": "2026-11-04T15:00:00.000Z",
+   "updated": "2026-11-04T15:00:00.000Z",
+   "caseNumber": "TEST-04",
+   "diagnosis": "Squamous cell carcinoma",
+   "organSystem": "Thoracic",
+   "site": "Lung",
+   "specimen": "Biopsy",
+   "stains": [
+    "p40+",
+    "TTF-1-"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Prominent keratin pearls."
+  },
+  {
+   "id": "test-case-05",
+   "sample": true,
+   "added": "2026-11-05T15:00:00.000Z",
+   "updated": "2026-11-05T15:00:00.000Z",
+   "caseNumber": "TEST-05",
+   "diagnosis": "Small cell carcinoma",
+   "organSystem": "Thoracic",
+   "site": "Lung",
+   "specimen": "Fine needle aspiration",
+   "stains": [
+    "Synaptophysin+",
+    "INSM1+",
+    "TTF-1+",
+    "Ki-67 high"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Nuclear molding and crush artifact."
+  },
+  {
+   "id": "test-case-06",
+   "sample": true,
+   "added": "2026-11-06T15:00:00.000Z",
+   "updated": "2026-11-06T15:00:00.000Z",
+   "caseNumber": "TEST-06",
+   "diagnosis": "Mesothelioma, epithelioid",
+   "organSystem": "Thoracic",
+   "site": "Pleura",
+   "specimen": "Biopsy",
+   "stains": [
+    "Calretinin+",
+    "WT1+",
+    "BAP1 loss",
+    "Claudin-4-"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Good for the mesothelioma versus adenocarcinoma panel."
+  },
+  {
+   "id": "test-case-07",
+   "sample": true,
+   "added": "2026-11-07T15:00:00.000Z",
+   "updated": "2026-11-07T15:00:00.000Z",
+   "caseNumber": "TEST-07",
+   "diagnosis": "Invasive ductal carcinoma",
+   "organSystem": "Breast",
+   "site": "Breast",
+   "specimen": "Core biopsy",
+   "stains": [
+    "ER+",
+    "PR+",
+    "HER2 1+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case."
+  },
+  {
+   "id": "test-case-08",
+   "sample": true,
+   "added": "2026-11-08T15:00:00.000Z",
+   "updated": "2026-11-08T15:00:00.000Z",
+   "caseNumber": "TEST-08",
+   "diagnosis": "Invasive ductal carcinoma",
+   "organSystem": "Breast",
+   "site": "Breast",
+   "specimen": "Resection",
+   "stains": [
+    "ER-",
+    "PR-",
+    "HER2 3+"
+   ],
+   "molecular": [
+    "ERBB2 amplification"
+   ],
+   "comments": "Made-up test case. High grade with comedonecrosis."
+  },
+  {
+   "id": "test-case-09",
+   "sample": true,
+   "added": "2026-11-09T15:00:00.000Z",
+   "updated": "2026-11-09T15:00:00.000Z",
+   "caseNumber": "TEST-09",
+   "diagnosis": "Invasive lobular carcinoma",
+   "organSystem": "Breast",
+   "site": "Breast",
+   "specimen": "Resection",
+   "stains": [
+    "ER+",
+    "E-cadherin-"
+   ],
+   "molecular": [
+    "CDH1 mutation"
+   ],
+   "comments": "Made-up test case. Single-file pattern with targetoid growth."
+  },
+  {
+   "id": "test-case-10",
+   "sample": true,
+   "added": "2026-11-10T15:00:00.000Z",
+   "updated": "2026-11-10T15:00:00.000Z",
+   "caseNumber": "TEST-10",
+   "diagnosis": "Fibroadenoma",
+   "organSystem": "Breast",
+   "site": "Breast",
+   "specimen": "Core biopsy",
+   "stains": [],
+   "molecular": [],
+   "comments": "Made-up test case. Intracanalicular pattern."
+  },
+  {
+   "id": "test-case-11",
+   "sample": true,
+   "added": "2026-11-11T15:00:00.000Z",
+   "updated": "2026-11-11T15:00:00.000Z",
+   "caseNumber": "TEST-11",
+   "diagnosis": "Tubular adenoma",
+   "organSystem": "Gastrointestinal",
+   "site": "Colon",
+   "specimen": "Biopsy",
+   "stains": [],
+   "molecular": [],
+   "comments": "Made-up test case."
+  },
+  {
+   "id": "test-case-12",
+   "sample": true,
+   "added": "2026-11-12T15:00:00.000Z",
+   "updated": "2026-11-12T15:00:00.000Z",
+   "caseNumber": "TEST-12",
+   "diagnosis": "Adenocarcinoma, moderately differentiated",
+   "organSystem": "Gastrointestinal",
+   "site": "Colon",
+   "specimen": "Resection",
+   "stains": [
+    "CDX2+",
+    "CK20+",
+    "MLH1 loss",
+    "PMS2 loss"
+   ],
+   "molecular": [
+    "BRAF V600E",
+    "MSI-high"
+   ],
+   "comments": "Made-up test case. Tumor-infiltrating lymphocytes are easy to find."
+  },
+  {
+   "id": "test-case-13",
+   "sample": true,
+   "added": "2026-11-13T15:00:00.000Z",
+   "updated": "2026-11-13T15:00:00.000Z",
+   "caseNumber": "TEST-13",
+   "diagnosis": "Adenocarcinoma, moderately differentiated",
+   "organSystem": "Gastrointestinal",
+   "site": "Rectum",
+   "specimen": "Biopsy",
+   "stains": [
+    "CDX2+",
+    "CK20+"
+   ],
+   "molecular": [
+    "KRAS G12D"
+   ],
+   "comments": "Made-up test case."
+  },
+  {
+   "id": "test-case-14",
+   "sample": true,
+   "added": "2026-11-14T15:00:00.000Z",
+   "updated": "2026-11-14T15:00:00.000Z",
+   "caseNumber": "TEST-14",
+   "diagnosis": "Celiac disease",
+   "organSystem": "Gastrointestinal",
+   "site": "Duodenum",
+   "specimen": "Biopsy",
+   "stains": [
+    "CD3+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Total villous blunting with intraepithelial lymphocytosis."
+  },
+  {
+   "id": "test-case-15",
+   "sample": true,
+   "added": "2026-11-15T15:00:00.000Z",
+   "updated": "2026-11-15T15:00:00.000Z",
+   "caseNumber": "TEST-15",
+   "diagnosis": "Helicobacter gastritis",
+   "organSystem": "Gastrointestinal",
+   "site": "Stomach",
+   "specimen": "Biopsy",
+   "stains": [
+    "H. pylori immunostain+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Organisms visible on H&E at high power."
+  },
+  {
+   "id": "test-case-16",
+   "sample": true,
+   "added": "2026-11-16T15:00:00.000Z",
+   "updated": "2026-11-16T15:00:00.000Z",
+   "caseNumber": "TEST-16",
+   "diagnosis": "Gastrointestinal stromal tumor",
+   "organSystem": "Gastrointestinal",
+   "site": "Stomach",
+   "specimen": "Resection",
+   "stains": [
+    "CD117+",
+    "DOG1+",
+    "CD34+"
+   ],
+   "molecular": [
+    "KIT exon 11"
+   ],
+   "comments": "Made-up test case. Spindle cell type with skeinoid fibers."
+  },
+  {
+   "id": "test-case-17",
+   "sample": true,
+   "added": "2026-11-17T15:00:00.000Z",
+   "updated": "2026-11-17T15:00:00.000Z",
+   "caseNumber": "TEST-17",
+   "diagnosis": "Papillary thyroid carcinoma",
+   "organSystem": "Endocrine",
+   "site": "Thyroid",
+   "specimen": "Resection",
+   "stains": [
+    "TTF-1+",
+    "Thyroglobulin+"
+   ],
+   "molecular": [
+    "BRAF V600E"
+   ],
+   "comments": "Made-up test case. Many nuclear pseudoinclusions."
+  },
+  {
+   "id": "test-case-18",
+   "sample": true,
+   "added": "2026-11-18T15:00:00.000Z",
+   "updated": "2026-11-18T15:00:00.000Z",
+   "caseNumber": "TEST-18",
+   "diagnosis": "Papillary thyroid carcinoma",
+   "organSystem": "Endocrine",
+   "site": "Thyroid",
+   "specimen": "Fine needle aspiration",
+   "stains": [],
+   "molecular": [
+    "BRAF V600E"
+   ],
+   "comments": "Made-up test case."
+  },
+  {
+   "id": "test-case-19",
+   "sample": true,
+   "added": "2026-11-19T15:00:00.000Z",
+   "updated": "2026-11-19T15:00:00.000Z",
+   "caseNumber": "TEST-19",
+   "diagnosis": "Medullary thyroid carcinoma",
+   "organSystem": "Endocrine",
+   "site": "Thyroid",
+   "specimen": "Resection",
+   "stains": [
+    "Calcitonin+",
+    "CEA+",
+    "Congo red+",
+    "Thyroglobulin-"
+   ],
+   "molecular": [
+    "RET M918T"
+   ],
+   "comments": "Made-up test case. Abundant amyloid."
+  },
+  {
+   "id": "test-case-20",
+   "sample": true,
+   "added": "2026-11-20T15:00:00.000Z",
+   "updated": "2026-11-20T15:00:00.000Z",
+   "caseNumber": "TEST-20",
+   "diagnosis": "Pheochromocytoma",
+   "organSystem": "Endocrine",
+   "site": "Adrenal gland",
+   "specimen": "Resection",
+   "stains": [
+    "Synaptophysin+",
+    "GATA3+",
+    "S100+ sustentacular"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Well-formed zellballen."
+  },
+  {
+   "id": "test-case-21",
+   "sample": true,
+   "added": "2026-11-21T15:00:00.000Z",
+   "updated": "2026-11-21T15:00:00.000Z",
+   "caseNumber": "TEST-21",
+   "diagnosis": "Clear cell renal cell carcinoma",
+   "organSystem": "Genitourinary",
+   "site": "Kidney",
+   "specimen": "Resection",
+   "stains": [
+    "PAX8+",
+    "CAIX+",
+    "CK7-"
+   ],
+   "molecular": [
+    "VHL mutation"
+   ],
+   "comments": "Made-up test case. Delicate vascular network."
+  },
+  {
+   "id": "test-case-22",
+   "sample": true,
+   "added": "2026-11-22T15:00:00.000Z",
+   "updated": "2026-11-22T15:00:00.000Z",
+   "caseNumber": "TEST-22",
+   "diagnosis": "Prostatic adenocarcinoma, Gleason 4+3=7",
+   "organSystem": "Genitourinary",
+   "site": "Prostate",
+   "specimen": "Core biopsy",
+   "stains": [
+    "AMACR+",
+    "p63-",
+    "NKX3.1+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Cribriform glands present."
+  },
+  {
+   "id": "test-case-23",
+   "sample": true,
+   "added": "2026-11-23T15:00:00.000Z",
+   "updated": "2026-11-23T15:00:00.000Z",
+   "caseNumber": "TEST-23",
+   "diagnosis": "Seminoma",
+   "organSystem": "Genitourinary",
+   "site": "Testis",
+   "specimen": "Resection",
+   "stains": [
+    "OCT4+",
+    "CD117+",
+    "SALL4+",
+    "CD30-"
+   ],
+   "molecular": [
+    "Isochromosome 12p"
+   ],
+   "comments": "Made-up test case. Fried-egg cells with lymphocytic septa."
+  },
+  {
+   "id": "test-case-24",
+   "sample": true,
+   "added": "2026-11-24T15:00:00.000Z",
+   "updated": "2026-11-24T15:00:00.000Z",
+   "caseNumber": "TEST-24",
+   "diagnosis": "High-grade serous carcinoma",
+   "organSystem": "Gynecologic",
+   "site": "Ovary",
+   "specimen": "Resection",
+   "stains": [
+    "WT1+",
+    "PAX8+",
+    "p53 abnormal"
+   ],
+   "molecular": [
+    "TP53 mutation"
+   ],
+   "comments": "Made-up test case. Slit-like spaces and marked atypia."
+  },
+  {
+   "id": "test-case-25",
+   "sample": true,
+   "added": "2026-11-25T15:00:00.000Z",
+   "updated": "2026-11-25T15:00:00.000Z",
+   "caseNumber": "TEST-25",
+   "diagnosis": "Endometrioid carcinoma, FIGO grade 1",
+   "organSystem": "Gynecologic",
+   "site": "Uterus",
+   "specimen": "Resection",
+   "stains": [
+    "ER+",
+    "PAX8+",
+    "p53 wild type"
+   ],
+   "molecular": [
+    "PTEN mutation"
+   ],
+   "comments": "Made-up test case. Squamous morules."
+  },
+  {
+   "id": "test-case-26",
+   "sample": true,
+   "added": "2026-11-26T15:00:00.000Z",
+   "updated": "2026-11-26T15:00:00.000Z",
+   "caseNumber": "TEST-26",
+   "diagnosis": "Melanoma, superficial spreading",
+   "organSystem": "Skin",
+   "site": "Skin",
+   "specimen": "Excision",
+   "stains": [
+    "SOX10+",
+    "PRAME+",
+    "Melan-A+"
+   ],
+   "molecular": [
+    "BRAF V600E"
+   ],
+   "comments": "Made-up test case. Prominent pagetoid spread."
+  },
+  {
+   "id": "test-case-27",
+   "sample": true,
+   "added": "2026-11-27T15:00:00.000Z",
+   "updated": "2026-11-27T15:00:00.000Z",
+   "caseNumber": "TEST-27",
+   "diagnosis": "Basal cell carcinoma, nodular",
+   "organSystem": "Skin",
+   "site": "Skin",
+   "specimen": "Biopsy",
+   "stains": [
+    "BerEP4+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Peripheral palisading and clefting."
+  },
+  {
+   "id": "test-case-28",
+   "sample": true,
+   "added": "2026-11-28T15:00:00.000Z",
+   "updated": "2026-11-28T15:00:00.000Z",
+   "caseNumber": "TEST-28",
+   "diagnosis": "Follicular lymphoma",
+   "organSystem": "Hematopathology",
+   "site": "Lymph node",
+   "specimen": "Excision",
+   "stains": [
+    "CD20+",
+    "CD10+",
+    "BCL6+",
+    "BCL2+"
+   ],
+   "molecular": [
+    "t(14;18)"
+   ],
+   "comments": "Made-up test case. Back-to-back follicles without tingible body macrophages."
+  },
+  {
+   "id": "test-case-29",
+   "sample": true,
+   "added": "2026-11-29T15:00:00.000Z",
+   "updated": "2026-11-29T15:00:00.000Z",
+   "caseNumber": "TEST-29",
+   "diagnosis": "Classic Hodgkin lymphoma, nodular sclerosis",
+   "organSystem": "Hematopathology",
+   "site": "Lymph node",
+   "specimen": "Core biopsy",
+   "stains": [
+    "CD30+",
+    "CD15+",
+    "PAX5 weak+",
+    "CD45-"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Reed-Sternberg cells on nearly every field."
+  },
+  {
+   "id": "test-case-30",
+   "sample": true,
+   "added": "2026-11-30T15:00:00.000Z",
+   "updated": "2026-11-30T15:00:00.000Z",
+   "caseNumber": "TEST-30",
+   "diagnosis": "Schwannoma",
+   "organSystem": "",
+   "site": "",
+   "specimen": "",
+   "stains": [
+    "S100+",
+    "SOX10+"
+   ],
+   "molecular": [],
+   "comments": "Made-up test case. Left partly blank on purpose, for testing \"None selected\"."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+const {APP,APPFILE,PREV,OUT,FIX}=require('./lib.js');
+const {chromium}=require('./lib.js'),assert=require('assert');const U=APP;(async()=>{const b=await chromium.launch();const p=await b.newPage();p.setDefaultTimeout(5000);const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(U);
+const want=['t(14;18)(q32;q21)','ER+ (90%, strong)','BCL2','MYC'];await p.click('nav [data-view=add]');await p.getByLabel('Case number').first().fill('T-1');await p.getByLabel('Diagnosis').first().fill('FL');const m=p.locator('#add').getByLabel('Molecular').first();await m.click();await p.keyboard.type('t(14;18)(q32;q21),ER+ (90%, strong), BCL2; MYC');await p.keyboard.press('Enter');await p.click('#add >> text=Save case');
+const got=()=>p.evaluate(()=>state.cases[0].molecular);assert.deepEqual(await got(),want);
+const split=s=>p.evaluate(s=>splitTags(s),s);assert.deepEqual(await split('a, b;c\nd'),['a','b','c','d']);assert.deepEqual(await split('a (b; c'),['a (b','c']);assert.deepEqual(await split('x) y, z'),['x) y','z']);
+assert.deepEqual(await p.evaluate(()=>{const [h,r]=parseCSV(toCSV().replace(/^\ufeff/,''));return splitTags(r[6])}),want,'csv');
+await p.evaluate(()=>commit(s=>{s.cases.push({...s.cases[0],id:'b',caseNumber:'T-2',molecular:[]})}));await p.click('nav [data-view=table]');await p.click('#selectBtn');await p.click('#pickAll');await p.click('#pickEdit');await p.selectOption('#bField','molecular');await p.fill('#bValue','t(9;22), JAK2');await p.click('#bGo');assert.deepEqual(await p.evaluate(()=>state.cases[1].molecular),['t(9;22)','JAK2'],'batch');
+assert.deepEqual(errs,[]);console.log('TRANSLOCATION PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})
