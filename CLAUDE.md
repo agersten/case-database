@@ -94,6 +94,7 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 ## How the owner likes to work
 
 - Use plain, non-technical language, and keep explanations short.
+- **The owner is new to coding and GitHub.** Say what happened and what it means for them, not how it was done. Avoid terms such as branch, commit, merge and pull request, or explain them in a few everyday words. Give any steps they need to take one at a time, and recommend a choice rather than listing technical options.
 - **Show a preview image before changing the app** when a change affects how it looks, in light and dark mode where it matters. Offer two or three options when they ask for mockups, with a recommendation. Update the real file once they approve. Small changes with exact instructions can go straight in.
 - When they say "talk this through with me first", don't build anything yet.
 - Keep the interface simple and uncluttered. Other people may use it.
