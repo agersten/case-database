@@ -27,7 +27,8 @@ A searchable collection of pathology cases that can quickly be filtered, sorted,
 - **Step through** cases in large, readable text with the arrow keys.
 - **Edit or delete** several cases together, with Undo.
 - **Share** a view-only copy that others can search but not edit, with or without case numbers and comments.
-- **Import and export** backups and CSV spreadsheets, including of filtered and sorted lists.
+- **Import and export** backups and CSV spreadsheets.
+- **Export** filtered and sorted lists as CSV spreadsheets with one click.
 - **Switch** between light and dark mode.
 
 ## Keeping your cases safe
