@@ -120,6 +120,10 @@ When a request changes how the app behaves, update the matching check and add ne
 
 Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac computer, or opening the CSVs in Excel.
 
+## Version numbers
+
+`.github/workflows/release.yml` makes a GitHub release each time a change to `case-database.html` reaches `main`, adding one to the last number (v0.30, v0.31, ...) and attaching the app file. For a bigger jump, such as v1.0, the owner makes that release by hand and the next one carries on from it. The app itself does not show its version.
+
 ## Known problems
 
 - Data exists only in one browser on one computer. There is no sync. Moving to another computer means importing a backup.
