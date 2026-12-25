@@ -126,6 +126,8 @@ Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac co
 
 **Raise `VERSION` (near the top of the script in `case-database.html`) with every change to the app**, normally by 0.01 (0.31, 0.32, ...), or to whatever number the owner asks for. It shows at the bottom of Backup and sharing.
 
+**Get the owner's approval first, every time.** Show the change and propose the new number, then wait for a yes before raising `VERSION`. Ask again before merging to `main`, because that publishes the release. A yes to one is not a yes to the other.
+
 When a change to `case-database.html` reaches `main`, `.github/workflows/release.yml` reads `VERSION`, makes a GitHub release with that number and attaches the app file. If the number was already released it stops with an error. Numbers only go from the app to GitHub, so don't renumber releases by hand there.
 
 ## Known problems
