@@ -48,7 +48,10 @@ input:not([type=checkbox]):not([type=file]),select,textarea{background:var(--sur
 .menu{position:absolute;top:calc(100% + 4px);left:0;z-index:5;width:max-content;min-width:100%;max-width:min(320px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0004;padding:6px}
 .menu .opts{max-height:min(340px,50vh);overflow-y:auto}.menu label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}.menu label:hover{background:var(--tint)}
 .menu input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.menu .find{margin-bottom:6px}
-.menu .all{border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding-top:10px}.menu [hidden]{display:none}
+.menu .all{border-top:1px solid var(--line);margin-top:6px;padding:10px 0 6px;text-align:center}
+.menu .all label{display:inline-block;position:relative;padding:4px 0;width:72px;border:1px solid var(--accent);border-radius:6px 0 0 6px;color:var(--accent);font-weight:600}.menu .all label+label{border-radius:0 6px 6px 0;margin-left:-1px}
+.menu .all input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.menu .all label:has(:checked){background:var(--accent);color:var(--on)}.menu .all label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.menu [hidden]{display:none}
 #status{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:13px;min-height:28px;margin-bottom:6px}
 .link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
@@ -165,7 +168,7 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 'use strict';
 const SHELL = '<!doctype html>\n' + document.documentElement.outerHTML; // must run first: used to make view-only copies
 
-const VERSION = '0.34'; // raise this with every change to the app; GitHub reads it to number the release
+const VERSION = '0.35'; // raise this with every change to the app; GitHub reads it to number the release
 
 /* ============================== CATEGORIES ==============================
    To add a category, add a line here. Existing cases are kept as they are.
@@ -367,13 +370,14 @@ function fillMenu(f) {
     const list = h('div', {class:'opts'}, row(BLANK, 'None selected'), opts.map(o => row(norm(o), o)));
     const find = opts.length > 10 && h('input', {class:'find', type:'search', placeholder:'Find', 'aria-label':'Find in ' + f.label});
     if (find) find.oninput = () => { const t = norm(find.value.trim()); for (const l of list.children) l.hidden = !norm(l.textContent).includes(t); };
-    const all = f.type === 'tags' && h('label', {class:'all'}, h('input', {type:'checkbox', onchange:e => {
-      needAll[k] = e.target.checked; if (needAll[k]) filters[k] = filters[k].filter(v => v !== BLANK); render();
-    }}), h('span', {}, 'Only cases with all of these'));
+    const pick = (v, label, hint) => h('label', {title:hint}, h('input', {type:'radio', name:'match-' + k, 'aria-label':`${label}: ${hint}`, onchange:() => {
+      needAll[k] = v; if (v) filters[k] = filters[k].filter(x => x !== BLANK); render();
+    }}), label);
+    const all = f.type === 'tags' && h('div', {class:'all', role:'radiogroup', 'aria-label':'How to combine the ticked choices'}, pick(false, 'OR', 'Cases with any of these'), pick(true, 'AND', 'Only cases with all of these'));
     m.replaceChildren(...[find, list, all].filter(Boolean));
   }
   for (const b of m.querySelectorAll('.opts input')) b.checked = filters[k].includes(b.value);
-  const all = m.querySelector('.all'); if (all) { all.hidden = filters[k].filter(v => v !== BLANK).length < 2; all.firstChild.checked = !!needAll[k]; }
+  const all = m.querySelector('.all'); if (all) { all.hidden = filters[k].filter(v => v !== BLANK).length < 2; all.querySelectorAll('input')[needAll[k] ? 1 : 0].checked = true; }
   const n = filters[k].length, b = $('#flt-' + k);
   b.replaceChildren(h('span', {}, f.label), n ? h('b', {class:'n'}, n) : ''); b.classList.toggle('on', !!n);
   b.setAttribute('aria-label', `Filter by ${f.label}` + (n ? `, ${n} ticked` : ''));
@@ -386,7 +390,7 @@ function showFilters() {
   $('#flag').hidden = $('#clear').hidden = $('#chips').hidden = !on;
   $('#q').classList.toggle('on', !!q);
   $('#chips').replaceChildren(...(q ? [chip(`Search: ${q}`, () => { $('#q').value = ''; })] : []),
-    ...FILTERS.flatMap(f => filters[f.key].map(v => chip(`${f.label}${needAll[f.key] ? ' (all)' : ''}: ${nameOf(f.key, v)}`, () => { filters[f.key] = filters[f.key].filter(x => x !== v); }))));
+    ...FILTERS.flatMap(f => filters[f.key].map(v => chip(`${f.label}${needAll[f.key] ? ' (AND)' : f.type === 'tags' && filters[f.key].length > 1 ? ' (OR)' : ''}: ${nameOf(f.key, v)}`, () => { filters[f.key] = filters[f.key].filter(x => x !== v); }))));
 }
 function clearAll() { $('#q').value = ''; for (const k in filters) filters[k] = []; render(); }
 

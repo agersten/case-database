@@ -21,7 +21,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 
 - **Table:** sortable columns; column titles, case count and filter bar stay in place while scrolling. Clicking a row opens the case. A small button copies the case number.
 - **By diagnosis:** organ system headings (collapsible, remembered), then diagnosis, then organ, then case numbers.
-- **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also offer "only cases with all of these". Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered.
+- **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also have an OR / AND switch (AND means only cases with all of them), which appears once two or more are ticked; the chips then say (OR) or (AND). Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered.
 - **Case screen:** large text, with previous/next arrows (and arrow keys) that follow the current filter and sort order.
 - **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
 - **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
