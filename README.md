@@ -33,7 +33,7 @@ A searchable pathology case information viewer that can quickly be filtered, sor
 
 ## How many cases it can hold
 
-The app works best with up to about 2,000 cases. Adding more than that may make it sluggish when opening, searching or saving.
+The app works best with up to a few thousand cases. Adding more than that may make it sluggish when opening, searching or saving.
 
 ## Keeping your cases safe
 
