@@ -31,6 +31,10 @@ A searchable pathology case information viewer that can quickly be filtered, sor
 - **Share** a view-only copy that others can search and export as CSV but not edit, with or without case numbers and comments.
 - **Switch** between light and dark mode.
 
+## How many cases it can hold
+
+The app works best with up to about 2,000 cases. Adding more than that may make it sluggish when opening, searching or saving.
+
 ## Keeping your cases safe
 
 **Your cases are stored in your browser, not in the app file.** They exist only in that browser on that computer, and clearing its browsing data erases them.
