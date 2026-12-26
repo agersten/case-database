@@ -172,7 +172,7 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 'use strict';
 const SHELL = '<!doctype html>\n' + document.documentElement.outerHTML; // must run first: used to make view-only copies
 
-const VERSION = '0.36'; // raise this with every change to the app; GitHub reads it to number the release
+const VERSION = '0.37'; // raise this with every change to the app; GitHub reads it to number the release
 
 /* ============================== CATEGORIES ==============================
    To add a category, add a line here. Existing cases are kept as they are.
@@ -456,7 +456,9 @@ function render() {
     !viewer && h('div', {class:'actions', style:'justify-content:center'}, h('button', {class:'btn primary', onclick:addCase}, 'Add case'), h('button', {class:'btn primary', onclick:() => importPicker(false).click()}, 'Import'), h('button', {class:'btn primary', onclick:loadSamples}, 'Load sample cases'))));
   showColumns();
   const list = shown = matches();
-  $('#csvBtn').hidden = viewer || !!pick || !active() || !list.length;
+  $('#csvBtn').hidden = !!pick || !list.length || !(viewer || active()); // view-only copies have no Backup and sharing box, so there this also saves the full list
+  $('#csvBtn').textContent = active() ? 'Save these as CSV' : 'Save all as CSV';
+  $('#csvBtn').title = active() ? 'Save only the cases shown here' : 'Save every case, in the order shown';
   $('#count').textContent = active() ? `${list.length} of ${plural(state.cases.length, 'case')}` : plural(state.cases.length, 'case');
   showFilters();
   $('#results').replaceChildren(!list.length ? h('div', {class:'empty'}, h('h2', {}, 'No matching cases'), h('p', {}, 'Try fewer words or clear a filter.')) : view === 'table' ? table(list) : browse(list));
@@ -804,13 +806,13 @@ function viewCopy(withNumbers, withComments) {
 }
 function toCSV(cases = state.cases) {
   const q = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const row = c => [...FIELDS.map(f => Array.isArray(c[f.key]) ? c[f.key].join('; ') : c[f.key] || ''), c.added || ''];
-  return '\ufeff' + [[...FIELDS.map(f => f.label), 'Added'], ...cases.map(row)].map(r => r.map(q).join(',')).join('\r\n');
+  const row = c => [...FIELDS.map(f => Array.isArray(c[f.key]) ? c[f.key].join('; ') : c[f.key] || ''), ...(viewer ? [] : [c.added || ''])]; // the date added is never shown in a view-only copy, so its CSVs leave it out
+  return '\ufeff' + [[...FIELDS.map(f => f.label), ...(viewer ? [] : ['Added'])], ...cases.map(row)].map(r => r.map(q).join(',')).join('\r\n');
 }
 // Only the cases now on screen, in the order shown
 function saveShown() {
   const list = onScreen();
-  const name = `case-database-filtered-${stamp()}.csv`;
+  const name = `case-database-${active() ? 'filtered-' : ''}${stamp()}.csv`;
   download(name, toCSV(list), 'text/csv'); toast(`Saved ${plural(list.length, 'case')} to ${name}.`);
 }
 function parseCSV(s) {

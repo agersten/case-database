@@ -26,7 +26,7 @@ A searchable pathology case information viewer that can quickly be filtered, sor
 - **Find** cases by searching everything at once, or by combining filters.
 - **Step through** cases in large, readable text with the arrow keys.
 - **Edit or delete** several cases together, with Undo.
-- **Share** a view-only copy that others can search but not edit, with or without case numbers and comments.
+- **Share** a view-only copy that others can search and export as CSV but not edit, with or without case numbers and comments.
 - **Import and export** backups and CSV spreadsheets.
 - **Export** filtered and sorted lists as CSV spreadsheets with one click.
 - **Switch** between light and dark mode.

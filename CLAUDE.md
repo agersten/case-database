@@ -28,6 +28,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 - **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo.
 - **Empty screen:** "No cases yet" has Add case, Import and Load sample cases, all solid blue. Import opens the same file chooser as Backup and sharing, but goes straight to the cases afterward.
 - **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup, and the arrow-into-a-file button beside it imports, going straight to the cases afterward. "Save these as CSV" in the filter bar exports only what is on screen.
+- **View-only copies** can export CSVs too: the same link is always there, saying "Save all as CSV" when nothing is filtered. Left-out case numbers appear as "Example 1" and so on, left-out comments are blank, and the date added is not included because these copies never show it.
 - The bottom of Backup and sharing shows "Case Database Version ..." and "Created by Adam Gersten". View-only copies don't have that box, so they don't show it.
 - Light and dark mode (a moon or sun button in the header, showing what a click switches to), colored organ system labels, and a blue microscope beside the title and on the browser tab.
 
