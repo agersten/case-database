@@ -72,7 +72,11 @@ td{overflow-wrap:break-word;max-width:240px}td.diagnosis{font-weight:600;min-wid
 .organ-label{display:inline-block;background:var(--light);border-radius:6px;padding:1px 9px;overflow-wrap:break-word}[data-theme=dark] .organ-label{background:var(--dark)}
 td.organSystem .organ-label{margin-left:-2px}td.site{min-width:112px}
 .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#tasks{margin-left:auto;display:flex;gap:18px;flex:none}
+#tasks{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 18px;flex:none;max-width:100%}
+#columns{position:relative}#flt-columns.hiding{color:var(--bad);font-weight:700;font-size:15px}
+#menu-columns{color:var(--ink);font-size:15px;min-width:210px}#menu-columns .foot{border-top:1px solid var(--line);margin-top:6px;padding:10px 8px 6px}#menu-columns .link:disabled{color:var(--muted);text-decoration:none;cursor:default}
+/* with columns hidden, the rest share the room */
+table.fewer td{max-width:none}.fewer .caseNumber,.fewer .organSystem,.fewer .specimen{width:1%}.fewer td.specimen{min-width:130px}.fewer td.organSystem{min-width:150px}
 /* While a search or filter is on, this bar turns blue and stays in view */
 #stick{display:flow-root;position:sticky;top:0;z-index:2;background:var(--bg)}
 #status.filtered{background:var(--hl);border:1px solid var(--accent);border-radius:8px;color:var(--ink);font-size:15px;padding:8px 12px;margin-bottom:10px;flex-wrap:wrap;gap:8px 12px}
@@ -157,7 +161,7 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 <main>
   <div id="problem" role="alert" hidden></div>
   <div id="tools"></div>
-  <div id="stick"><div id="status"><b id="flag">Filtered</b><span id="count" role="status"></span><span id="chips"></span><button class="btn" id="clear">Clear all</button><span id="tasks"><button class="link" id="csvBtn" title="Save only the cases shown here">Save these as CSV</button><button class="link" id="selectBtn">Select cases</button></span></div>
+  <div id="stick"><div id="status"><b id="flag">Filtered</b><span id="count" role="status"></span><span id="chips"></span><button class="btn" id="clear">Clear all</button><span id="tasks"><button class="link" id="csvBtn" title="Save only the cases shown here">Save these as CSV</button><span id="columns"></span><button class="link" id="selectBtn">Select cases</button></span></div>
   <div id="pickBar" role="region" aria-label="Selected cases" hidden></div></div>
   <section id="results"></section>
 </main>
@@ -330,6 +334,24 @@ function buildTools() {
       h('div', {class:'menu', id:'menu-' + f.key, role:'group', 'aria-label':'Filter by ' + f.label}))));
   for (const f of FILTERS) $('#menu-' + f.key).hidden = true;
 }
+// Columns hidden in the table. Never saved, on purpose: every column is back when the app is opened again
+const ALWAYS = ['caseNumber', 'diagnosis'], hiddenCols = new Set();
+function buildColumns() {
+  const showAll = h('button', {type:'button', class:'link', onclick:() => { hiddenCols.clear(); render(); $('#menu-columns input').focus(); }}, 'Show all');
+  const tick = f => h('label', {}, h('input', {type:'checkbox', value:f.key, onchange:e => {
+    if (e.target.checked) hiddenCols.delete(f.key); else { hiddenCols.add(f.key); if (sort.key === f.key) sort = {key:'added', dir:-1}; } // no sorting by a column nobody can see
+    render();
+  }}), h('span', {}, f.label));
+  $('#columns').append(h('button', {type:'button', class:'link', id:'flt-columns', 'aria-expanded':'false', 'aria-controls':'menu-columns', onclick:() => openMenu === 'columns' ? closeMenu() : showMenu('columns')}),
+    h('div', {class:'menu', id:'menu-columns', role:'group', 'aria-label':'Columns to show'}, h('div', {class:'opts'}, FIELDS.filter(f => !ALWAYS.includes(f.key)).map(tick)), h('div', {class:'foot'}, showAll)));
+  $('#menu-columns').hidden = true;
+}
+function showColumns() {
+  const n = hiddenCols.size, b = $('#flt-columns');
+  $('#columns').hidden = view !== 'table'; b.textContent = n ? `Columns (${n} hidden)` : 'Columns'; b.classList.toggle('hiding', !!n);
+  for (const i of $('#menu-columns').querySelectorAll('input')) i.checked = !hiddenCols.has(i.value);
+  $('#menu-columns .link').disabled = !n;
+}
 // Filter menus: tick as many as you like, the menu stays open until you click elsewhere
 let openMenu = null, byMouse = false;
 function closeMenu(refocus) {
@@ -432,6 +454,7 @@ function render() {
   if (none) return void $('#results').replaceChildren(h('div', {class:'empty'}, h('h2', {}, 'No cases yet'),
     h('p', {}, viewer ? 'This copy was made from an empty database.' : 'Add your first case, import from backup file or CSV, or load 30 made-up sample cases to see how the views work. You can remove them in one click. More details in Backup and sharing menu.'),
     !viewer && h('div', {class:'actions', style:'justify-content:center'}, h('button', {class:'btn primary', onclick:addCase}, 'Add case'), h('button', {class:'btn primary', onclick:() => importPicker(false).click()}, 'Import'), h('button', {class:'btn primary', onclick:loadSamples}, 'Load sample cases'))));
+  showColumns();
   const list = shown = matches();
   $('#csvBtn').hidden = viewer || !!pick || !active() || !list.length;
   $('#count').textContent = active() ? `${list.length} of ${plural(state.cases.length, 'case')}` : plural(state.cases.length, 'case');
@@ -459,11 +482,12 @@ function table(list) {
     return !x || !y ? (!x) - (!y) : cmp(x, y) * sort.dir;
   });
   const sortBy = k => { sort = {key:k, dir: sort.key === k ? -sort.dir : 1}; render(); $('#sort-' + k).focus({preventScroll:true}); };
-  return h('div', {class:'scroll'}, h('table', {},
-    h('thead', {}, h('tr', {}, pick && h('th', {class:'box', scope:'col'}, h('input', {type:'checkbox', id:'pickAll', 'aria-label':'Select all cases shown', onclick:e => { for (const c of list) e.target.checked ? pick.add(c.id) : pick.delete(c.id); syncPick(); }})), FIELDS.map(f => h('th', {scope:'col', 'aria-sort': sort.key === f.key && (sort.dir > 0 ? 'ascending' : 'descending')},
+  const cols = FIELDS.filter(f => !hiddenCols.has(f.key));
+  return h('div', {class:'scroll'}, h('table', hiddenCols.size ? {class:'fewer', style:`min-width:${cols.length * 125}px`} : {},
+    h('thead', {}, h('tr', {}, pick && h('th', {class:'box', scope:'col'}, h('input', {type:'checkbox', id:'pickAll', 'aria-label':'Select all cases shown', onclick:e => { for (const c of list) e.target.checked ? pick.add(c.id) : pick.delete(c.id); syncPick(); }})), cols.map(f => h('th', {class:f.key, scope:'col', 'aria-sort': sort.key === f.key && (sort.dir > 0 ? 'ascending' : 'descending')},
       h('button', {id:'sort-' + f.key, onclick:() => sortBy(f.key)}, f.label + (sort.key === f.key ? (sort.dir > 0 ? ' ▲' : ' ▼') : '')))))),
     h('tbody', {}, list.map(c => h('tr', {'data-id':c.id, onmousedown:e => { if (pick && e.shiftKey) e.preventDefault(); }, onclick:e => { if (pick) togglePick(c.id, e.shiftKey); else if (!selecting()) showCase(c.id); }},
-      pick && h('td', {class:'box'}, h('input', {type:'checkbox', 'aria-label':'Select ' + c.caseNumber})), FIELDS.map(f =>
+      pick && h('td', {class:'box'}, h('input', {type:'checkbox', 'aria-label':'Select ' + c.caseNumber})), cols.map(f =>
       h('td', {class:f.key}, f.key === 'caseNumber' ? slide(c) : f.key === 'diagnosis' ? h('div', pick ? {} : opens(c), c.diagnosis) : f.key === 'organSystem' ? c.organSystem && organLabel(c.organSystem) : h('div', {class:'clip'}, text(c[f.key])))))))));
 }
 /* ---------- select mode: change several cases at once ---------- */
@@ -892,7 +916,7 @@ systemDark.addEventListener('change', paint);
 paint();
 
 /* ---------- start ---------- */
-buildTools(); buildPickBar(); $('#csvBtn').onclick = saveShown; $('#selectBtn').onclick = () => setPicking(true);
+buildTools(); buildColumns(); buildPickBar(); $('#csvBtn').onclick = saveShown; $('#selectBtn').onclick = () => setPicking(true);
 if (viewer) { $('nav [data-view=add]').remove(); $('#ownerBtns').remove(); }
 else { $('#dataBtn').onclick = dataDialog; $('#saveBtn').onclick = backup; $('#importBtn').onclick = () => importPicker(false).click(); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.view));

@@ -20,6 +20,7 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 ## What it does
 
 - **Table:** sortable columns; column titles, case count and filter bar stay in place while scrolling. Clicking a row opens the case. A small button copies the case number.
+- **Columns:** a link beside "Select cases", in the table view only, opens tick boxes to hide any column except case number and diagnosis. While any are hidden it turns red and bold and says "Columns (2 hidden)". Hiding affects only the table; search, filters, the case screen and CSVs still use everything. Hiding the sorted column goes back to newest first.
 - **By diagnosis:** organ system headings (collapsible, remembered), then diagnosis, then organ, then case numbers.
 - **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also have an OR / AND switch (AND means only cases with all of them), which appears once two or more are ticked; the chips then say (OR) or (AND). Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered.
 - **Case screen:** large text, with previous/next arrows (and arrow keys) that follow the current filter and sort order.
@@ -80,6 +81,7 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 | Import adds rather than replaces | Importing can't wipe out existing cases |
 | CSV cells starting with `=`, `+`, `-` or `@` get a leading apostrophe | Stops spreadsheets from running them as formulas; removed again on import |
 | Dark mode backgrounds are near-black neutral gray (`--bg` `#0c0c0c`, `--surface` `#191919`) | The owner chose this over the earlier purple tint, a lighter charcoal, true black, blue slate and soft gray |
+| Hidden columns are never saved; every column is back when the app is reopened or refreshed | The owner asked for this, so nobody thinks information is missing |
 | Sample organs are plain ("Lung", not "Left upper lobe") | The owner uses this category for the organ, without laterality |
 
 ## Tried, and not kept
