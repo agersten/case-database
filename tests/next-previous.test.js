@@ -18,7 +18,7 @@ await p.evaluate(n=>commit(s=>{s.cases=s.cases.filter(c=>c.caseNumber!==n)}),f[1
 // reopening uses the new list; a single case has no arrows
 const g=await rows();assert.equal(g.length,f.length-1-0);await p.fill('#q',g[0]);await p.waitForTimeout(250);await p.click('tbody .slide');assert.equal(await p.locator('.step').count(),0);await p.keyboard.press('ArrowRight');assert.equal(await num(),g[0]);await p.keyboard.press('Escape');await p.click('#clear');
 // By diagnosis: top to bottom as on the page
-await p.click('nav [data-view=browse]');const w=await p.$$eval('.organ .slide',a=>a.map(e=>e.textContent));assert.equal(w.length,29);await p.click('.organ .slide >> nth=0');await walk(w);await p.keyboard.press('Escape');
+await p.click('nav [data-view=browse]');await p.click('#foldAll');const w=await p.$$eval('.organ .slide',a=>a.map(e=>e.textContent));assert.equal(w.length,29);await p.click('.organ .slide >> nth=0');await walk(w);await p.keyboard.press('Escape');
 await p.click('#themeBtn');await p.click('.organ .slide >> nth=0');if(shots){await p.mouse.move(2,2);await p.evaluate(()=>dlg.focus());await p.screenshot({path:OUT+'/step-dark.png'})}
 await p.setViewportSize({width:390,height:780});assert.equal(await p.evaluate(()=>dlg.scrollWidth-dlg.clientWidth),0);
 assert.deepEqual(errs,[]);console.log('STEP PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})

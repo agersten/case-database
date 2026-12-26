@@ -267,7 +267,7 @@ function readDb(key = 'state') {
   });
 }
 function writeDb() { try { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(state, 'state'); t.commit?.(); } catch { /* localStorage still has it */ } }
-// Display settings (dark mode, collapsed headings) are kept in both stores too
+// The dark mode setting is kept in both stores too
 function savePref(key, value) {
   try { localStorage.setItem(key, value); } catch {}
   try { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(value, key); t.commit?.(); } catch {}
@@ -275,9 +275,8 @@ function savePref(key, value) {
 async function boot() {
   if (viewer) return load();
   db = await openDb();
-  const [t, c] = await Promise.all([readDb(THEME), readDb(FOLD)]);
+  const t = await readDb(THEME);
   if (t) { theme = t; paint(); }
-  if (c) try { folded = new Set(JSON.parse(c)); } catch {}
   const local = readLocal(), copy = await readDb();
   // First run with nothing found: look once more with a fresh page before believing it is empty
   if (db && !local && !copy && performance.getEntriesByType('navigation')[0]?.type !== 'reload') { location.reload(); return new Promise(() => {}); }
@@ -584,21 +583,20 @@ function group(list, k, missing) {
   for (const c of list) { const n = norm(c[k] || ''); if (!m.has(n)) m.set(n, {name:c[k] || missing, blank:!n, cases:[]}); m.get(n).cases.push(c); }
   return [...m.values()].sort((a, b) => a.blank - b.blank || cmp(a.name, b.name));
 }
-// Collapsed headings are remembered. A search opens every group so no match is hidden.
-const FOLD = 'caseIndex.collapsed';
-let folded = new Set(), searchFolded = new Set(), lastSearch = '';
-try { folded = new Set(JSON.parse(localStorage.getItem(FOLD)) || []); } catch {}
+// Clicking the By diagnosis tab always starts with every heading collapsed; nothing is remembered.
+// Changing the search or filters while there opens every group so no match is hidden.
+let opened = new Set(), searchOpened = new Set(), lastSearch = '';
+const searchKey = () => active() ? JSON.stringify([$('#q').value, filters]) : '';
+function collapseAll() { opened = new Set(); searchOpened = new Set(); lastSearch = searchKey(); }
 function browse(list) {
-  const search = active() ? JSON.stringify([$('#q').value, filters]) : '';
-  if (search !== lastSearch) { searchFolded = new Set(); lastSearch = search; }
-  const shut = search ? searchFolded : folded, organs = group(list, 'organSystem', 'No organ system');
+  const search = searchKey(), organs = group(list, 'organSystem', 'No organ system');
   const id = o => o.blank ? '' : norm(o.name);
-  const keep = () => { if (!search) savePref(FOLD, JSON.stringify([...folded])); render(); };
-  const allShut = organs.every(o => shut.has(id(o)));
-  const all = h('button', {class:'link', id:'foldAll', onclick:() => { organs.forEach(o => allShut ? shut.delete(id(o)) : shut.add(id(o))); keep(); $('#foldAll').focus(); }}, allShut ? 'Expand all' : 'Collapse all');
+  if (search !== lastSearch) { searchOpened = new Set(organs.map(id)); lastSearch = search; }
+  const open = search ? searchOpened : opened, allShut = !organs.some(o => open.has(id(o)));
+  const all = h('button', {class:'link', id:'foldAll', onclick:() => { organs.forEach(o => allShut ? open.add(id(o)) : open.delete(id(o))); render(); $('#foldAll').focus(); }}, allShut ? 'Expand all' : 'Collapse all');
   return h('div', {}, h('div', {style:'margin-bottom:8px'}, all), organs.map((o, n) => {
-    const closed = shut.has(id(o));
-    const head = h('button', {id:'organ-' + n, 'aria-expanded':String(!closed), onclick:() => { closed ? shut.delete(id(o)) : shut.add(id(o)); keep(); $('#organ-' + n).focus(); }}, h('span', {class:'chev'}), o.blank ? o.name : organLabel(o.name), h('span', {class:'count'}, plural(o.cases.length, 'case')));
+    const closed = !open.has(id(o));
+    const head = h('button', {id:'organ-' + n, 'aria-expanded':String(!closed), onclick:() => { closed ? open.add(id(o)) : open.delete(id(o)); render(); $('#organ-' + n).focus(); }}, h('span', {class:'chev'}), o.blank ? o.name : organLabel(o.name), h('span', {class:'count'}, plural(o.cases.length, 'case')));
     head.firstChild.outerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg>';
     return h('section', {class:'organ' + (closed ? ' closed' : '')}, h('h2', {}, head),
       !closed && group(o.cases, 'diagnosis', 'No diagnosis').map(d => h('div', {class:'dx'},
@@ -608,6 +606,7 @@ function browse(list) {
 }
 function go(v) {
   if (v === 'add') return addCase();
+  if (v === 'browse') collapseAll();
   view = v; pick = null; render(); scrollTo(0, 0);
 }
 

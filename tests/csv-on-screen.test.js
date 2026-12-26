@@ -6,7 +6,7 @@ assert(!await p.isVisible('#csvBtn'),'hidden when unfiltered');await setFilter(p
 let r=await save();assert.match(r.name,/^case-database-filtered-.*\.csv$/);assert.deepEqual(r.ids,await screen());assert.equal(r.ids.length,4);console.log(JSON.stringify(r.t.slice(0,120)));assert.match(await p.textContent('#toast'),/Saved 4 cases/);
 if(shots)await p.screenshot({path:OUT+'/csv.png'});
 await p.click('#sort-diagnosis');await p.click('#sort-diagnosis');r=await save();assert.deepEqual(r.ids,await screen(),'follows sort');
-await p.click('nav [data-view=browse]');r=await save();assert.deepEqual(r.ids,await screen(),'browse order');assert.equal(r.ids.length,4);
+await p.click('nav [data-view=browse]');await p.click('#foldAll');r=await save();assert.deepEqual(r.ids,await screen(),'browse order');assert.equal(r.ids.length,4);
 await p.fill('#q','zzzz');assert(!await p.isVisible('#csvBtn'));await p.click('#clear');await p.click('nav [data-view=table]');await p.fill('#q','p40');r=await save();assert.deepEqual(r.ids,await screen());await p.click('#selectBtn');assert(!await p.isVisible('#csvBtn'));await p.click('#pickBar >> text=Done');await p.click('#clear');
 // the full CSV still has everything, and a filtered file imports again
 await p.fill('#q','p40');await p.click('#dataBtn');const [d]=await Promise.all([p.waitForEvent('download'),p.click('dialog >> text=Save CSV')]);assert.equal([...fs.readFileSync(await d.path(),'utf8').matchAll(/^"?SAMPLE-/gm)].length,8);await p.keyboard.press('Escape');

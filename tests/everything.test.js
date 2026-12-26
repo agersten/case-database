@@ -18,7 +18,7 @@ await fill('Case number','s26-1');assert.match(await p.textContent('#add'),/Alre
 await fill('Case number','S26-2');await fill('Diagnosis','CHORDOMA <b>x</b></script>');await p.keyboard.press('Enter');
 await p.screenshot({path:S+'/add.png'});
 await p.reload();assert.equal(await p.textContent('#count'),'2 cases');
-await nav('browse');assert.equal(await p.locator('.dx').count(),1);assert.match(await p.textContent('.organ h2'),/Bone and soft tissue/);
+await nav('browse');assert.equal(await p.locator('.dx').count(),0);await p.click('#foldAll');assert.equal(await p.locator('.dx').count(),1);assert.match(await p.textContent('.organ h2'),/Bone and soft tissue/);
 // samples, search, filter, sort
 await p.click('#dataBtn');await p.screenshot({path:S+'/data.png'});await p.click('text=Load sample cases');await p.locator('dialog').getByText('Close').click();
 await p.screenshot({path:S+'/browse.png'});await nav('table');
@@ -32,8 +32,8 @@ const row=p.locator('tr',{hasText:'S26-2'});await row.locator('.slide').click();
 const th=()=>p.evaluate(()=>document.documentElement.dataset.theme);assert.equal(await th(),'light');await p.click('#themeBtn');assert.equal(await th(),'dark');await p.reload();assert.equal(await th(),'dark');assert.equal(await p.getAttribute('#themeBtn','aria-label'),'Light mode');await p.click('#themeBtn');assert.equal(await th(),'light');
 await p.locator('tr',{hasText:'SAMPLE-05'}).locator('.copy').click();assert.equal(await clip(),'SAMPLE-05');assert.match(await T(),/Copied SAMPLE-05/);assert(!await p.isVisible('#dlg'));
 await p.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject()});await row.locator('.copy').click();await p.waitForSelector('#toast:has-text("Copied S26-2")');assert.equal(await clip(),'S26-2');
-await nav('browse');const dx=()=>p.locator('.dx').count();const full=await dx();
-await p.click('.organ h2 button:has-text("Thoracic")');assert.equal(await dx(),full-2);await p.reload();await nav('browse');assert.equal(await dx(),full-2);
+await nav('browse');const dx=()=>p.locator('.dx').count();assert.equal(await dx(),0);await p.click('#foldAll');const full=await dx();
+await p.click('.organ h2 button:has-text("Thoracic")');assert.equal(await dx(),full-2);
 await p.fill('#q','squamous');assert.equal(await dx(),1);await p.click('.organ h2 button');assert.equal(await dx(),0);await p.fill('#q','');assert.equal(await dx(),full-2);
 await p.click('#foldAll');assert.equal(await dx(),0);assert.equal(await p.textContent('#foldAll'),'Expand all');await p.click('#foldAll');assert.equal(await dx(),full);
 await p.locator('.organ h2 button').first().focus();await p.keyboard.press('Enter');assert.equal(await dx(),full-1);await p.keyboard.press('Enter');assert.equal(await dx(),full);

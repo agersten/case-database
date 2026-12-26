@@ -12,7 +12,7 @@ const v=await copy('full',true,true);assert.equal(await v.textContent('#csvBtn')
 let r=await down(v,'#csvBtn');assert.match(r.name,/^case-database-\d.*\.csv$/);assert.equal(ids(r.t).length,8);assert.deepEqual(ids(r.t),await screen(v));assert(r.t.includes('Made-up example'));assert(!/Added/.test(r.t.split('\r\n')[0]),'no date added');
 await v.click('#sort-diagnosis');r=await down(v,'#csvBtn');assert.deepEqual(ids(r.t),await screen(v),'follows sort');
 await setFilter(v,'organSystem','Thoracic','Skin');assert.equal(await v.textContent('#csvBtn'),'Save these as CSV');r=await down(v,'#csvBtn');assert.match(r.name,/^case-database-filtered-/);assert.equal(ids(r.t).length,4);assert.deepEqual(ids(r.t),await screen(v));
-await v.click('nav [data-view=browse]');r=await down(v,'#csvBtn');assert.deepEqual(ids(r.t),await screen(v),'grouped order');
+await v.click('nav [data-view=browse]');await v.click('#foldAll');r=await down(v,'#csvBtn');assert.deepEqual(ids(r.t),await screen(v),'grouped order');
 await v.fill('#q','zzzz');assert(!await v.isVisible('#csvBtn'),'nothing to save');
 // without numbers or comments: they are in neither the file nor any CSV
 const n=await copy('private',false,false),src=await n.evaluate(()=>document.querySelector('#embedded').textContent);
