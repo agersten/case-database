@@ -127,6 +127,12 @@ When a request changes how the app behaves, update the matching check and add ne
 
 Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac computer, or opening the CSVs in Excel.
 
+## The guide for colleagues
+
+`guide/about-case-database.html` is a scroll-down product page with pictures of the app, for showing it to other pathologists. The owner chose this over a working demo so nobody mistakes it for the app. It is one self-contained file that can be emailed or hosted as a Claude artifact.
+
+Don't edit it directly. Change the words or layout in `guide/page.html`, then run `node guide/build.js`, which takes fresh pictures of the app using the made-up sample cases. Do this after any version that looks noticeably different, then republish the hosted copy. It is not part of the app, so changing it doesn't need a new `VERSION`.
+
 ## Version numbers
 
 **Raise `VERSION` (near the top of the script in `case-database.html`) with every change to the app**, normally by 0.01 (0.31, 0.32, ...), or to whatever number the owner asks for. It shows at the bottom of Backup and sharing.
