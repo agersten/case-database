@@ -26,7 +26,7 @@ img{display:block;width:100%;height:auto}
 header{background:var(--blue);color:#fff;padding:34px 0 0;height:760px;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px}
 .logo svg{width:26px;height:32px;fill:#fff}.logo path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round}
-.say{width:500px;margin-top:100px}.say p{max-width:430px}
+.say{width:500px;margin-top:84px}.say p{max-width:470px}
 .back{position:absolute;left:calc(50% + 10px);top:110px;width:1080px}
 .front{position:absolute;left:calc(50% - 40px);top:430px;width:460px;border-radius:10px;box-shadow:0 18px 50px #0007}
 /* find */
@@ -41,42 +41,42 @@ header{background:var(--blue);color:#fff;padding:34px 0 0;height:760px;position:
 .sheet thead th,.sheet tbody th{background:#f1f1f1;color:#555;text-align:center}.sheet tbody tr:first-child td{font-weight:700}
 .sheet col:first-child{width:38px}.sheet col:nth-child(2){width:12.5%}.sheet col:nth-child(3){width:23%}.sheet col:nth-child(4){width:14%}
 /* the rest */
-.dx{grid-template-columns:1.9fr 1fr}.read{grid-template-columns:1fr 1.5fr}.add{grid-template-columns:1fr 560px}.share{grid-template-columns:1.7fr 1fr}
-.note{border-top:2px solid var(--blue);margin-top:34px;padding-top:22px}.note p{margin-top:8px}
+.dx{grid-template-columns:1.9fr 1fr}.read{grid-template-columns:1fr 1.5fr}.share{grid-template-columns:1.7fr 1fr}
+.import ol{grid-template-columns:repeat(3,1fr);margin-bottom:48px}.import li::before{color:var(--blue)}.import li p{color:var(--soft)}
+.import .sheet{margin:0;width:100%}.import .pic{position:relative;margin-top:28px}.import .ring{left:80.1%;top:3.6%;width:4.2%;height:8.4%}.import .sheet col:nth-child(4){width:15%}.import .sheet col:nth-child(3){width:18.5%}.import .sheet col:nth-child(2){width:11%}
 .private{background:var(--deep);color:#fff}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:48px}.three p{margin-top:10px;color:#dbe6f7}
 .start{background:var(--blue);color:#fff}
 ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px;counter-reset:n}
 li{counter-increment:n}li::before{content:counter(n);display:block;font:700 44px/1 Display,Inter,sans-serif;margin-bottom:16px}li p{margin-top:8px;color:#e4edfb}
-.start .ask{margin-top:48px;font-size:22px;font-weight:700}
 footer{padding:26px 0;font-size:15px;color:var(--soft)}footer .w{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
 @media(max-width:1000px){
  section{padding:60px 0}.split,.excel .top{grid-template-columns:minmax(0,1fr)!important;gap:34px}.dx .words,.share .words{order:-1}
  header{height:auto;padding-bottom:0}.say{width:auto;margin-top:44px}.say p{max-width:none}
  .back{position:static;width:900px;margin:40px 0 0 24px;height:400px}.front{display:none}
- .find .pic{width:900px}.add .pic{max-width:560px}
- .three{grid-template-columns:1fr;gap:28px}ol{grid-template-columns:1fr 1fr}
- .sheet{width:100%;margin-top:-30px}.sheet .opt{display:none}
+ .find .pic{width:900px}
+ .three,.import ol{grid-template-columns:1fr;gap:28px}.start ol{grid-template-columns:1fr 1fr}
+ .sheet{width:100%;margin-top:-30px}.import .sheet col:nth-child(3){width:30%}.import .sheet col:nth-child(4){width:24%}.import .sheet col:nth-child(2){width:16%}.sheet .opt{display:none}
 }
 @media(max-width:600px){
- body{font-size:17px}.w{width:calc(100% - 36px)}ol{grid-template-columns:1fr;gap:26px}
+ body{font-size:17px}.w{width:calc(100% - 36px)}.start ol{grid-template-columns:1fr;gap:26px}
  .back{width:720px;margin-left:18px;height:340px}.find .pic{width:760px}
  .dx .pic img{width:800px;max-width:none}.share .pic img{width:760px;max-width:none}
  .crop{aspect-ratio:auto;height:250px}.crop img{width:760px;max-width:none;margin-left:-400px}.ring{left:calc(535px - 400px);top:117px;width:95px;height:22px;border-width:2px}
- .sheet{margin-top:18px}.sheet table{font-size:13px}.sheet .opt2{display:none}.sheet .opt3,.sheet col:nth-child(4){display:none}.sheet col:nth-child(2){width:36%}.sheet col:nth-child(3){width:auto}
+ .sheet{margin-top:18px}.import .pic{height:300px}.import .pic img{width:760px;max-width:none}.import .ring{display:none}.sheet table{font-size:13px}.sheet .opt2{display:none}.sheet .opt3,.sheet col:nth-child(4),.import .sheet col:nth-child(4){display:none}.sheet col:nth-child(2),.import .sheet col:nth-child(2){width:36%}.sheet col:nth-child(3),.import .sheet col:nth-child(3){width:auto}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="w"><div class="logo">{{logo}}Case Database</div>
- <div class="say"><h1>Your case collection, organized and easy to find.</h1><p>A simple app for keeping your example cases. It runs on your own computer, with no account to set up.</p></div></div>
+ <div class="say"><h1>Your case collection, organized and easy to find.</h1><p>A simple app for organizing cases for teaching, research, or interest. Nothing ever goes online so real case numbers can be used for easy pasting into EMR or digital slide viewing software.</p></div></div>
  <div class="pic back"><img src="{{img:table}}" alt="The main table: made-up cases with case number, diagnosis, organ system, organ, specimen type and stains"></div>
  <img class="front" src="{{img:case1}}" alt="One case open in front of the table">
 </header>
 <main>
 <section class="pale"><div class="w split find">
- <div class="words"><h2>Find one case, or a whole set</h2><p>Search everything at once. Filter by organ system, organ, specimen type, stains or molecular results, then click a column title to sort the list your way.</p></div>
+ <div class="words"><h2>Find one case, or a whole set</h2><p>Search everything at once. Filter by organ system, organ, specimen type, stains, molecular results, or free text comments, then click a column title to sort the list your way.</p></div>
  <div class="pic"><img src="{{img:filtered}}" alt="The table filtered to three organ systems and sorted by diagnosis, showing 12 of 30 cases"></div>
 </div></section>
 
@@ -92,14 +92,19 @@ footer{padding:26px 0;font-size:15px;color:var(--soft)}footer .w{display:flex;fl
 </div></section>
 
 <section><div class="w split read">
- <div class="words"><h2>Every case, easy to read</h2><p>Click any case to open it in large type. The arrows step through your current list one case at a time, and a small button copies the case number.</p></div>
- <div class="pic"><img src="{{img:case}}" alt="A made-up celiac disease case in large type, with previous and next arrows"></div>
+ <div class="words"><h2>Every case, easy to read</h2><p>Click any case to open it in large type and expand comments. The arrows step through your current list one case at a time.</p></div>
+ <div class="pic"><img src="{{img:case}}" alt="A made-up follicular lymphoma case in large type, with previous and next arrows"></div>
 </div></section>
 
-<section class="pale"><div class="w split add">
- <div class="words"><h2>Quick to add to</h2><p>Only the case number and diagnosis are required. The app suggests entries you’ve used before, and the box stays open so you can add several cases in a row.</p>
- <div class="note"><h3>Already keep a list in Excel?</h3><p>Name two of its columns “Case number” and “Diagnosis,” save it from Excel as a CSV, then import it. Your cases are added in one go.</p></div></div>
- <div class="pic"><img src="{{img:add}}" alt="The Add case box, filled in with a made-up case"></div>
+<section class="pale import"><div class="w">
+ <h2>Bring in your list from Excel</h2>
+ <ol>
+ <li><h3>Name your columns</h3><p>You need “Case number” and “Diagnosis.” You can also have “Organ system,” “Organ,” “Specimen type,” “Stains and IHC,” “Molecular” and “Comments.”</p></li>
+ <li><h3>Save it as a CSV</h3><p>In Excel, choose Save As, then pick CSV as the file type.</p></li>
+ <li><h3>Import it</h3><p>Click the import button at the top of the app and choose your file. Your cases are added all at once.</p></li>
+ </ol>
+ <div class="sheet"><b class="name">Your list in Excel</b>{{importsheet}}</div>
+ <div class="pic"><img src="{{img:import}}" alt="The same five made-up cases in the app after importing, with a message saying 5 added"><span class="ring"></span></div>
 </div></section>
 
 <section class="private"><div class="w">
@@ -124,7 +129,6 @@ footer{padding:26px 0;font-size:15px;color:var(--soft)}footer .w{display:flex;fl
  <li><h3>Look around first</h3><p>Click “Load sample cases” to try it with 30 made-up cases. You can remove them in one click.</p></li>
  <li><h3>Add your own</h3><p>Click “Add case” or import a list. Then save your first backup.</p></li>
  </ol>
- <p class="ask">To get the app, ask Adam Gersten for the file.</p>
 </div></section>
 </main>
 <footer><div class="w"><span>This page is a tour with pictures, not the app itself. All cases shown are made up.</span><span>Created by Adam Gersten</span></div></footer>
