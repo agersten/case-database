@@ -19,6 +19,8 @@ A searchable pathology case information viewer that can quickly be filtered, sor
 3. Double-click it to open it in Chrome or Edge.
 4. Click **Add case**, import a CSV file or backup, or load the 30 made-up sample cases to look around first. You can remove them in one click.
 
+For step-by-step instructions with pictures, see the [instruction manual (PDF)](guide/case-database-manual.pdf).
+
 ## What you can do
 
 - **Record** the case number, diagnosis, organ system, organ, specimen type, stains and IHC, molecular findings, recut location and comments.

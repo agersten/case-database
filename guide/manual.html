@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case Database instruction manual</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url({{font:Inter-Regular}}) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url({{font:Inter-Bold}}) format("woff2")}
+@font-face{font-family:Display;font-weight:700;src:url({{font:InterDisplay-Bold}}) format("woff2")}
+@page{size:8.5in 11in;margin:0}
+:root{--ink:#221d33;--soft:#514b63;--blue:#2461b5;--pale:#e8f0fc;--line:#d6d2de;--mark:#c8104f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,"DejaVu Sans",sans-serif;-webkit-print-color-adjust:exact}
+.page{width:816px;height:1056px;position:relative;overflow:hidden;break-after:page;padding:60px 64px 0}
+.page:last-of-type{break-after:auto}
+h1,h2{font-family:Display,Inter,sans-serif;letter-spacing:-.015em;line-height:1.12;margin:0}
+h2{font-size:31px;color:var(--blue);margin-bottom:14px}
+h3{font-size:18px;line-height:1.3;margin:24px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit;text-decoration:none}
+footer{position:absolute;left:64px;right:64px;bottom:28px;padding-top:9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.pic{position:relative;margin:14px 0 16px;border-radius:7px;box-shadow:0 0 0 1px #0f285033}
+.pic img{display:block;width:100%;height:100%;border-radius:7px}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--mark);color:#fff;font:700 11.5px/1 Inter;font-style:normal}
+.pic .n{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.ring{position:absolute;border:3px solid var(--mark);border-radius:7px}
+.ico{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #b9b4c6;border-radius:5px;vertical-align:-6px}
+.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+ol.steps{list-style:none;margin:8px 0 14px;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 0 38px;margin-bottom:10px;min-height:27px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/26px Inter;text-align:center}
+ul{margin:6px 0 12px;padding-left:20px}li{margin-bottom:6px}ul li::marker{color:var(--blue)}
+.tip,.warn{padding:13px 18px;border-radius:8px;margin:14px 0;background:var(--pale)}
+.warn{background:#fdeaf0}.tip>b,.warn>b{display:block}.warn>b{color:#a50d41}
+.tip p,.warn p{margin:0;max-width:none}
+table.t{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:14px;line-height:1.42}
+.t th,.t td{text-align:left;vertical-align:top;padding:7.5px 14px 7.5px 0;border-bottom:1px solid var(--line)}
+.t thead th{border-bottom:2px solid var(--blue);color:var(--blue)}.t tbody th{width:27%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;font-size:13.5px;line-height:1.42}
+.key div{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:6.5px 0;border-bottom:1px solid var(--line);align-items:start}
+kbd{font:700 12.5px/1 Inter;border:1px solid #b9b4c6;border-bottom-width:2px;border-radius:4px;padding:2px 6px;white-space:nowrap}
+.sheet{border:1px solid #c9c9c9;border-radius:6px;overflow:hidden;margin:12px 0 14px}
+.sheet table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.3}
+.sheet td,.sheet th{border:1px solid #d9d9d9;padding:4px 6px;text-align:left;font-weight:400}.sheet tr>*:first-child{border-left:0}
+.sheet td:nth-child(2){white-space:nowrap}
+.sheet thead th,.sheet tbody th{background:#eee;color:#555;text-align:center}.sheet tbody tr:first-child td{font-weight:700}
+/* cover */
+.cover{background:var(--blue);color:#fff;padding-top:76px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:25px}.logo svg{width:28px;height:34px;fill:#fff}.logo path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round}
+.cover h1{font-size:62px;margin:110px 0 20px}.cover .sub{font-size:21px;line-height:1.45;max-width:29em;color:#e4edfb}
+.cover .pic{width:1040px;margin-top:60px;box-shadow:0 20px 50px #0006}
+.cover .by{position:absolute;left:0;right:0;bottom:0;padding:20px 64px;background:#14366b;display:flex;justify-content:space-between;font-size:14px}
+.toc{margin:4px 0 24px}.toc a{display:flex;justify-content:space-between;padding:4.3px 0;border-bottom:1px solid var(--line)}.toc a span:last-child{font-weight:700;color:var(--blue)}
+</style>
+</head>
+<body>
+
+<section class="page cover"><div class="logo">{{logo}}Case Database</div>
+<h1>Instruction manual</h1><p class="sub">How to add, find, back up and share your example cases. If you can use Excel, you can use this.</p>
+{{img:cover}}
+<div class="by"><span>For Version {{version}}</span><span>Created by Adam Gersten</span></div></section>
+
+<section class="page"><div class="body"><h2>What’s inside</h2>
+<nav class="toc"></nav>
+<h3>If you only remember four things</h3>
+<ol class="steps">
+<li><b>Your cases are kept in your web browser, not in the app file.</b> Clearing the browser’s data erases them.</li>
+<li><b>Save a backup often.</b> Click the floppy disk button {{icon:saveBtn}} at the top of the app.</li>
+<li><b>Always open the same file, in the same folder, in the same browser.</b> Otherwise your cases can seem to disappear.</li>
+<li><b>Treat it like a patient list.</b> There is no password, so follow your institution’s rules.</li>
+</ol>
+</div></section>
+
+<section class="page" data-toc="What it is, if you know Excel"><div class="body"><h2>What it is, if you know Excel</h2>
+<p>Case Database keeps a list of your good example cases so you can find them again by diagnosis, organ, stain or anything else you typed. Think of it as one Excel sheet that already has its columns set up, with a form for typing in each row.</p>
+<table class="t"><thead><tr><th>In Excel</th><th>In Case Database</th></tr></thead><tbody>
+<tr><th>A row</th><td>One <b>case</b>. Click it to open it in large type.</td></tr>
+<tr><th>A column</th><td>One <b>category</b>, such as Diagnosis or Organ. The categories are already set up, and you can’t add your own.</td></tr>
+<tr><th>Typing in a cell</th><td>You fill in a form instead: <b>Add case</b> for a new case, or <b>Edit</b> for an existing one. You can’t type directly in the table.</td></tr>
+<tr><th>File &gt; Save</th><td>There is nothing to save as you work. A case is stored the moment you click <b>Save case</b> or <b>Save changes</b>.</td></tr>
+<tr><th>The .xlsx file</th><td>Cases are <b>not</b> inside the app file. They are in your browser. A <b>backup file</b> is the copy you keep.</td></tr>
+<tr><th>Sort</th><td>Click a column title. Click it again to reverse the order.</td></tr>
+<tr><th>Filter arrows</th><td>The row of buttons above the table. You tick boxes, just as in Excel.</td></tr>
+<tr><th>Ctrl+F</th><td>The search box. It hides every case that doesn’t match, rather than jumping from one to the next.</td></tr>
+<tr><th>Hiding a column</th><td>The <b>Columns</b> button.</td></tr>
+<tr><th>Ctrl+Z (Undo)</th><td>An <b>Undo</b> button appears for a few seconds after you delete cases or change several at once. There is no Undo after that.</td></tr>
+</tbody></table>
+<div class="tip"><b>You can go back and forth with Excel</b><p>You can bring in a list you already keep in Excel, and save any list from the app as a spreadsheet. See pages <a data-page="Bringing in a list from Excel"></a> to <a data-page="Excel: what to watch for"></a>.</p></div>
+<h3>Where your information goes</h3>
+<p>Nowhere. The app looks like a web page because it opens in your browser, but it is just a file on your computer. It never sends anything over the internet and works without a connection.</p>
+</div></section>
+
+<section class="page" data-toc="Getting started"><div class="body"><h2>Getting started</h2>
+<p>There is nothing to install and no account to make.</p>
+<ol class="steps">
+<li><b>Put the file in a folder where it can stay.</b> The file is called <b>case-database.html</b>. Don’t rename or move it once you have added cases.</li>
+<li><b>Double-click it.</b> It should open in Chrome or Edge. If it opens in something else, right-click the file, choose <b>Open with</b>, and pick Chrome or Edge.</li>
+<li><b>Try it with made-up cases.</b> Click <b>Load sample cases</b> to get 30 pretend cases to practice on.</li>
+<li><b>Remove the samples when you’re done.</b> Click <b>Backup and sharing</b>, then <b>Remove sample cases</b>. Your own cases are not touched.</li>
+<li><b>Add your own.</b> Click <b>Add case</b>, or click <b>Import</b> to bring in a spreadsheet or a backup.</li>
+<li><b>Save your first backup.</b> See page <a data-page="Backing up"></a>.</li>
+</ol>
+{{img:empty}}
+<p>This is what you see the first time you open the app.</p>
+<div class="tip"><b>Make it easy to find</b><p>With the app open, press <kbd>Ctrl</kbd> + <kbd>D</kbd> to bookmark it. The bookmark opens the same file every time.</p></div>
+<div class="warn"><b>Don’t type a real case over a sample case</b><p>Even after you edit it, the app still counts it as a sample and will delete it when you click <b>Remove sample cases</b>. Use <b>Add case</b> for real ones.</p></div>
+</div></section>
+
+<section class="page" data-toc="A tour of the main screen"><div class="body"><h2>A tour of the main screen</h2>
+<p>Most of your time is spent here. In this picture a filter is on and two cases are ticked, so that every button shows. If you forget what a small button does, rest the mouse on it and its name appears.</p>
+{{img:main}}
+<div class="key">
+<div><i class="n">1</i><span><b>Table, By diagnosis, Add case.</b> The two ways to view your cases, and the form for new ones.</span></div>
+<div><i class="n">2</i><span><b>Dark or light mode.</b> Changes the colors only. Your choice is remembered.</span></div>
+<div><i class="n">3</i><span><b>Save backup file.</b> Do this often.</span></div>
+<div><i class="n">4</i><span><b>Import.</b> Brings in a backup or a spreadsheet.</span></div>
+<div><i class="n">5</i><span><b>Backup and sharing.</b> Backups, view-only copies, spreadsheets and sample cases.</span></div>
+<div><i class="n">6</i><span><b>Search.</b> Looks in every category at once.</span></div>
+<div><i class="n">7</i><span><b>Filters.</b> One button for each category you can filter.</span></div>
+<div><i class="n">8</i><span><b>Blue Filtered bar.</b> Shows only while a search or filter is on, so you know some cases are hidden.</span></div>
+<div><i class="n">9</i><span><b>Case count.</b> How many cases you are seeing out of the total.</span></div>
+<div><i class="n">10</i><span><b>Edit and Delete.</b> Show only while at least one case is ticked.</span></div>
+<div><i class="n">11</i><span><b>Save these as CSV.</b> Saves the cases you see as a spreadsheet.</span></div>
+<div><i class="n">12</i><span><b>Columns.</b> Hides columns you don’t need.</span></div>
+<div><i class="n">13</i><span><b>Column titles.</b> Click one to sort by it.</span></div>
+<div><i class="n">14</i><span><b>Tick boxes.</b> Pick cases to edit or delete. Click anywhere else on a row to open the case.</span></div>
+</div>
+</div></section>
+
+<section class="page" data-toc="Adding a case"><div class="body"><h2>Adding a case</h2>
+<ol class="steps">
+<li>Click <b>Add case</b> at the top. A form opens.</li>
+<li>Fill in <b>Case number</b> and <b>Diagnosis</b>. Only these two are required.</li>
+<li>Fill in as many of the others as you like. You can always add more later.</li>
+<li>Click <b>Save case</b>. The form empties and stays open for the next case.</li>
+<li>Click <b>Close</b> when you have finished.</li>
+</ol>
+<div style="width:456px;margin:auto">{{img:add}}</div>
+<h3>Adding several similar cases</h3>
+<p>Tick <b>Keep organ system and specimen type for the next case</b>, and those two boxes stay filled in after each save.</p>
+</div></section>
+
+<section class="page" data-toc="What goes in each box"><div class="body"><h2>What goes in each box</h2>
+<table class="t"><thead><tr><th>Box</th><th>What to type</th></tr></thead><tbody>
+<tr><th>Case number</th><td>Any numbering you use. If it’s already in the database, a note tells you, and you can still save. One case number can have more than one good example.</td></tr>
+<tr><th>Diagnosis</th><td>The diagnosis as you’d like to look it up later.</td></tr>
+<tr><th>Organ system</th><td>Pick from the list, or type a new one. This is the main heading in the By diagnosis view.</td></tr>
+<tr><th>Organ</th><td>For example, Lung or Kidney.</td></tr>
+<tr><th>Specimen type</th><td>For example, Core biopsy or Resection. Pick from the list or type your own.</td></tr>
+<tr><th>Stains and IHC</th><td>One at a time, with a comma or <kbd>Enter</kbd> after each: CK7+, CD117+</td></tr>
+<tr><th>Molecular</th><td>One at a time, the same way. Commas and semicolons inside parentheses are fine, so t(14;18) stays in one piece.</td></tr>
+<tr><th>Recut location</th><td>Where you keep the recut slides, such as Teaching box 1.</td></tr>
+<tr><th>Comments</th><td>Anything else: why it’s a good example, or what to look for.</td></tr>
+</tbody></table>
+<h3>Helpful to know</h3>
+<ul>
+<li><b>The boxes suggest entries you’ve used before.</b> Picking a suggestion is faster than typing and keeps your list tidy.</li>
+<li><b>Capital letters don’t matter.</b> If you type “lung” and the database already has “Lung,” it uses “Lung.”</li>
+<li><b>Different wording does matter.</b> “GIST” and “Gastrointestinal stromal tumor” count as two separate diagnoses. Choose one and stick with it.</li>
+<li><b>To take out a stain or molecular entry,</b> click the × beside it.</li>
+<li><b>If you click outside the form by accident,</b> the app asks before throwing away what you typed.</li>
+<li><b>To save without the mouse,</b> press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</li>
+</ul>
+<div class="tip"><b>Leave a box blank if you don’t know</b><p>There’s no need to type “N/A” or “none.” Every filter has a <b>None selected</b> choice that finds the blank ones, so you can go back and fill them in.</p></div>
+</div></section>
+
+<section class="page" data-toc="Finding cases: search"><div class="body"><h2>Finding cases: search</h2>
+<p>Click the search box, or press the <kbd>/</kbd> key, and start typing. The list shrinks as you type.</p>
+<table class="t"><thead><tr><th>If you type</th><th>You see</th></tr></thead><tbody>
+<tr><th>adeno</th><td>Every case with “adeno” anywhere, including in the middle of a word. Adenocarcinoma and Fibroadenoma both match.</td></tr>
+<tr><th>thyroid braf</th><td>Only cases with <b>both</b> words. They can be in different categories and in any order.</td></tr>
+<tr><th>teaching box 1</th><td>Cases with all of those words, such as a recut location of Teaching box 1.</td></tr>
+</tbody></table>
+<ul><li>Search looks in <b>every</b> category, including comments and any columns you have hidden.</li><li>Capital letters and accents don’t matter.</li><li>It looks for exactly the letters you type, so a misspelled word finds nothing. Try fewer letters.</li></ul>
+<h3>The blue Filtered bar</h3>
+<p>Whenever a search or filter is on, a blue bar appears and the count changes to something like “6 of 30 cases.” The other cases are still there. They are only hidden.</p>
+{{img:chips}}
+<ul><li>Click the × on one of the labels to remove just that one.</li><li>Click <b>Clear all</b> to see every case again.</li></ul>
+<div class="tip"><b>Think some cases are missing?</b><p>Look for the blue bar first. A forgotten filter is the most common reason.</p></div>
+</div></section>
+
+<section class="page" data-toc="Finding cases: filters"><div class="body"><h2>Finding cases: filters</h2>
+<p>Filters work like the filter arrows in Excel. Click a button in the row above the table, tick what you want, then click anywhere else to close the menu.</p>
+<h3>How ticks combine</h3>
+<ul>
+<li><b>Ticks in the same filter mean “any of these.”</b> Breast and Endocrine show cases from either one.</li>
+<li><b>Different filters work together.</b> Organ system: Breast, plus Specimen type: Core biopsy, shows only breast core biopsies.</li>
+<li><b>Search and filters work together too.</b> A case has to match everything.</li>
+</ul>
+<div class="two" style="grid-template-columns:1fr 290px;margin-top:20px"><div>
+<h3 style="margin-top:0">OR and AND</h3>
+<p>Stains and Molecular have one extra choice, which appears once you tick two or more.</p>
+<ul><li><b>OR</b> shows cases with <b>any</b> of the ticked stains. It starts this way.</li><li><b>AND</b> shows only cases with <b>all</b> of them.</li></ul>
+<p>For example, ER+ and PAX8+ with <b>OR</b> finds 5 of the sample cases. With <b>AND</b> it finds only the one that has both.</p>
+<h3>Long lists</h3>
+<p>If a filter has many choices, a small <b>Find</b> box appears at the top of its menu. Type a few letters to shorten the list, as in this picture. Your earlier ticks stay on even when you can’t see them.</p>
+<h3>None selected</h3>
+<p>The first choice in every filter. It finds cases where that category was left blank.</p>
+</div><div>{{img:orand}}</div></div>
+<div class="tip"><b>Every choice comes from your own cases</b><p>A stain or organ appears in its menu once at least one case uses it. If you see the same thing listed twice with different wording, edit those cases to match (page <a data-page="Changing several at once"></a>).</p></div>
+</div></section>
+
+<section class="page" data-toc="Sorting and hiding columns"><div class="body"><h2>Sorting and hiding columns</h2>
+<h3>Sorting</h3>
+<p>The newest cases are at the top until you sort. Click any column title to sort by it, and click it again to reverse the order. A small arrow shows which column is sorted. Blanks always go to the bottom.</p>
+{{img:sorted}}
+<p>To go back to newest first, refresh the page with <kbd>F5</kbd> (<kbd>Command</kbd> + <kbd>R</kbd> on a Mac). This also clears any search or filters. Your cases are not affected.</p>
+<div class="tip"><b>Different from Excel</b><p>Sorting only changes how the list looks. It can’t scramble your data, because each case always stays together as one piece.</p></div>
+<h3>Hiding columns</h3>
+<div class="two" style="grid-template-columns:1fr 270px"><div>
+<ol class="steps">
+<li>Click <b>Columns</b>, at the right above the table.</li>
+<li>Untick the columns you don’t want to see. Case number and Diagnosis always show.</li>
+</ol>
+<ul>
+<li>While any column is hidden, the button turns red and says how many.</li>
+<li>To bring them all back, click the button and choose <b>Show all</b>.</li>
+<li>Hidden columns also come back each time you open or refresh the app, so nothing stays hidden by mistake.</li>
+<li>Hiding affects only the table. Search, filters, open cases and saved spreadsheets still include everything.</li>
+</ul></div><div>{{img:columns}}</div></div>
+</div></section>
+
+<section class="page" data-toc="Browsing by diagnosis"><div class="body"><h2>Browsing by diagnosis</h2>
+<p>Click <b>By diagnosis</b> at the top to see your cases in groups instead of a table. It works like an outline: organ system first, then diagnosis, then organ, then the case numbers.</p>
+{{img:browse}}
+<ul>
+<li><b>Click an organ system</b> to open or close it. Everything starts closed each time you click the By diagnosis tab.</li>
+<li><b>Expand all</b> opens every heading at once. The same button then closes them all.</li>
+<li><b>Click a case number</b> to open the case. The small button beside it copies the number.</li>
+<li><b>Search and filters work here too.</b> When you change them, the headings that contain matches open for you.</li>
+<li><b>Cases with no organ system</b> are grouped at the bottom.</li>
+</ul>
+<div class="tip"><b>When to use which view</b><p>Use the <b>Table</b> to compare cases, sort, or change several at once. Use <b>By diagnosis</b> to see what you have for an organ system, or to spot the same diagnosis entered two different ways.</p></div>
+<p>There are no tick boxes in this view. To edit or delete several cases, click <b>Table</b>.</p>
+</div></section>
+
+<section class="page" data-toc="Opening and reading a case"><div class="body"><h2>Opening and reading a case</h2>
+<p>Click any row to open that case in large type. Long comments that are cut short in the table are shown in full here. Categories you left blank are not listed.</p>
+<div style="width:610px;margin:auto">{{img:case}}</div>
+<div class="key">
+<div><i class="n">1</i><span><b>Copy the case number,</b> ready to paste into your records system or slide viewer. The table has this button too.</span></div>
+<div><i class="n">2</i><span><b>Previous and next.</b> You can also press the <kbd>←</kbd> and <kbd>→</kbd> keys.</span></div>
+<div><i class="n">3</i><span><b>Edit</b> this case.</span></div>
+<div><i class="n">4</i><span><b>Delete</b> this case. It goes right away, with an Undo button for 10 seconds.</span></div>
+</div>
+<p style="margin-top:16px">To close the case, click <b>Close</b>, click outside the box, or press <kbd>Esc</kbd>.</p>
+<div class="tip"><b>Handy for teaching</b><p>The arrows follow the list you had on screen. Filter to the cases you want, sort them, open the first one, and step through them like slides.</p></div>
+</div></section>
+
+<section class="page" data-toc="Changing and deleting cases" data-also="Changing several at once"><div class="body"><h2>Changing and deleting cases</h2>
+<h3>Changing one case</h3>
+<p>Open the case and click <b>Edit</b>, make your changes, then click <b>Save changes</b>.</p>
+<h3>Changing several at once</h3>
+<ol class="steps">
+<li>In the table, <b>tick the boxes</b> at the left of the cases. To tick a whole run of cases, tick the first, then hold <kbd>Shift</kbd> and tick the last. The box in the title row ticks everything shown.</li>
+<li>Click <b>Edit</b>, which appears beside the case count. (With only one ticked, the full form opens.)</li>
+<li>Choose the <b>Category</b> and <b>What to do</b>, then type the new value. The box tells you how many cases will change, and what will be replaced, before you click anything.</li>
+<li>Click the blue <b>Change</b> button. If it’s not what you wanted, click <b>Undo</b> within 20 seconds.</li>
+</ol>
+<div class="two" style="grid-template-columns:1fr 1fr;gap:22px">{{img:ticked}}{{img:batch}}</div>
+<table class="t"><thead><tr><th>Category</th><th>What you can do to several cases</th></tr></thead><tbody>
+<tr><th>Most categories</th><td><b>Change to</b> a new value or <b>Clear</b> it. Diagnosis can’t be cleared.</td></tr>
+<tr><th>Stains, Molecular</th><td><b>Add</b> or <b>Remove</b> entries. The others on each case are kept.</td></tr>
+<tr><th>Comments</th><td><b>Add to the end</b> of what is already there.</td></tr>
+</tbody></table>
+<h3>Deleting several at once</h3>
+<p>Tick the cases and click <b>Delete</b>. The app lists the case numbers and asks you to confirm. <b>Undo</b> stays for 20 seconds. After that, only a backup can bring them back.</p>
+<div class="tip"><b>Ticks disappear when you change the search or filters</b><p>This is on purpose, so you never change a case you can’t see. Filter first, then tick.</p></div>
+</div></section>
+
+<section class="page" data-toc="The Backup and sharing box"><div class="body"><h2>The Backup and sharing box</h2>
+<p>Click <b>Backup and sharing</b> at the top right. Everything to do with files is in this one box. The next pages explain each part.</p>
+<div style="width:425px;margin:auto">{{img:backup}}</div>
+<div class="key">
+<div><i class="n">1</i><span><b>Back up.</b> Saves a complete copy of your cases. The floppy disk button {{icon:saveBtn}} does the same thing. Page <a data-page="Backing up"></a>.</span></div>
+<div><i class="n">2</i><span><b>View-only copy.</b> Makes a file others can look through but not change. Page <a data-page="Sharing a view-only copy"></a>.</span></div>
+<div><i class="n">3</i><span><b>Import.</b> Brings in a backup or a spreadsheet. The import button {{icon:importBtn}} does the same thing. Pages <a data-page="Backing up"></a> and <a data-page="Bringing in a list from Excel"></a>.</span></div>
+<div><i class="n">4</i><span><b>Spreadsheet.</b> Saves every case in a file Excel can open. Page <a data-page="Saving a list for Excel"></a>.</span></div>
+<div><i class="n">5</i><span><b>Sample cases.</b> Loads the 30 made-up cases, or removes them.</span></div>
+<div><i style="width:20px"></i><span><b>Version number.</b> At the very bottom of the box.</span></div>
+</div>
+</div></section>
+
+<section class="page" data-toc="Backing up"><div class="body"><h2>Backing up</h2>
+<p>Your cases exist only in one browser on one computer. A backup is a small file with a complete copy of them. If the browser’s data is cleared or the computer fails, <b>the backup is the only way to get your cases back.</b></p>
+<h3>Saving a backup</h3>
+<ol class="steps">
+<li>Click the floppy disk button {{icon:saveBtn}} at the top. A file goes to your Downloads folder, with a name like <b>case-database-backup-2026-01-15.json</b>.</li>
+<li>Move that file to a safe place your institution approves, not on the same computer if you can help it.</li>
+</ol>
+<div class="two">{{img:unsaved}}{{img:saved}}</div>
+<p>The note at the top tells you whether you have changes that aren’t backed up yet. A good habit is to save a backup whenever you finish adding cases.</p>
+<h3>Getting your cases back</h3>
+<ol class="steps">
+<li>Click the import button {{icon:importBtn}} at the top.</li>
+<li>Choose your most recent backup file.</li>
+</ol>
+<ul>
+<li><b>Importing adds. It never wipes out what is already there.</b> If a case is in both places, the newer one is kept.</li>
+<li>Cases you deleted after making the backup will come back, because the backup still has them.</li>
+<li>Double-clicking a backup file won’t do anything useful. It can only be opened by importing it into the app.</li>
+</ul>
+<div class="warn"><b>Things that can erase your cases</b><p>Clearing your browsing data or “cookies and site data,” cleanup programs, and shared or work computers that reset themselves. Private or Incognito windows don’t keep cases at all, so never use the app in one.</p></div>
+<div class="warn"><b>Backup files are not locked</b><p>Anyone who can open the file can read your cases. Don’t email it or put it in personal cloud storage unless your institution allows that.</p></div>
+</div></section>
+
+<section class="page" data-toc="Bringing in a list from Excel"><div class="body"><h2>Bringing in a list from Excel</h2>
+<ol class="steps">
+<li><b>Name your columns.</b> The first row must have the titles. You need <b>Case number</b> and <b>Diagnosis</b>. You can also use <b>Organ system, Organ, Specimen type, Stains and IHC, Molecular, Recut location</b> and <b>Comments</b>. Spell them exactly this way. The order doesn’t matter.</li>
+<li><b>Put one case on each row,</b> with several stains in one cell separated by commas.</li>
+</ol>
+{{sheet:import}}
+<ol class="steps" style="counter-reset:s 2">
+<li><b>Save it as a CSV.</b> In Excel choose <b>File &gt; Save As</b> and pick <b>CSV UTF-8 (Comma delimited)</b> as the file type. A CSV is a plain version of a spreadsheet that other programs can read. It holds only the sheet you are looking at.</li>
+<li><b>Import it.</b> In the app, click the import button {{icon:importBtn}} and choose the file. A message tells you how many cases were added.</li>
+</ol>
+{{img:import}}
+<ul>
+<li>Rows without a case number or a diagnosis are skipped, and columns the app doesn’t recognize are left out. The message tells you if either happened.</li>
+<li>A row is also skipped if the same case number and diagnosis are already in the app.</li>
+</ul>
+<p>Before you change a saved list in Excel and bring it back, read page <a data-page="Excel: what to watch for"></a>.</p>
+</div></section>
+
+<section class="page" data-toc="Saving a list for Excel"><div class="body"><h2>Saving a list for Excel</h2>
+<h3>Just the cases you want</h3>
+<ol class="steps">
+<li>Search or filter until the list shows the cases you want, and sort it if you like.</li>
+<li>Click <b>Save these as CSV</b> above the table. It shows only while a search or filter is on.</li>
+<li>Open the file from your Downloads folder. It opens in Excel with the cases in the same order.</li>
+</ol>
+{{img:export}}
+{{sheet:export}}
+<p>The file has every category, even columns you have hidden, plus the date each case was added. <b>Ticked boxes make no difference:</b> you get every case the list is showing.</p>
+<h3>Every case</h3>
+<p>Click <b>Backup and sharing</b>, then <b>Save CSV</b>.</p>
+</div></section>
+
+<section class="page" data-toc="Excel: what to watch for"><div class="body"><h2>Excel: what to watch for</h2>
+<h3>A saved list is a separate copy</h3>
+<p>Once saved, it has no connection to the app. Changes in one don’t affect the other.</p>
+<div class="warn"><b>Importing a spreadsheet doesn’t update cases you already have</b><p>If you save a list from the app, change it in Excel and import it again, rows with the same case number and diagnosis are skipped, so your changes to them are ignored. If you changed the case number or diagnosis, you get a second case instead. <b>Make changes in the app, not in Excel.</b></p></div>
+<h3>Case numbers that look like dates</h3>
+<p>Excel tries to be helpful and can change what you type or open. It may show 10-2024 as Oct-24, or 001234 as 1234.</p>
+<ul>
+<li><b>Typing a list to bring in:</b> before you start, select the case number column and set its format to <b>Text</b>.</li>
+<li><b>Opening a list from the app:</b> only the spreadsheet is affected. The number in the app is still right.</li>
+</ul>
+<h3>Keeping colors and formulas</h3>
+<p>A CSV holds only plain text. If you add colors, column widths, formulas or more sheets, use <b>File &gt; Save As</b> and choose <b>Excel Workbook (.xlsx)</b>, or they will be lost.</p>
+<h3>CSV or backup?</h3>
+<table class="t"><thead><tr><th></th><th>Backup file (.json)</th><th>Spreadsheet (.csv)</th></tr></thead><tbody>
+<tr><th>What it’s for</th><td>Keeping your cases safe, and moving to another computer</td><td>Working with a list in Excel</td></tr>
+<tr><th>What’s in it</th><td>Always every case</td><td>Every case, or only those you filtered</td></tr>
+<tr><th>When imported</th><td>Adds missing cases and updates older ones</td><td>Only adds cases you don’t have</td></tr>
+</tbody></table>
+<div class="warn"><b>Neither one is locked</b><p>Both can contain real case numbers. Keep them only in places your institution approves.</p></div>
+</div></section>
+
+<section class="page" data-toc="Sharing a view-only copy"><div class="body"><h2>Sharing a view-only copy</h2>
+<p>You can give a colleague or trainee a separate file that lets them look through your cases without being able to change anything.</p>
+<ol class="steps">
+<li>Click <b>Backup and sharing</b>.</li>
+<li>Under <b>View-only copy</b>, untick <b>Include case numbers</b> or <b>Include comments</b> to leave them out.</li>
+<li>Click <b>Save view-only copy</b>. A file with “view-only” in its name goes to your Downloads folder.</li>
+<li>Open it yourself first and check what it shows. Then share it in a way your institution allows.</li>
+</ol>
+{{img:view}}
+<h3>What the other person can do</h3>
+<ul><li>Double-click the file to open it in Chrome or Edge.</li><li>Search, filter, sort, browse by diagnosis, and open cases.</li><li>Save lists as a CSV for Excel.</li><li>They can’t add, edit or delete, and nothing they do affects your cases.</li></ul>
+<h3>What to know before you share</h3>
+<ul><li>It always contains <b>all</b> your cases, whatever search or filter is on, including any sample cases you haven’t removed.</li><li>It’s a snapshot. If you add cases later, make a new copy.</li><li>Without case numbers, cases are called Example 1, Example 2 and so on.</li></ul>
+<div class="warn"><b>Check for identifying details</b><p>Leaving out case numbers and comments doesn’t remove anything you typed elsewhere, such as in Diagnosis or Recut location. Once you share the file, you can’t take it back.</p></div>
+</div></section>
+
+<section class="page" data-toc="New computers and new versions"><div class="body"><h2>New computers and new versions</h2>
+<h3>Moving to another computer or browser</h3>
+<p>Copying the app file alone does <b>not</b> bring your cases along, because they aren’t inside it.</p>
+<ol class="steps">
+<li>On the old computer, note how many cases you have and save a backup {{icon:saveBtn}}.</li>
+<li>Copy both files to the new computer: <b>case-database.html</b> and the backup.</li>
+<li>Open the app on the new computer, click the import button {{icon:importBtn}} and choose the backup.</li>
+<li>Check that the number of cases matches.</li>
+</ol>
+<p>The two computers don’t stay in step afterward. Choose one as your main copy and add cases only there.</p>
+<h3>Switching to a new version of the app</h3>
+<ol class="steps">
+<li><b>Note your case count and save a backup.</b></li>
+<li><b>Close every tab</b> that has the app open.</li>
+<li><b>Replace the old file with the new one,</b> in the same folder and with exactly the same name: <b>case-database.html</b>. If your computer named the download something like “case-database (1).html,” rename it after you move the old one out.</li>
+<li><b>Open it in the same browser</b> and check the count.</li>
+<li><b>If the count is wrong,</b> import your backup before adding anything.</li>
+</ol>
+<div class="tip"><b>Which version do I have?</b><p>Click <b>Backup and sharing</b> and look at the bottom of the box. This manual was written for Version {{version}}.</p></div>
+<div class="tip"><b>How many cases can it hold?</b><p>It works best with up to a few thousand. With more than that it may feel slow.</p></div>
+</div></section>
+
+<section class="page" data-toc="When something isn’t right"><div class="body"><h2>When something isn’t right</h2>
+<table class="t"><tbody>
+<tr><th>All my cases are gone</th><td>Don’t add anything yet. Check that you are using the same browser as before, on the same computer login, and not a private window. If the app file was moved or renamed, put it back. If the cases still don’t appear, import your latest backup.</td></tr>
+<tr><th>Some cases are missing</th><td>Look for the blue <b>Filtered</b> bar and click <b>Clear all</b>.</td></tr>
+<tr><th>A column is missing</th><td>If the <b>Columns</b> button is red, click it and choose <b>Show all</b>.</td></tr>
+<tr><th>There is no Add case or Edit button</th><td>You have opened a view-only copy. Open your own <b>case-database.html</b> instead.</td></tr>
+<tr><th>I can’t find a file I just saved</th><td>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome or Edge to see your recent downloads.</td></tr>
+<tr><th>“The first row needs a ‘Case number’ column”</th><td>Check the spelling of your column titles, and that they are in the very first row. You also see this if you choose an Excel file (.xlsx). Save it as a CSV first.</td></tr>
+<tr><th>“0 added, 12 already here”</th><td>Those cases are already in the app, so there was nothing new to add.</td></tr>
+<tr><th>Odd symbols after importing</th><td>The spreadsheet was saved as plain CSV. Delete those cases, save it again as <b>CSV UTF-8</b>, and import it again.</td></tr>
+<tr><th>The same diagnosis is listed twice</th><td>It was worded two ways. Tick the cases, click <b>Edit</b>, and change them all to one wording.</td></tr>
+<tr><th>“That change was NOT saved”</th><td>The browser refused to store it. Save a backup right away, then check that you’re not in a private window.</td></tr>
+<tr><th>“The saved cases could not be read”</th><td>The app has stopped saving so nothing gets overwritten. Don’t clear anything. Find your latest backup, then ask whoever gave you the app for help.</td></tr>
+</tbody></table>
+<h3>A word about privacy</h3>
+<p>The app has no password and doesn’t scramble your data. Anyone who can use your computer login and browser can read your cases, so lock your screen when you step away. Real case numbers can count as patient information. Follow your institution’s rules for where the app’s files are kept.</p>
+</div></section>
+
+<section class="page" data-toc="Quick reference (one page to print)"><div class="body"><h2>Quick reference</h2>
+<table class="t" style="font-size:13.5px"><thead><tr><th>To do this</th><th>Do this</th></tr></thead><tbody>
+<tr><th>Add a case</th><td><b>Add case</b> &gt; fill in the form &gt; <b>Save case</b></td></tr>
+<tr><th>Open a case</th><td>Click its row</td></tr>
+<tr><th>Copy a case number</th><td>Click {{icon:copy}} beside the number</td></tr>
+<tr><th>Change a case</th><td>Open it &gt; <b>Edit</b> &gt; <b>Save changes</b></td></tr>
+<tr><th>Change several</th><td>Tick them &gt; <b>Edit</b> &gt; choose the category &gt; <b>Change</b></td></tr>
+<tr><th>Delete several</th><td>Tick them &gt; <b>Delete</b> &gt; confirm</td></tr>
+<tr><th>Find something</th><td>Type in the search box, or tick choices in the filters</td></tr>
+<tr><th>See everything again</th><td><b>Clear all</b> in the blue bar</td></tr>
+<tr><th>Sort</th><td>Click a column title, and again to reverse</td></tr>
+<tr><th>Hide columns</th><td><b>Columns</b> &gt; untick</td></tr>
+<tr><th>Save a backup</th><td>Click {{icon:saveBtn}} at the top</td></tr>
+<tr><th>Restore a backup</th><td>Click {{icon:importBtn}} at the top &gt; choose the .json file</td></tr>
+<tr><th>Bring in a spreadsheet</th><td>Save it as <b>CSV UTF-8</b> in Excel &gt; click {{icon:importBtn}} &gt; choose the file</td></tr>
+<tr><th>Save a list for Excel</th><td>Filter &gt; <b>Save these as CSV</b></td></tr>
+<tr><th>Share a copy</th><td><b>Backup and sharing</b> &gt; <b>Save view-only copy</b></td></tr>
+</tbody></table>
+<h3>Keyboard shortcuts</h3>
+<div class="key">
+<div style="grid-template-columns:110px 1fr"><span><kbd>/</kbd></span><span>Go to the search box</span></div>
+<div style="grid-template-columns:110px 1fr"><span><kbd>Esc</kbd></span><span>Close a menu or box</span></div>
+<div style="grid-template-columns:110px 1fr"><span><kbd>←</kbd> <kbd>→</kbd></span><span>Previous or next case</span></div>
+<div style="grid-template-columns:110px 1fr"><span><kbd>Shift</kbd> + tick</span><span>Tick a run of cases</span></div>
+<div style="grid-template-columns:110px 1fr"><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>Save the form</span></div>
+<div style="grid-template-columns:110px 1fr"><span><kbd>Ctrl</kbd> + <kbd>J</kbd></span><span>Show recent downloads</span></div>
+</div>
+<p style="margin-top:14px;font-size:13.5px;max-width:none">On a Mac, use Command in place of Ctrl. For recent files, open your Downloads folder.</p>
+</div></section>
+
+<script>
+// Fills in the contents list, page numbers and the line at the bottom of each page
+const pages=[...document.querySelectorAll('.page')],num={};
+pages.forEach((s,i)=>{s.id='p'+(i+1);if(!i)return;for(const t of [s.dataset.toc,s.dataset.also])if(t)num[t]=i+1;
+ if(s.dataset.toc){const a=document.createElement('a');a.href='#p'+(i+1);a.innerHTML='<span></span><span></span>';a.children[0].textContent=s.dataset.toc;a.children[1].textContent=i+1;document.querySelector('.toc').append(a)}
+ const f=document.createElement('footer');f.innerHTML=`<span>Case Database instruction manual. All cases shown are made up.</span><span>${i+1}</span>`;s.append(f)});
+for(const a of document.querySelectorAll('[data-page]')){const n=num[a.dataset.page];if(!n)throw Error('No page called '+a.dataset.page);a.textContent=n;a.href='#p'+n}
+</script>
+</body>
+</html>

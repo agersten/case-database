@@ -135,6 +135,12 @@ Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac co
 
 Don't edit it directly. Change the words or layout in `guide/page.html`, then run `node guide/build.js`, which takes fresh pictures of the app using the made-up sample cases. Do this after any version that looks noticeably different, then republish the hosted copy. It is not part of the app, so changing it doesn't need a new `VERSION`.
 
+## The instruction manual
+
+`guide/case-database-manual.pdf` explains every feature in plain language, for people who know Excel but have never used a database app. Don't edit the PDF. Change the words in `guide/manual.html`, then run `node guide/build-manual.js`, which takes fresh pictures using made-up cases, fills in the version number, contents list and page numbers, and stops if anything doesn't fit on its page. Each `<section class="page">` is one printed page. Look at every page afterward.
+
+Update it whenever a feature changes, so its steps and button names stay right. It is not part of the app, so changing it doesn't need a new `VERSION`.
+
 ## Version numbers
 
 **Raise `VERSION` (near the top of the script in `case-database.html`) with every change to the app**, normally by 0.01 (0.31, 0.32, ...), or to whatever number the owner asks for. It shows at the bottom of Backup and sharing.
