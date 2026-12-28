@@ -12,6 +12,6 @@ await p.click('#dataBtn');const q=await p.evaluate(()=>dlg.getBoundingClientRect
 await p.mouse.move(q.left+200,q.top+90);await p.mouse.down();await p.mouse.move(20,400,{steps:4});await p.mouse.up();assert(await isOpen(),'backup drag out');
 await p.click('dialog >> text=Remove sample cases');assert(await isOpen());await p.click('dialog >> text=Load sample cases');assert(await isOpen());await p.waitForTimeout(100);
 const [dl]=await Promise.all([p.waitForEvent('download'),p.click('dialog >> text=Save backup file')]);assert(dl);assert(await isOpen());await p.mouse.click(10,400);assert(!await isOpen(),'after buttons');await p.waitForSelector('#toast',{state:'visible',timeout:1000});await p.click('#dataBtn');await p.click('dialog >> text="Close"');assert(!await isOpen());
-await p.click('#selectBtn');await p.click('#pickAll');await p.click('#pickbar >> text=Edit').catch(()=>p.getByRole('button',{name:'Edit',exact:true}).click());assert(await isOpen());await p.mouse.click(10,400);assert(await isOpen(),'batch edit stays');await p.keyboard.press('Escape');await p.evaluate(()=>setPicking(false));
+await p.click('#pickAll');await p.click('#pickEdit');assert(await isOpen());await p.mouse.click(10,400);assert(await isOpen(),'batch edit stays');await p.keyboard.press('Escape');await p.click('#pickAll');
 await open();await p.keyboard.press('Escape');assert(!await isOpen());
 assert.deepEqual(errs,[]);console.log('OUTSIDE PASS');await b.close()})().catch(e=>{console.error(e);process.exit(1)})

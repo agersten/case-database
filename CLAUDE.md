@@ -20,21 +20,21 @@ It was called "Case Index" (`case-index.html`) until the rename. Some internal n
 ## What it does
 
 - **Table:** sortable columns; column titles, case count and filter bar stay in place while scrolling. Clicking a row opens the case. A small button copies the case number.
-- **Columns:** a link beside "Select cases", in the table view only, opens tick boxes to hide any column except case number and diagnosis. While any are hidden it turns red and bold and says "Columns (2 hidden)". Hiding affects only the table; search, filters, the case screen and CSVs still use everything. Hiding the sorted column goes back to newest first.
+- **Columns:** a button at the far right above the list, in the table view only, opens tick boxes to hide any column except case number and diagnosis. While any are hidden it turns red and bold and says "Columns (2 hidden)". Hiding affects only the table; search, filters, the case screen and CSVs still use everything. Hiding the sorted column goes back to newest first.
 - **By diagnosis:** organ system headings, then diagnosis, then organ, then case numbers. Clicking the tab always starts with every heading collapsed, even with a search or filter on. Changing the search or filters while there opens the matching headings.
-- **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also have an OR / AND switch (AND means only cases with all of them), which appears once two or more are ticked; the chips then say (OR) or (AND). Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered.
+- **Search and filters:** search covers everything. Each filter takes several ticks, meaning "any of these". Stains and Molecular also have an OR / AND switch (AND means only cases with all of them), which appears once two or more are ticked; the chips then say (OR) or (AND). Every filter has "None selected" for blanks. An obvious blue bar with removable chips shows when something is filtered; the case count and buttons stay in their own row under it.
 - **Case screen:** large text, with previous/next arrows (and arrow keys) that follow the current filter and sort order.
 - **Add case:** a pop-up box. It stays open after a save so several cases can be added in a row. "Keep organ system and specimen type for the next case" starts unticked.
-- **Select cases:** tick several (Shift+click for a range) to edit or delete them together, with Undo. With just one ticked, Edit opens the same edit window as an opened case, and saving or canceling returns to the list with it still ticked.
+- **Checkboxes:** always at the left of the table, with one in the titles that ticks everything shown. Shift+click ticks a range. Edit and Delete buttons appear beside the case count only while something is ticked (with Undo afterward), and their room is always reserved so ticking never moves anything. With just one ticked, Edit opens the same edit window as an opened case, and saving or canceling returns to the list with it still ticked. Clicking the rest of a row opens the case. Any change to the search or filters unticks everything.
 - **Empty screen:** "No cases yet" has Add case, Import and Load sample cases, all solid blue. Import opens the same file chooser as Backup and sharing, but goes straight to the cases afterward.
-- **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup, and the arrow-into-a-file button beside it imports, going straight to the cases afterward. "Save these as CSV" in the filter bar exports only what is on screen.
-- **View-only copies** can export CSVs too: the same link is always there, saying "Save all as CSV" when nothing is filtered. Left-out case numbers appear as "Example 1" and so on, left-out comments are blank, and the date added is not included because these copies never show it.
+- **Backup and sharing:** save a backup, make a view-only copy (optionally without case numbers or comments), import a backup or CSV, export a CSV, load or remove 30 made-up sample cases. The floppy disk button in the header also saves a backup, and the arrow-into-a-file button beside it imports, going straight to the cases afterward. The "Save these as CSV" button above the list exports everything the search and filters show; ticks make no difference to it.
+- **View-only copies** can export CSVs too: the same button is always there, saying "Save all as CSV" when nothing is filtered. Left-out case numbers appear as "Example 1" and so on, left-out comments are blank, and the date added is not included because these copies never show it.
 - The bottom of Backup and sharing shows "Case Database Version ..." and "Created by Adam Gersten". View-only copies don't have that box, so they don't show it.
 - Light and dark mode (a moon or sun button in the header, showing what a click switches to), colored organ system labels, and a blue microscope beside the title and on the browser tab.
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript in one file, with no framework or dependencies. The script is divided by `/* ---------- section ---------- */` comments: storage, search/filter/sort, views, select mode, case form, dialogs, files, light and dark, start.
+Plain HTML, CSS and JavaScript in one file, with no framework or dependencies. The script is divided by `/* ---------- section ---------- */` comments: storage, search/filter/sort, views, ticked cases, case form, dialogs, files, light and dark, start.
 
 - **`FIELDS`** (near the top of the script) defines every category. The form, table, filters, CSV and batch edit are all built from it. To add a category, add one line; existing cases just show it as blank. Its comment explains the options.
 - `h(tag, props, ...children)` builds page elements. It inserts text safely; keep using it rather than `innerHTML` for anything a person typed.
@@ -84,6 +84,8 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 | Dark mode backgrounds are near-black neutral gray (`--bg` `#0c0c0c`, `--surface` `#191919`) | The owner chose this over the earlier purple tint, a lighter charcoal, true black, blue slate and soft gray |
 | Hidden columns are never saved; every column is back when the app is reopened or refreshed | The owner asked for this, so nobody thinks information is missing |
 | By diagnosis starts fully collapsed each time its tab is clicked; open headings are not remembered | The owner asked for this. Remembering them left some open unexpectedly, such as newly added organ systems |
+| Checkboxes are always shown; there is no separate "Select cases" mode | The owner disliked the list shifting sideways to make room for them |
+| Changing the search or filters unticks everything | No number of ticked cases is shown, so cases out of sight must never be ticked when Edit or Delete is clicked |
 | Sample organs are plain ("Lung", not "Left upper lobe") | The owner uses this category for the organ, without laterality |
 
 ## Tried, and not kept

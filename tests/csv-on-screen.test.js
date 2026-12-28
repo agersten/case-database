@@ -7,7 +7,7 @@ let r=await save();assert.match(r.name,/^case-database-filtered-.*\.csv$/);asser
 if(shots)await p.screenshot({path:OUT+'/csv.png'});
 await p.click('#sort-diagnosis');await p.click('#sort-diagnosis');r=await save();assert.deepEqual(r.ids,await screen(),'follows sort');
 await p.click('nav [data-view=browse]');await p.click('#foldAll');r=await save();assert.deepEqual(r.ids,await screen(),'browse order');assert.equal(r.ids.length,4);
-await p.fill('#q','zzzz');assert(!await p.isVisible('#csvBtn'));await p.click('#clear');await p.click('nav [data-view=table]');await p.fill('#q','p40');r=await save();assert.deepEqual(r.ids,await screen());await p.click('#selectBtn');assert(!await p.isVisible('#csvBtn'));await p.click('#pickBar >> text=Done');await p.click('#clear');
+await p.fill('#q','zzzz');assert(!await p.isVisible('#csvBtn'));await p.click('#clear');await p.click('nav [data-view=table]');await p.fill('#q','p40');r=await save();assert.deepEqual(r.ids,await screen());await p.locator('td.box input').first().click();r=await save();assert.deepEqual(r.ids,await screen(),'ticks make no difference');await p.click('#clear');
 // the full CSV still has everything, and a filtered file imports again
 await p.fill('#q','p40');await p.click('#dataBtn');const [d]=await Promise.all([p.waitForEvent('download'),p.click('dialog >> text=Save CSV')]);assert.equal([...fs.readFileSync(await d.path(),'utf8').matchAll(/^"?SAMPLE-/gm)].length,8);await p.keyboard.press('Escape');
 const y=await b.newContext();const q=await y.newPage();await q.goto(U);await q.click('#dataBtn');await q.setInputFiles('dialog input[type=file]',{name:'a.csv',mimeType:'text/csv',buffer:Buffer.from(r.t)});await q.waitForTimeout(400);assert.equal(await q.evaluate(()=>state.cases.length),r.ids.length);

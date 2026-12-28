@@ -7,11 +7,11 @@ const heads=async(q=p)=>(await q.locator('thead th button').allTextContents()).m
 const tick=l=>p.locator('#menu-columns label').filter({hasText:new RegExp('^'+l+'$')}).click(),isOpen=()=>p.isVisible('#menu-columns');
 await p.goto(APP);assert(!await p.isVisible('#flt-columns'),'no link with no cases');await p.click('text=Load sample cases');await p.waitForTimeout(100);
 const saved=()=>p.evaluate(()=>JSON.stringify(state.cases)+Object.keys(localStorage).sort()),before=await saved();
-// starts with everything showing, in blue
-assert.deepEqual(await heads(),ALL);assert.equal(await link(),'Columns');const blue=await color();assert.equal(blue,await p.$eval('#selectBtn',e=>getComputedStyle(e).color));await shot('1-none-hidden');
+// starts with everything showing, in the normal button color
+assert.deepEqual(await heads(),ALL);assert.equal(await link(),'Columns');const blue=await color();assert.equal(blue,await p.$eval('#dataBtn',e=>getComputedStyle(e).color));await shot('1-none-hidden');
 await p.click('#flt-columns');assert.deepEqual(await p.locator('#menu-columns label').allTextContents(),ALL.slice(2),'case number and diagnosis are not offered');assert(await p.isDisabled('#menu-columns .link'));
-// hiding is immediate, the list stays open, the link turns red
-await tick('Molecular');await tick('Comments');assert(await isOpen());assert.equal(await link(),'Columns (2 hidden)');assert.deepEqual(await heads(),ALL.filter(l=>!['Molecular','Comments'].includes(l)));assert.equal(await p.locator('tbody tr').first().locator('td').count(),7);
+// hiding is immediate, the list stays open, the button turns red
+await tick('Molecular');await tick('Comments');assert(await isOpen());assert.equal(await link(),'Columns (2 hidden)');assert.deepEqual(await heads(),ALL.filter(l=>!['Molecular','Comments'].includes(l)));assert.equal(await p.locator('tbody tr').first().locator('td').count(),8);
 assert.equal(await color(),'rgb(163, 32, 60)');await shot('2-list-open');
 // a click on a row only closes the list
 await p.locator('tbody tr').first().locator('td.diagnosis').click();assert(!await isOpen());assert(!await p.evaluate(()=>dlg.open));await shot('3-two-hidden');
@@ -21,7 +21,7 @@ const [d]=await Promise.all([p.waitForEvent('download'),p.click('#csvBtn')]);con
 await p.locator('td.diagnosis div').first().click();assert((await p.textContent('#dlg')).includes('EGFR L858R'));await p.keyboard.press('Escape');await p.click('#clear');
 await setFilter(p,'molecular','KRAS G12C');assert.equal(await p.textContent('#count'),'1 of 8 cases');await p.click('#clear');
 // selecting still works
-await p.click('#selectBtn');await p.locator('tbody tr').nth(1).click();assert.equal(await p.textContent('#pickCount'),'1 selected');await p.click('#flt-columns');await tick('Organ');assert.equal(await p.textContent('#pickCount'),'1 selected');assert.equal(await p.locator('tr.picked').count(),1);await tick('Organ');await p.keyboard.press('Escape');await p.click('#pickBar >> text=Done');
+await p.locator('td.box').nth(1).click();assert.equal(await p.locator('tr.picked').count(),1);await p.click('#flt-columns');await tick('Organ');assert.equal(await p.locator('tr.picked').count(),1);await tick('Organ');await p.keyboard.press('Escape');await p.locator('td.box').nth(1).click();
 // other view: no link, and the choice is still there on return
 await p.click('nav [data-view=browse]');assert(!await p.isVisible('#flt-columns'));await p.click('nav [data-view=table]');assert.equal(await link(),'Columns (2 hidden)');
 // hiding the sorted column goes back to newest first; hiding another leaves the order alone
