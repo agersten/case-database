@@ -40,7 +40,7 @@ Plain HTML, CSS and JavaScript in one file, with no framework or dependencies. T
 - `h(tag, props, ...children)` builds page elements. It inserts text safely; keep using it rather than `innerHTML` for anything a person typed.
 - `commit(change, counts)` is the **only** way to change saved data. It picks up other tabs' changes, applies the change, raises the revision number, saves and redraws.
 - `render()` redraws the current page from `state`.
-- One `<dialog id="dlg">` is reused for every pop-up. `openDlg(...)` fills it, and its `className` (`case`, `backup`, `add`) decides whether clicking outside closes it.
+- One `<dialog id="dlg">` is reused for every pop-up. `openDlg(...)` fills it, and its `className` (`case`, `backup`, `add`, `edit`) decides whether clicking outside closes it.
 - `ORGAN_COLORS` holds 13 light/dark color pairs. Organ systems typed in by hand reuse one of them, always the same one for the same name.
 - View-only copies: `SHELL` captures the page's own source before anything else runs, and cases are placed in the `#embedded` element. When that element isn't `null`, the page runs in `viewer` mode with editing removed.
 - `html[data-ready]` is set when start-up finishes; automated checks should wait for it.
@@ -78,7 +78,7 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 | Same case number allowed more than once, with a notice | One accession can hold more than one good example |
 | Organ systems, specimen types and diagnoses are suggestions, not fixed lists | New ones can simply be typed; existing spelling is reused so groups don't split |
 | Commas and semicolons inside parentheses don't separate entries | `t(14;18)` was being split in two |
-| Clicking outside closes the case, Backup and sharing, and Add case boxes, but not the edit windows | A stray click shouldn't lose edits. Add case asks first if anything is typed |
+| Clicking outside closes the case, Backup and sharing, Add case, and the edit windows opened from ticked cases, but not the edit window opened from a case | The owner asked for each of these. Add case and the edit windows ask first if anything is typed, so a stray click can't lose it |
 | Import adds rather than replaces | Importing can't wipe out existing cases |
 | CSV cells starting with `=`, `+`, `-` or `@` get a leading apostrophe | Stops spreadsheets from running them as formulas; removed again on import |
 | Dark mode backgrounds are near-black neutral gray (`--bg` `#0c0c0c`, `--surface` `#191919`) | The owner chose this over the earlier purple tint, a lighter charcoal, true black, blue slate and soft gray |

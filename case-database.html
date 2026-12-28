@@ -559,11 +559,11 @@ function batchEdit() {
     dlg.close();
     toast(`Changed ${label} on ${plural(before.size, 'case')}.`, 'Undo', () => commit(s => { s.cases = s.cases.map(c => before.has(c.id) && c.updated === now ? {...c, [k]:before.get(c.id), updated:new Date().toISOString()} : c); }, before.size), 20000);
   }
-  editing = null;
+  editing = {dirty:() => !!value.value.trim(), ask:'Discard this change? No cases have been changed yet.'};
   openDlg(h('h2', {}, `Edit ${plural(pick.size, 'case')}`), h('form', {novalidate:true, onsubmit:apply},
     h('div', {class:'f'}, h('label', {for:'bField'}, 'Category'), field), h('div', {class:'f'}, h('label', {for:'bAction'}, 'What to do'), action), valueBox, effect,
     h('div', {class:'actions'}, go, h('button', {type:'button', class:'btn', onclick:() => dlg.close()}, 'Cancel'))));
-  setup(); field.focus();
+  dlg.className = 'edit'; setup(); field.focus();
 }
 function batchDelete() {
   const gone = picked(), n = plural(gone.length, 'case'); editing = null;
@@ -692,17 +692,17 @@ const addForm = viewer ? null : makeForm(null, v => toast(`Saved ${v.caseNumber}
 const dlg = $('#dlg'); let editing = null;
 const okToLeave = () => {
   if (!editing?.dirty()) return true;
-  if (!confirm(editing === addForm ? 'This case has not been saved. Discard it?' : 'Discard your changes to this case?')) return false;
+  if (!confirm(editing === addForm ? 'This case has not been saved. Discard it?' : editing.ask || 'Discard your changes to this case?')) return false;
   if (editing === addForm) addForm.reset(true);
   return true;
 };
 function leave() { if (okToLeave()) dlg.close(); }
 dlg.addEventListener('cancel', e => { if (!okToLeave()) e.preventDefault(); });
-// Clicking outside an open case, or Backup and sharing, closes it. So does clicking outside Add case, which asks first if anything is typed. Not for the edit windows, and not when a text selection is dragged out.
+// Clicking outside an open case, or Backup and sharing, closes it. So does clicking outside Add case or an edit window opened from the list, which ask first if anything is typed. Not when editing from an open case, and not when a text selection is dragged out.
 const outside = e => { const r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
 let pressedOutside = false;
 dlg.addEventListener('mousedown', e => { pressedOutside = outside(e); });
-dlg.addEventListener('click', e => { if (pressedOutside && outside(e) && ['case', 'backup', 'add'].includes(dlg.className)) leave(); });
+dlg.addEventListener('click', e => { if (pressedOutside && outside(e) && ['case', 'backup', 'add', 'edit'].includes(dlg.className)) leave(); });
 dlg.addEventListener('close', () => { editing = null; document.body.append(toastEl); });
 function openDlg(...kids) { dlg.className = ''; dlg.replaceChildren(...kids); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 dlg.addEventListener('keydown', e => {
@@ -752,7 +752,7 @@ function addCase() {
 function editCase(c, toList) {
   const back = () => toList ? dlg.close() : showCase(c.id);
   editing = makeForm(c, v => { back(); toast(`Saved ${v.caseNumber}.`); }, () => { if (okToLeave()) back(); });
-  openDlg(h('h2', {}, 'Edit case'), editing.node); editing.first();
+  openDlg(h('h2', {}, 'Edit case'), editing.node); if (toList) dlg.className = 'edit'; editing.first();
 }
 function remove(c) {
   if (!commit(s => { s.cases = s.cases.filter(x => x.id !== c.id); })) return;
