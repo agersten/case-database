@@ -55,7 +55,8 @@ html:not([data-theme=dark]) .dark,[data-theme=dark] .light,[data-theme=dark] .mo
 .private{background:var(--deep);color:#fff}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:48px}.three p{margin-top:10px;color:#dbe6f7}
 .start{background:var(--blue);color:#fff}
-ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px;counter-reset:n}
+.start h3{text-wrap:balance}@media(min-width:1001px){.start li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}} /* the text under each step starts level */
+ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:32px;counter-reset:n}
 li{counter-increment:n}li::before{content:counter(n);display:block;font:700 44px/1 Display,Inter,sans-serif;margin-bottom:16px}li p{margin-top:8px;color:#e4edfb}
 footer{padding:26px 0;font-size:15px;color:var(--soft)}footer .w{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
 @media(max-width:1000px){
@@ -141,6 +142,7 @@ new MutationObserver(()=>{const now=root.dataset.theme;if(now!==(theme||host||(s
 <section class="start"><div class="w">
  <h2>Getting started</h2>
  <ol>
+ <li><h3>Download the program file</h3><p>Let me know if you’d like to try it out.</p></li>
  <li><h3>Put the file in a folder</h3><p>Choose one where it can stay. Moving or renaming it later can make your cases seem to disappear.</p></li>
  <li><h3>Double-click to open it</h3><p>Use Chrome or Edge, and the same one every time. There is nothing to install.</p></li>
  <li><h3>Look around first</h3><p>Click “Load sample cases” to try it with 30 made-up cases. You can remove them in one click.</p></li>
