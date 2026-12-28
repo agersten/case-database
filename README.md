@@ -21,7 +21,7 @@ A searchable pathology case information viewer that can quickly be filtered, sor
 
 ## What you can do
 
-- **Record** the case number, diagnosis, organ system, organ, specimen type, stains and IHC, molecular findings and comments.
+- **Record** the case number, diagnosis, organ system, organ, specimen type, stains and IHC, molecular findings, recut location and comments.
 - **Browse** cases in a sortable and filterable table or grouped by diagnosis and organ system.
 - **Find** cases by searching everything at once, or by combining filters.
 - **Step through** cases in large, readable text with the arrow keys.

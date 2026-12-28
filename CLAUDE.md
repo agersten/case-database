@@ -56,7 +56,7 @@ Each save goes to two places:
 
 The saved object is `{cases, unsaved, lastBackup, rev}`. On start-up the copy with the higher `rev` wins. If one copy is damaged the other is used; if there is no good copy, the app shows a warning and turns saving off so nothing is overwritten. The dark mode setting (`caseIndex.theme`) is kept in both places too. Versions up to 0.37 also saved `caseIndex.collapsed`; it is no longer used.
 
-A case is `{id, added, updated, caseNumber, diagnosis, organSystem, site, specimen, stains[], molecular[], comments}`, plus `sample: true` for made-up ones. Text dates are ISO format.
+A case is `{id, added, updated, caseNumber, diagnosis, organSystem, site, specimen, stains[], molecular[], recut, comments}`, plus `sample: true` for made-up ones. Text dates are ISO format. `recut` (Recut location, where the recut slides are kept) was added after 0.38; cases saved before then don't have it and show it as blank.
 
 Backups are JSON: `{app: 'case-index', version: 1, made, cases}`. Importing adds to what is there: a case with the same `id` is updated only if the imported one is newer, and one with the same case number and diagnosis is skipped.
 
@@ -149,7 +149,7 @@ When a change to `case-database.html` reaches `main`, `.github/workflows/release
 - Entries such as `t(14;18)` that were split by an early version stay split until edited by hand.
 - In dark mode, the Skin, Bone and soft tissue, and Gastrointestinal labels look alike. The names are still readable.
 - The browser tab icon follows the computer's or browser's dark setting, not the app's moon/sun button.
-- At about 1280 pixels wide the header is nearly full. Check that it stays on one line when adding anything to it.
+- At about 1280 pixels wide the header and the row of filters are nearly full. Check that each stays on one line when adding anything to it.
 - A few automated checks fail now and then: `everything` (damaged browser data, or importing after storage is cleared) and `none-selected`. They passed when repeated, and older versions did the same. The likely cause is that these checks write straight to browser storage, but this was not proven. Run a failed check again before assuming the app is broken. `never-loses-cases` has never lost a case.
 
 ## Ideas for later
@@ -160,5 +160,5 @@ Offered or discussed, none approved:
 - Brighter, more distinct organ system colors in dark mode
 - Quiz mode that hides the diagnosis, for teaching
 - An image gallery with representative photos (images must be free of patient labels)
-- More categories, such as teaching points, a rating, where the slide is filed, or a whole-slide image link
+- More categories, such as teaching points, a rating, or a whole-slide image link
 - Save / Save as, if the owner changes their mind

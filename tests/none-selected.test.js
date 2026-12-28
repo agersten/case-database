@@ -5,7 +5,7 @@ await p.goto(APP);await p.click('text=Load sample cases');
 // one bare case, plus one saved before a category existed (key missing)
 await p.evaluate(()=>{const s=JSON.parse(localStorage['caseIndex.v1']);s.cases.push({id:'x1',caseNumber:'BARE-1',diagnosis:'Foo',organSystem:'',site:'',specimen:'',stains:[],molecular:[],comments:'',added:'2026-01-01',updated:''},{id:'x2',caseNumber:'BARE-2',diagnosis:'Foo',added:'2026-01-01'});localStorage['caseIndex.v1']=JSON.stringify(s)});await p.reload();
 const count=()=>p.textContent('#count'),pick=(k,l)=>require('./lib.js').setFilter(p,k,l),names=()=>p.locator('tbody .slide').allTextContents();
-for(const [k,n] of [['organSystem',2],['site',2],['specimen',2],['stains',3],['molecular',4]]){await pick(k,'None selected');assert.equal(await count(),n+' of 10 cases',k);assert.match(await p.textContent('.chip'),/None selected/);await p.click('#clear')}
+for(const [k,n] of [['organSystem',2],['site',2],['specimen',2],['stains',3],['molecular',4],['recut',4]]){await pick(k,'None selected');assert.equal(await count(),n+' of 10 cases',k);assert.match(await p.textContent('.chip'),/None selected/);await p.click('#clear')}
 await pick('molecular','None selected');await pick('organSystem','Thoracic');assert.deepEqual(await names(),['SAMPLE-03']);await p.click('.chip:has-text("Molecular")');assert.equal(await count(),'3 of 10 cases');await p.click('#clear');
 await pick('organSystem','None selected');await p.click('nav [data-view=browse]');assert.match(await p.textContent('.organ h2'),/No organ system/);await p.click('nav [data-view=table]');
 // fill the gaps with batch edit: list empties, filter stays, undo brings them back
