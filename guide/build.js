@@ -1,4 +1,4 @@
-// Makes guide/about-case-database.html: takes fresh pictures of the app (made-up cases only) and puts them, with the fonts, into page.html.
+// Makes guide/about-case-database.html: takes fresh pictures of the app (made-up cases only) and puts them, with the fonts, into page.html. Also retakes the README pictures in docs/.
 // Run after a version that looks different: node guide/build.js
 process.env.ALL30='1';
 const fs=require('fs'),path=require('path'),{chromium,APP,APPFILE,setFilter}=require('../tests/lib.js');
@@ -18,11 +18,14 @@ const keep=async(name,p,shot=()=>p.screenshot())=>{for(const t of ['dark','light
 const open=async(h=760,samples=true)=>{const c=await b.newContext({viewport:{width:1240,height:h},deviceScaleFactor:2,acceptDownloads:true}),p=await c.newPage();p.setDefaultTimeout(8000);await p.goto(APP);if(samples)await p.click('text=Load sample cases');
  await p.evaluate(samples=>{const s=document.createElement('style');s.textContent=(samples?'#toast{display:none!important}':'')+'#backupNote{visibility:hidden}';document.head.append(s)},samples);return p};
 const rest=async p=>{await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0)});await p.mouse.move(2,2)};
+const tick=async p=>{for(const i of [0,2])await p.locator('td.box').nth(i).click()}; // Edit and Delete only show while something is ticked
 const save=async(p,click)=>{const [d]=await Promise.all([p.waitForEvent('download'),click()]);return fs.readFileSync(await d.path(),'utf8')};
 const box=p=>p.locator('#dlg').screenshot();
 await Promise.all([
  (async()=>{const p=await open();await rest(p);await keep('table',p);await p.click('td.diagnosis >> nth=0');await keep('case1',p,()=>box(p));await p.keyboard.press('Escape');await p.evaluate(()=>commit(s=>{s.cases.find(c=>c.diagnosis==='Follicular lymphoma').comments='Made-up example. Back-to-back follicles without tingible body macrophages. Good low-power view of the lost mantle zones. BCL2 is strong within the follicles, so this pairs well with a reactive node for teaching.'},0));await p.click('text="Follicular lymphoma"');await keep('case',p,()=>box(p))})(),
- (async()=>{const p=await open();await setFilter(p,'organSystem','Breast','Gastrointestinal','Hematopathology');await p.click('#sort-diagnosis');await rest(p);await keep('filtered',p)})(),
+ (async()=>{const p=await open();await setFilter(p,'organSystem','Breast','Gastrointestinal','Hematopathology');await p.click('#sort-diagnosis');await tick(p);await rest(p);await keep('filtered',p)})(),
+ // the two pictures on the GitHub front page: a filter on and two cases ticked, so every button shows
+ (async()=>{const p=await open(720);await p.setViewportSize({width:1280,height:720});await setFilter(p,'organSystem','Thoracic','Gastrointestinal');await tick(p);await rest(p);for(const t of ['light','dark']){await p.evaluate(t=>{document.documentElement.dataset.theme=t},t);await p.waitForTimeout(250);await p.screenshot({path:path.join(__dirname,'../docs/table-'+t+'.png')})}})(),
  (async()=>{const p=await open();await setFilter(p,'organSystem','Breast','Hematopathology');await setFilter(p,'specimen','Core biopsy');await p.click('#sort-diagnosis');await rest(p);await keep('export',p);csv=await save(p,()=>p.click('#csvBtn'))})(),
  (async()=>{const p=await open();await p.click('nav [data-view=browse]');for(const n of ['Breast','Gastrointestinal'])await p.click(`.organ h2 button:has-text("${n}")`);await rest(p);await keep('browse',p)})(),
  (async()=>{const p=await open(570,false);const [f]=await Promise.all([p.waitForEvent('filechooser'),p.click('#importBtn')]);
