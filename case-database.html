@@ -355,14 +355,14 @@ function showColumns() {
   $('#menu-columns .link').disabled = !n;
 }
 // Filter menus: tick as many as you like, the menu stays open until you click elsewhere
-let openMenu = null, byMouse = false;
+let openMenu = null, byMouse = false, lastTick = null; // lastTick: where a Shift+click starts from, forgotten when the menu closes
 function closeMenu(refocus) {
   if (!openMenu) return;
   const b = $('#flt-' + openMenu); $('#menu-' + openMenu).hidden = true; b.setAttribute('aria-expanded', 'false'); openMenu = null;
   if (refocus) b.focus();
 }
 function showMenu(k) {
-  closeMenu(); openMenu = k;
+  closeMenu(); openMenu = k; lastTick = null;
   const m = $('#menu-' + k), find = m.querySelector('.find'); if (find) { find.value = ''; find.oninput(); }
   m.hidden = false; m.style.left = '0'; $('#flt-' + k).setAttribute('aria-expanded', 'true');
   const over = m.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (over > 0) m.style.left = -over + 'px';
@@ -389,8 +389,19 @@ function fillMenu(f) {
   const sig = JSON.stringify(opts);
   if (m.dataset.sig !== sig) { // rebuild only when the choices change, so the menu keeps its place while ticking
     m.dataset.sig = sig;
-    const row = (v, label) => h('label', {}, h('input', {type:'checkbox', value:v, onchange:e => { const keep = filters[k].filter(x => x !== v && !(needAll[k] && e.target.checked && (v === BLANK || x === BLANK))); // blank and a result can't both be true
-      filters[k] = e.target.checked ? [...keep, v] : keep; render(); }}), h('span', {}, label));
+    let shift = false;
+    const tick = (v, on) => {
+      const shown = [...m.querySelectorAll('.opts label:not([hidden]) input')].map(i => i.value), a = shown.indexOf(lastTick), b = shown.indexOf(v);
+      let run = shift && a >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [v]; // Shift+click: everything from the last one clicked to this one
+      let keep = filters[k].filter(x => !run.includes(x));
+      if (needAll[k] && on) { // blank and a result can't both be true
+        run = v === BLANK ? [v] : run.filter(x => x !== BLANK);
+        keep = v === BLANK ? [] : keep.filter(x => x !== BLANK);
+      }
+      filters[k] = on ? [...keep, ...run] : keep; lastTick = v; shift = false; render();
+    };
+    const row = (v, label) => h('label', {onmousedown:e => { if (e.shiftKey) e.preventDefault(); }}, // Shift+click would otherwise highlight the words
+      h('input', {type:'checkbox', value:v, onclick:e => { shift = e.shiftKey; }, onchange:e => tick(v, e.target.checked)}), h('span', {}, label));
     const list = h('div', {class:'opts'}, row(BLANK, 'None selected'), opts.map(o => row(norm(o), o)));
     const find = opts.length > 10 && h('input', {class:'find', type:'search', placeholder:'Find', 'aria-label':'Find in ' + f.label});
     if (find) find.oninput = () => { const t = norm(find.value.trim()); for (const l of list.children) l.hidden = !norm(l.textContent).includes(t); };
