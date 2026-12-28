@@ -245,7 +245,6 @@ kbd{font:700 12.5px/1 Inter;border:1px solid #b9b4c6;border-bottom-width:2px;bor
 <div><i class="n">4</i><span><b>Delete</b> this case. It goes right away, with an Undo button for 10 seconds.</span></div>
 </div>
 <p style="margin-top:16px">To close the case, click <b>Close</b>, click outside the box, or press <kbd>Esc</kbd>.</p>
-<div class="tip"><b>Handy for teaching</b><p>The arrows follow the list you had on screen. Filter to the cases you want, sort them, open the first one, and step through them like slides.</p></div>
 </div></section>
 
 <section class="page" data-toc="Changing and deleting cases" data-also="Changing several at once"><div class="body"><h2>Changing and deleting cases</h2>
@@ -287,7 +286,7 @@ kbd{font:700 12.5px/1 Inter;border:1px solid #b9b4c6;border-bottom-width:2px;bor
 <h3>Saving a backup</h3>
 <ol class="steps">
 <li>Click the floppy disk button {{icon:saveBtn}} at the top. A file goes to your Downloads folder, with a name like <b>case-database-backup-2026-01-15.json</b>.</li>
-<li>Move that file to a safe place your institution approves, not on the same computer if you can help it.</li>
+<li>Move that file to a safe place your institution approves.</li>
 </ol>
 <div class="two">{{img:unsaved}}{{img:saved}}</div>
 <p>The note at the top tells you whether you have changes that aren’t backed up yet. A good habit is to save a backup whenever you finish adding cases.</p>
@@ -335,27 +334,34 @@ kbd{font:700 12.5px/1 Inter;border:1px solid #b9b4c6;border-bottom-width:2px;bor
 <p>The file has every category, even columns you have hidden, plus the date each case was added. <b>Ticked boxes make no difference:</b> you get every case the list is showing.</p>
 <h3>Every case</h3>
 <p>Click <b>Backup and sharing</b>, then <b>Save CSV</b>.</p>
+<h3>Keeping colors and formulas</h3>
+<p>A CSV holds only plain text. If you add colors, column widths, formulas or more sheets, use <b>File &gt; Save As</b> and choose <b>Excel Workbook (.xlsx)</b>, or they will be lost.</p>
 </div></section>
 
 <section class="page" data-toc="Excel: what to watch for"><div class="body"><h2>Excel: what to watch for</h2>
-<h3>A saved list is a separate copy</h3>
-<p>Once saved, it has no connection to the app. Changes in one don’t affect the other.</p>
-<div class="warn"><b>Importing a spreadsheet doesn’t update cases you already have</b><p>If you save a list from the app, change it in Excel and import it again, rows with the same case number and diagnosis are skipped, so your changes to them are ignored. If you changed the case number or diagnosis, you get a second case instead. <b>Make changes in the app, not in Excel.</b></p></div>
+<p>A list you save for Excel is a separate copy, with no connection to the app. Changes in one don’t affect the other.</p>
+<div class="warn"><b>Importing a spreadsheet doesn’t update cases you already have</b><p>Rows with the same case number and diagnosis as a case in the app are skipped, so your changes to them are ignored. For a few changes, it’s easiest to make them in the app.</p></div>
+<h3>Editing cases in Excel and bringing them back</h3>
+<p>For bigger changes, delete the old cases from the app so the edited ones can replace them.</p>
+<ol class="steps">
+<li><b>Save a backup</b> {{icon:saveBtn}} in case anything goes wrong.</li>
+<li><b>Filter to the cases you want to edit,</b> then click <b>Save these as CSV</b>.</li>
+<li><b>Delete those same cases from the app.</b> With the filter still on, tick the box in the title row to tick them all, then click <b>Delete</b>.</li>
+<li><b>Make your changes in Excel</b> and save the file as <b>CSV UTF-8</b>.</li>
+<li><b>Import the file</b> {{icon:importBtn}} and check that the number of cases is right.</li>
+</ol>
 <h3>Case numbers that look like dates</h3>
 <p>Excel tries to be helpful and can change what you type or open. It may show 10-2024 as Oct-24, or 001234 as 1234.</p>
 <ul>
-<li><b>Typing a list to bring in:</b> before you start, select the case number column and set its format to <b>Text</b>.</li>
-<li><b>Opening a list from the app:</b> only the spreadsheet is affected. The number in the app is still right.</li>
+<li><b>Typing a list to bring in:</b> first set the case number column’s format to <b>Text</b>.</li>
+<li><b>Editing a list from the app:</b> check the case numbers before you import it, or the wrong ones will come back with it.</li>
 </ul>
-<h3>Keeping colors and formulas</h3>
-<p>A CSV holds only plain text. If you add colors, column widths, formulas or more sheets, use <b>File &gt; Save As</b> and choose <b>Excel Workbook (.xlsx)</b>, or they will be lost.</p>
 <h3>CSV or backup?</h3>
 <table class="t"><thead><tr><th></th><th>Backup file (.json)</th><th>Spreadsheet (.csv)</th></tr></thead><tbody>
 <tr><th>What it’s for</th><td>Keeping your cases safe, and moving to another computer</td><td>Working with a list in Excel</td></tr>
-<tr><th>What’s in it</th><td>Always every case</td><td>Every case, or only those you filtered</td></tr>
 <tr><th>When imported</th><td>Adds missing cases and updates older ones</td><td>Only adds cases you don’t have</td></tr>
 </tbody></table>
-<div class="warn"><b>Neither one is locked</b><p>Both can contain real case numbers. Keep them only in places your institution approves.</p></div>
+<p><b>Neither one is locked.</b> Keep both only in places your institution approves.</p>
 </div></section>
 
 <section class="page" data-toc="Sharing a view-only copy"><div class="body"><h2>Sharing a view-only copy</h2>
@@ -404,7 +410,7 @@ kbd{font:700 12.5px/1 Inter;border:1px solid #b9b4c6;border-bottom-width:2px;bor
 <tr><th>There is no Add case or Edit button</th><td>You have opened a view-only copy. Open your own <b>case-database.html</b> instead.</td></tr>
 <tr><th>I can’t find a file I just saved</th><td>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome or Edge to see your recent downloads.</td></tr>
 <tr><th>“The first row needs a ‘Case number’ column”</th><td>Check the spelling of your column titles, and that they are in the very first row. You also see this if you choose an Excel file (.xlsx). Save it as a CSV first.</td></tr>
-<tr><th>“0 added, 12 already here”</th><td>Those cases are already in the app, so there was nothing new to add.</td></tr>
+<tr><th>“0 added, 12 already here”</th><td>Those cases are already in the app, so there was nothing new to add. If you edited them in Excel, see page <a data-page="Excel: what to watch for"></a>.</td></tr>
 <tr><th>Odd symbols after importing</th><td>The spreadsheet was saved as plain CSV. Delete those cases, save it again as <b>CSV UTF-8</b>, and import it again.</td></tr>
 <tr><th>The same diagnosis is listed twice</th><td>It was worded two ways. Tick the cases, click <b>Edit</b>, and change them all to one wording.</td></tr>
 <tr><th>“That change was NOT saved”</th><td>The browser refused to store it. Save a backup right away, then check that you’re not in a private window.</td></tr>
