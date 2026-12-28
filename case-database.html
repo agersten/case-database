@@ -512,7 +512,7 @@ function syncPick() {
 }
 function buildPickBar() {
   $('#pickBar').append(h('span', {}, h('b', {id:'pickCount', role:'status'}), h('span', {id:'pickAway'})),
-    h('button', {class:'btn primary', id:'pickEdit', onclick:batchEdit}, 'Edit'), h('button', {class:'btn danger', id:'pickDelete', onclick:batchDelete}, 'Delete'), h('button', {class:'btn', onclick:() => setPicking(false)}, 'Done'));
+    h('button', {class:'btn primary', id:'pickEdit', onclick:() => pick.size === 1 ? editCase(picked()[0], true) : batchEdit()}, 'Edit'), h('button', {class:'btn danger', id:'pickDelete', onclick:batchDelete}, 'Delete'), h('button', {class:'btn', onclick:() => setPicking(false)}, 'Done'));
 }
 const picked = () => state.cases.filter(c => pick.has(c.id));
 function batchEdit() {
@@ -751,8 +751,10 @@ function addCase() {
   addForm.dirty() ? addForm.refresh() : addForm.reset(); editing = addForm;
   openDlg(h('div', {id:'add'}, h('h2', {}, 'Add case'), addForm.node)); dlg.className = 'add'; addForm.first();
 }
-function editCase(c) {
-  editing = makeForm(c, v => { showCase(c.id); toast(`Saved ${v.caseNumber}.`); }, () => { if (okToLeave()) showCase(c.id); });
+// From an open case, saving or canceling goes back to that case; from Select cases (toList), back to the list
+function editCase(c, toList) {
+  const back = () => toList ? dlg.close() : showCase(c.id);
+  editing = makeForm(c, v => { back(); toast(`Saved ${v.caseNumber}.`); }, () => { if (okToLeave()) back(); });
   openDlg(h('h2', {}, 'Edit case'), editing.node); editing.first();
 }
 function remove(c) {

@@ -26,6 +26,16 @@ await p.click('#pickEdit');assert.equal(await p.locator('#bField option[value=ca
 await edit('specimen','set','Cytology');await p.click('#bGo');await p.evaluate(()=>{const s=JSON.parse(localStorage['caseIndex.v1']);const c=s.cases.find(c=>c.caseNumber==='SAMPLE-01');c.specimen='Later';c.updated='2099';localStorage['caseIndex.v1']=JSON.stringify(s)});await undo();assert.equal(await get(1,'specimen'),'Later');assert.equal(await get(2,'specimen'),'Core biopsy');
 // delete
 const pre=await S();await p.click('#pickDelete');await p.click('dialog >> text=Cancel');assert.equal(await S(),pre);await p.click('#pickDelete');await p.click('#bDelete');assert.equal((await cs()).length,4);assert(await p.isDisabled('#pickEdit'));await undo();assert.equal(await S(),pre);
+// one case ticked: the normal edit window, then back to the list with the case still ticked
+await p.click('#pickAll');if(!/^Click/.test(await cnt()))await p.click('#pickAll');assert.match(await cnt(),/^Click/);
+await p.locator('td.site').first().click();assert.match(await cnt(),/^1 selected/);const one=await p.locator('tr.picked').getAttribute('data-id');
+await p.click('#pickEdit');assert.equal(await p.textContent('#dlg h2'),'Edit case');assert.equal(await p.locator('#bField').count(),0);
+const com=p.locator('#dlg textarea').last();if(process.env.SHOTS)await p.screenshot({path:OUT+'/edit-one.png'});
+await p.click('#dlg >> text=Cancel');assert(!await p.isVisible('#dlg'));assert.match(await cnt(),/^1 selected/);assert.equal(await S(),pre);
+await p.click('#pickEdit');await com.fill('Changed one');p.once('dialog',d=>d.dismiss());await p.click('#dlg >> text=Cancel');assert(await p.isVisible('#dlg'),'kept when not discarded');
+await p.click('#dlg form .btn.primary');assert(!await p.isVisible('#dlg'));assert.match(await cnt(),/^1 selected/);assert.match(await p.textContent('#toast'),/^Saved SAMPLE/);
+assert.equal((await cs()).find(c=>c.id===one).comments,'Changed one');assert.equal((await cs()).filter(c=>c.comments==='Changed one').length,1);
+await p.locator('td.site').nth(1).click();await p.click('#pickEdit');assert.equal(await p.textContent('#dlg h2'),'Edit 2 cases');await p.keyboard.press('Escape');
 // done / leaving
 await p.click('text=Done');assert.equal(await p.locator('td.box').count(),0);await p.locator('td.site').first().click();assert(await p.isVisible('#dlg'));await p.keyboard.press('Escape');
 await p.click('#selectBtn');await p.click('nav [data-view=browse]');assert(!await p.isVisible('#pickBar'));assert(!await p.isVisible('#selectBtn'));
