@@ -78,7 +78,7 @@ Changing any of them can make the owner's existing cases or old backups stop loa
 | Same case number allowed more than once, with a notice | One accession can hold more than one good example |
 | Organ systems, specimen types and diagnoses are suggestions, not fixed lists | New ones can simply be typed; existing spelling is reused so groups don't split |
 | Commas and semicolons inside parentheses don't separate entries | `t(14;18)` was being split in two |
-| Clicking outside closes the case, Backup and sharing, Add case, and the edit windows opened from ticked cases, but not the edit window opened from a case | The owner asked for each of these. Add case and the edit windows ask first if anything is typed, so a stray click can't lose it |
+| Clicking outside closes the case, Backup and sharing, Add case and edit windows, but not the delete question | The owner asked for each of these. Add case and the edit windows ask first if anything is typed, so a stray click can't lose it |
 | Import adds rather than replaces | Importing can't wipe out existing cases |
 | CSV cells starting with `=`, `+`, `-` or `@` get a leading apostrophe | Stops spreadsheets from running them as formulas; removed again on import |
 | Dark mode backgrounds are near-black neutral gray (`--bg` `#0c0c0c`, `--surface` `#191919`) | The owner chose this over the earlier purple tint, a lighter charcoal, true black, blue slate and soft gray |

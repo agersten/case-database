@@ -17,9 +17,9 @@ ask=[];for(const k of ['N1','N2']){await F('Case number').fill(k);await F('Diagn
 await off();assert(!await open());assert.equal(ask.length,0);assert.equal(await n(),10);assert(await p.isVisible('.slide:text-is("N2")'));
 // keep ticked: kept fields don't count as unsaved
 await p.click(A);await p.getByLabel('for the next case').check();await F('Case number').fill('N3');await F('Diagnosis').fill('Nevus');await F('Organ system').fill('Skin');await p.click('#add .primary');await off();assert(!await open());assert.equal(ask.length,0);await p.click(A);assert.equal(await F('Organ system').inputValue(),'Skin');await off();
-// stays on the page and scroll place it was opened from; other windows unaffected; arrows type normally
+// stays on the page and scroll place it was opened from; arrows type normally
 await p.click('nav [data-view=browse]');await p.click(A);await p.keyboard.press('ArrowRight');await off();assert.equal(await p.getAttribute('nav [data-view=browse]','aria-current'),'page');await p.click('nav [data-view=table]');
-await p.click('.slide:text-is("N3")');await p.click('dialog >> text="Edit"');await off();assert(await open());await p.keyboard.press('Escape');
+await p.click('.slide:text-is("N3")');await p.click('dialog >> text="Edit"');await off();assert(!await open());
 // storage refuses: said inside the box, typing kept
 await p.click(A);await F('Case number').fill('N4');await F('Diagnosis').fill('D');await p.evaluate(()=>{Storage.prototype.setItem=()=>{throw 1}});await p.click('#add .primary');assert(await p.isVisible('dialog #toast'));assert.match(await p.textContent('#toast'),/NOT saved/);assert.equal(await F('Case number').inputValue(),'N4');
 for(const [w,h] of [[390,780],[340,600]]){await p.setViewportSize({width:w,height:h});const m=await p.evaluate(()=>[dlg.scrollWidth-dlg.clientWidth,dlg.getBoundingClientRect().right<=innerWidth]);assert(m[0]<=0&&m[1],w+'')}

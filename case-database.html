@@ -698,7 +698,7 @@ const okToLeave = () => {
 };
 function leave() { if (okToLeave()) dlg.close(); }
 dlg.addEventListener('cancel', e => { if (!okToLeave()) e.preventDefault(); });
-// Clicking outside an open case, or Backup and sharing, closes it. So does clicking outside Add case or an edit window opened from the list, which ask first if anything is typed. Not when editing from an open case, and not when a text selection is dragged out.
+// Clicking outside an open case, or Backup and sharing, closes it. So does clicking outside Add case or an edit window, which ask first if anything is typed. Not for the delete question, and not when a text selection is dragged out.
 const outside = e => { const r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
 let pressedOutside = false;
 dlg.addEventListener('mousedown', e => { pressedOutside = outside(e); });
@@ -748,11 +748,11 @@ function addCase() {
   addForm.dirty() ? addForm.refresh() : addForm.reset(); editing = addForm;
   openDlg(h('div', {id:'add'}, h('h2', {}, 'Add case'), addForm.node)); dlg.className = 'add'; addForm.first();
 }
-// From an open case, saving or canceling goes back to that case; from the Edit button above the list (toList), back to the list
+// From an open case, saving or canceling goes back to that case (clicking outside or Escape goes to the list); from the Edit button above the list (toList), back to the list
 function editCase(c, toList) {
   const back = () => toList ? dlg.close() : showCase(c.id);
   editing = makeForm(c, v => { back(); toast(`Saved ${v.caseNumber}.`); }, () => { if (okToLeave()) back(); });
-  openDlg(h('h2', {}, 'Edit case'), editing.node); if (toList) dlg.className = 'edit'; editing.first();
+  openDlg(h('h2', {}, 'Edit case'), editing.node); dlg.className = 'edit'; editing.first();
 }
 function remove(c) {
   if (!commit(s => { s.cases = s.cases.filter(x => x.id !== c.id); })) return;
