@@ -129,7 +129,7 @@ Not tested: Safari, Firefox, Chrome or Edge themselves, a real Windows or Mac co
 
 ## The guide for colleagues
 
-`guide/about-case-database.html` is a scroll-down product page with pictures of the app, for showing it to other pathologists. The owner chose this over a working demo so nobody mistakes it for the app. It is one self-contained file that can be emailed or hosted as a Claude artifact.
+`guide/about-case-database.html` is a scroll-down product page with pictures of the app, for showing it to other pathologists. The owner chose this over a working demo so nobody mistakes it for the app. It is one self-contained file that can be emailed or hosted as a Claude artifact. It has the app's moon and sun button; each picture is in the file twice, light and dark, and the page shows the matching one. The reader's choice is saved as `caseGuide.theme`, separate from the app's.
 
 Don't edit it directly. Change the words or layout in `guide/page.html`, then run `node guide/build.js`, which takes fresh pictures of the app using the made-up sample cases. Do this after any version that looks noticeably different, then republish the hosted copy. It is not part of the app, so changing it doesn't need a new `VERSION`.
 
