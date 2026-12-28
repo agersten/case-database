@@ -48,6 +48,7 @@ input:not([type=checkbox]):not([type=file]),select,textarea{background:var(--sur
 .menu{position:absolute;top:calc(100% + 4px);left:0;z-index:5;width:max-content;min-width:100%;max-width:min(320px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0004;padding:6px}
 .menu .opts{max-height:min(340px,50vh);overflow-y:auto}.menu label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}.menu label:hover{background:var(--tint)}
 .menu input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.menu .find{margin-bottom:6px}
+.flt .opts label:nth-child(2):not(:last-child){border-radius:5px 5px 0 0;border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:10px}
 .menu .all{border-top:1px solid var(--line);margin-top:6px;padding:10px 0 6px;text-align:center}
 .menu .all label{display:inline-block;position:relative;padding:4px 0;width:72px;border:1px solid var(--accent);border-radius:6px 0 0 6px;color:var(--accent);font-weight:600}.menu .all label+label{border-radius:0 6px 6px 0;margin-left:-1px}
 .menu .all input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.menu .all label:has(:checked){background:var(--accent);color:var(--on)}.menu .all label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
@@ -174,7 +175,7 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 'use strict';
 const SHELL = '<!doctype html>\n' + document.documentElement.outerHTML; // must run first: used to make view-only copies
 
-const VERSION = '0.40'; // raise this with every change to the app; GitHub reads it to number the release
+const VERSION = '0.41'; // raise this with every change to the app; GitHub reads it to number the release
 
 /* ============================== CATEGORIES ==============================
    To add a category, add a line here. Existing cases are kept as they are.
@@ -310,7 +311,7 @@ document.addEventListener('visibilitychange', async () => { // coming back to th
 let view = 'table', sort = {key:'added', dir:-1}; // newest first until a column is clicked
 const FILTERS = FIELDS.filter(f => f.filter), filters = Object.fromEntries(FILTERS.map(f => [f.key, []])); // key -> ticked values
 // Several ticks in one filter mean any of them. Stains and molecular can be switched to all of them.
-const needAll = {}, BLANK = ' blank'; // saved values never start with a space, so this can't clash
+const needAll = {}, BLANK = ' blank', FILLED = ' filled'; // saved values never start with a space, so this can't clash
 const values = k => {
   const m = new Map();
   for (const c of state.cases) for (const v of [c[k]].flat()) if (v && !m.has(norm(v))) m.set(norm(v), v);
@@ -322,7 +323,7 @@ function matches() {
     const hay = norm(FIELDS.map(f => text(c[f.key])).join(' \n '));
     return terms.every(t => hay.includes(t)) &&
       Object.entries(filters).every(([k, picked]) => {
-        const has = v => v === BLANK ? !text(c[k]) : [c[k]].flat().some(x => x && norm(x) === v);
+        const has = v => v === BLANK ? !text(c[k]) : v === FILLED ? !!text(c[k]) : [c[k]].flat().some(x => x && norm(x) === v);
         return !picked.length || (needAll[k] ? picked.every(has) : picked.some(has));
       });
   });
@@ -383,7 +384,7 @@ addEventListener('click', e => { // a click elsewhere only closes the menu, it d
   closeMenu(); if ($('#results').contains(e.target)) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 function fillMenu(f) {
-  const k = f.key, opts = values(k), m = $('#menu-' + k), known = new Set([BLANK, ...opts.map(norm)]);
+  const k = f.key, opts = values(k), m = $('#menu-' + k), known = new Set([BLANK, FILLED, ...opts.map(norm)]);
   filters[k] = filters[k].filter(v => known.has(v));
   if (filters[k].filter(v => v !== BLANK).length < 2) needAll[k] = false;
   const sig = JSON.stringify(opts);
@@ -394,6 +395,10 @@ function fillMenu(f) {
       const shown = [...m.querySelectorAll('.opts label:not([hidden]) input')].map(i => i.value), a = shown.indexOf(lastTick), b = shown.indexOf(v);
       let run = shift && a >= 0 ? shown.slice(Math.min(a, b), Math.max(a, b) + 1) : [v]; // Shift+click: everything from the last one clicked to this one
       let keep = filters[k].filter(x => !run.includes(x));
+      if (on) { // Not blank already includes every other choice and contradicts Blank, so it is always ticked alone
+        run = v === FILLED ? [v] : run.filter(x => x !== FILLED);
+        keep = v === FILLED ? [] : keep.filter(x => x !== FILLED);
+      }
       if (needAll[k] && on) { // blank and a result can't both be true
         run = v === BLANK ? [v] : run.filter(x => x !== BLANK);
         keep = v === BLANK ? [] : keep.filter(x => x !== BLANK);
@@ -402,7 +407,7 @@ function fillMenu(f) {
     };
     const row = (v, label) => h('label', {onmousedown:e => { if (e.shiftKey) e.preventDefault(); }}, // Shift+click would otherwise highlight the words
       h('input', {type:'checkbox', value:v, onclick:e => { shift = e.shiftKey; }, onchange:e => tick(v, e.target.checked)}), h('span', {}, label));
-    const list = h('div', {class:'opts'}, row(BLANK, 'None selected'), opts.map(o => row(norm(o), o)));
+    const list = h('div', {class:'opts'}, row(BLANK, 'Blank'), row(FILLED, 'Not blank'), opts.map(o => row(norm(o), o)));
     const find = opts.length > 10 && h('input', {class:'find', type:'search', placeholder:'Find', 'aria-label':'Find in ' + f.label});
     if (find) find.oninput = () => { const t = norm(find.value.trim()); for (const l of list.children) l.hidden = !norm(l.textContent).includes(t); };
     const pick = (v, label, hint) => h('label', {title:hint}, h('input', {type:'radio', name:'match-' + k, 'aria-label':`${label}: ${hint}`, onchange:() => {
@@ -417,7 +422,7 @@ function fillMenu(f) {
   b.replaceChildren(h('span', {}, f.label), n ? h('b', {class:'n'}, n) : ''); b.classList.toggle('on', !!n);
   b.setAttribute('aria-label', `Filter by ${f.label}` + (n ? `, ${n} ticked` : ''));
 }
-const nameOf = (k, v) => v === BLANK ? 'None selected' : values(k).find(o => norm(o) === v);
+const nameOf = (k, v) => v === BLANK ? 'Blank' : v === FILLED ? 'Not blank' : values(k).find(o => norm(o) === v);
 function showFilters() {
   const q = $('#q').value.trim(), on = !!active();
   const chip = (label, off) => h('button', {class:'chip', title:'Remove this filter', 'aria-label':'Remove filter ' + label, onclick:() => { off(); render(); $('#q').focus(); }}, h('span', {}, label), h('span', {'aria-hidden':'true'}, '×'));
@@ -907,7 +912,7 @@ function loadSamples() {
     ['Basal cell carcinoma, nodular','Skin','Skin','Biopsy',['BerEP4+'],[],'Made-up example. Peripheral palisading and clefting.'],
     ['Follicular lymphoma','Hematopathology','Lymph node','Excision',['CD20+','CD10+','BCL6+','BCL2+'],['t(14;18)'],'Made-up example. Back-to-back follicles without tingible body macrophages.','Conference set'],
     ['Classic Hodgkin lymphoma, nodular sclerosis','Hematopathology','Lymph node','Core biopsy',['CD30+','CD15+','PAX5 weak+','CD45-'],[],'Made-up example. Reed-Sternberg cells are easy to find.','Teaching box 1'],
-    ['Schwannoma','','','',['S100+','SOX10+'],[],'Made-up example. Left partly blank on purpose, for trying the None selected filter.'],
+    ['Schwannoma','','','',['S100+','SOX10+'],[],'Made-up example. Left partly blank on purpose, for trying the Blank filter.'],
   ];
   const now = Date.now();
   if (commit(s => rows.forEach((r, i) => { const t = new Date(now - i * 864e5).toISOString();
