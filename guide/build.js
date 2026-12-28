@@ -31,9 +31,9 @@ await Promise.all([
  (async()=>{const p=await open();await p.click('#dataBtn');await p.uncheck('#inc-caseNumber');await p.uncheck('#inc-comments');const f=path.join(__dirname,'.view.html');fs.writeFileSync(f,await save(p,()=>p.click('text=Save view-only copy')));
   try{const v=await p.context().newPage();await v.goto('file://'+f);await rest(v);await keep('view',v)}finally{fs.unlinkSync(f)}})()]);
 // the spreadsheet is the real saved file, without the date added
-const rows=(await conv.evaluate(t=>{const out=[[]];let s='',q=false;for(const c of t.replace(/^\ufeff/,'')){if(c==='"')q=!q;else if(!q&&(c===','||c==='\n')){out.at(-1).push(s);s='';if(c==='\n')out.push([])}else if(c!=='\r')s+=c}out.at(-1).push(s);return out},csv)).filter(r=>r.length>1).map(r=>r.slice(0,8));
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cls=i=>[3,5,6,7].includes(i)?' class="opt"':i===4?' class="opt2"':i===2?' class="opt3"':'';
-const grid=rows=>'<table><colgroup><col><col><col><col></colgroup><thead><tr><th></th>'+rows[0].map((_,i)=>`<th${cls(i)}>${'ABCDEFGH'[i]}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,n)=>`<tr><th>${n+1}</th>`+r.map((v,i)=>`<td${cls(i)}>${esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+const rows=(await conv.evaluate(t=>{const out=[[]];let s='',q=false;for(const c of t.replace(/^\ufeff/,'')){if(c==='"')q=!q;else if(!q&&(c===','||c==='\n')){out.at(-1).push(s);s='';if(c==='\n')out.push([])}else if(c!=='\r')s+=c}out.at(-1).push(s);return out},csv)).filter(r=>r.length>1).map(r=>r.slice(0,9));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cls=i=>[3,5,6,7,8].includes(i)?' class="opt"':i===4?' class="opt2"':i===2?' class="opt3"':'';
+const grid=rows=>'<table><colgroup><col><col><col><col></colgroup><thead><tr><th></th>'+rows[0].map((_,i)=>`<th${cls(i)}>${'ABCDEFGHI'[i]}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,n)=>`<tr><th>${n+1}</th>`+r.map((v,i)=>`<td${cls(i)}>${esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
 const html=fs.readFileSync(at('page.html'),'utf8').replace(/<img(?: class="(\w+)")? src="{{img:(\w+)}}"([^>]*)>/g,(m,c,n,rest)=>['light','dark'].map(t=>`<img class="${c?c+' ':''}${t}" src="{{img:${n}-${t}}}"${rest}>`).join('')).replace(/{{(\w+)(?::([\w-]+))?}}/g,(m,k,n)=>{
  const v=k==='img'?img[n]:k==='font'?'data:font/woff2;base64,'+fs.readFileSync(at(`fonts/${n}.woff2`),'base64'):k==='sheet'?grid(rows):k==='importsheet'?grid(LIST):k==='logo'?fs.readFileSync(APPFILE,'utf8').match(/<h1>(<svg.*?<\/svg>)/)[1]:null;
  if(!v)throw Error('nothing for '+m);return v});

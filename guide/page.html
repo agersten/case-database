@@ -40,7 +40,7 @@ html:not([data-theme=dark]) .dark,[data-theme=dark] .light,[data-theme=dark] .mo
 .find{grid-template-columns:360px 1fr}.find .pic{width:1000px}
 /* Excel */
 .excel .top{display:grid;grid-template-columns:1fr 1.1fr;gap:20px 60px;align-items:end;margin-bottom:44px}.excel .top p{margin:0}
-.crop{position:relative;aspect-ratio:1240/500}.ring{position:absolute;left:70.4%;top:38.2%;width:12.4%;height:6.9%;border:3px solid #d4145a;border-radius:8px}
+.crop{position:relative;aspect-ratio:1240/500}.ring{position:absolute;left:78.2%;top:39.3%;width:13%;height:8.3%;border:3px solid #d4145a;border-radius:8px}
 .sheet{position:relative;width:88%;margin:-70px 0 0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #0f285030,0 18px 50px #0f285044}
 .sheet b.name{display:block;background:#1d6b43;color:#fff;padding:9px 16px;font-size:15px}
 .sheet table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.35;table-layout:fixed}
@@ -70,7 +70,7 @@ footer{padding:26px 0;font-size:15px;color:var(--soft)}footer .w{display:flex;fl
  body{font-size:17px}.w{width:calc(100% - 36px)}.start ol{grid-template-columns:1fr;gap:26px}
  .back{width:720px;margin-left:18px;height:340px}.find .pic{width:760px}
  .dx .pic img{width:800px;max-width:none}.share .pic img{width:760px;max-width:none}
- .crop{aspect-ratio:auto;height:250px}.crop img{width:760px;max-width:none;margin-left:-400px}.ring{left:calc(535px - 400px);top:117px;width:95px;height:22px;border-width:2px}
+ .crop{aspect-ratio:auto;height:250px}.crop img{width:760px;max-width:none;margin-left:-400px}.ring{left:calc(593px - 400px);top:119px;width:102px;height:28px;border-width:2px}
  .sheet{margin-top:18px}.import .pic{height:300px}.import .pic img{width:760px;max-width:none}.import .ring{display:none}.sheet table{font-size:13px}.sheet .opt2{display:none}.sheet .opt3,.sheet col:nth-child(4),.import .sheet col:nth-child(4){display:none}.sheet col:nth-child(2),.import .sheet col:nth-child(2){width:36%}.sheet col:nth-child(3),.import .sheet col:nth-child(3){width:auto}
 }
 </style>
@@ -98,7 +98,7 @@ new MutationObserver(()=>{const now=root.dataset.theme;if(now!==(theme||host||(s
 
 <section class="excel"><div class="w">
  <div class="top"><h2>Take any list to Excel</h2><p>Filter and sort until you have the cases you want, then click “Save these as CSV.” You get a spreadsheet file, with the cases in the same order, that you can open in Excel.</p></div>
- <div class="pic crop"><img src="{{img:export}}" alt="A list filtered to four core biopsies, with the Save these as CSV link circled"><span class="ring"></span></div>
+ <div class="pic crop"><img src="{{img:export}}" alt="A list filtered to four core biopsies, with the Save these as CSV button circled"><span class="ring"></span></div>
  <div class="sheet"><b class="name">The same four cases, as a spreadsheet</b>{{sheet}}</div>
 </div></section>
 
@@ -116,7 +116,7 @@ new MutationObserver(()=>{const now=root.dataset.theme;if(now!==(theme||host||(s
  <h2>Add cases in the app or bring in a list from Excel</h2>
  <p>To add one case at a time, click “Add case” at the top of the app. To bring in a whole list from Excel, follow these steps.</p>
  <ol>
- <li><h3>Name your columns</h3><p>You need “Case number” and “Diagnosis.” You can also have “Organ system,” “Organ,” “Specimen type,” “Stains and IHC,” “Molecular” and “Comments.”</p></li>
+ <li><h3>Name your columns</h3><p>You need “Case number” and “Diagnosis.” You can also have “Organ system,” “Organ,” “Specimen type,” “Stains and IHC,” “Molecular,” “Recut location” and “Comments.”</p></li>
  <li><h3>Save it as a CSV</h3><p>In Excel, choose Save As, then pick CSV as the file type.</p></li>
  <li><h3>Import it</h3><p>Click the import button at the top of the app and choose your file. Your cases are added all at once.</p></li>
  </ol>
