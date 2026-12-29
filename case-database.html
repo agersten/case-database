@@ -38,7 +38,7 @@ nav button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width
 .sun{stroke-linecap:round}[data-theme=dark] .moon,html:not([data-theme=dark]) .sun{display:none}
 .btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
 .btn.danger{color:var(--bad)}
-main{padding-block:20px 60px}
+main{padding-block:20px 84px} /* room below the last case for the Back to top button */
 #tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 input:not([type=checkbox]):not([type=file]),select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
 #tools #q{flex:1 1 210px;width:auto}.flt{flex:0 1 157px;position:relative;min-width:0}
@@ -125,6 +125,8 @@ dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);b
 dialog::backdrop{background:#120e1e99}[data-theme=dark] dialog::backdrop{background:#050505a5}
 dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0 0 22px}dt{color:var(--muted)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .job{border-top:1px solid var(--line);padding:16px 0}.job h3{margin:0;font-size:15px}.job p{margin:2px 0 10px;color:var(--muted)}
+#topBtn{position:fixed;right:24px;bottom:22px;z-index:8;display:flex;align-items:center;gap:7px;padding:10px 18px;border-radius:22px;border-color:var(--accent);color:var(--accent);font-weight:600;box-shadow:0 3px 12px #0005}#topBtn[hidden]{display:none}#topBtn:hover{background:var(--hl)}
+#topBtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:16px;max-width:calc(100vw - 24px);z-index:9}
 #toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 dialog.add #toast{top:32px;bottom:auto} /* clear of the buttons at the bottom of the box */
@@ -169,6 +171,7 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
   <div id="listBar"><span id="count" role="status"></span><span id="pickBtns" hidden><button class="btn" id="pickEdit">Edit</button><button class="btn danger" id="pickDelete">Delete</button></span><span id="tasks"><button class="btn" id="csvBtn">Save these as CSV</button><span id="columns"></span></span></div></div>
   <section id="results"></section>
 </main>
+<button class="btn" id="topBtn" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5V3M3.5 7.500L8 3l4.500 4.500"/></svg>Back to top</button>
 <dialog id="dlg" tabindex="-1"></dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/json" id="embedded">null</script>
@@ -507,7 +510,8 @@ function freezeTitles(measure) {
   const r = box.getBoundingClientRect(), by = box.classList.contains('fits') ? 0 : Math.max(0, Math.min(stickHeight - r.top - 1, r.height - head.offsetHeight - 2));
   head.style.transform = by ? `translateY(${by}px)` : '';
 }
-addEventListener('scroll', () => { if (!scrollY) $('main').classList.remove('held'); freezeTitles(); }, {passive:true});
+addEventListener('scroll', () => { if (!scrollY) $('main').classList.remove('held'); $('#topBtn').hidden = scrollY < 400; freezeTitles(); }, {passive:true});
+$('#topBtn').onclick = () => scrollTo(0, 0);
 addEventListener('resize', () => freezeTitles(true));
 new ResizeObserver(() => freezeTitles(true)).observe($('#stick'));
 function table(list) {
