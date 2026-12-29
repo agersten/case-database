@@ -65,7 +65,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px soli
 tbody tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
 th{padding:0;white-space:nowrap;font-size:13px}
 /* column titles stay below the frozen bar; .fits = the whole table fits, so it needs no sideways scrolling */
-html{scroll-padding-top:calc(var(--stick,0px) + 48px)}
+#results *{scroll-margin-top:calc(var(--stick,0px) + 48px)}#results thead *{scroll-margin-top:0} /* tabbing back never hides a case under them. Setting this on the whole page instead would make typing in the search box scroll it */
 .scroll.fits{overflow-x:clip;overflow-y:visible}
 thead th{background:var(--surface);border-bottom:0;box-shadow:inset 0 -1px var(--line)}
 thead th:first-child{border-top-left-radius:7px}thead th:last-child{border-top-right-radius:7px}
@@ -82,8 +82,9 @@ td.organSystem .organ-label{margin-left:-2px}td.site{min-width:94px}
 #menu-columns{color:var(--ink);font-size:15px;min-width:210px}#menu-columns .foot{border-top:1px solid var(--line);margin-top:6px;padding:10px 8px 6px}#menu-columns .link:disabled{color:var(--muted);text-decoration:none;cursor:default}
 /* with columns hidden, the rest share the room */
 table.fewer td{max-width:none}.fewer .caseNumber,.fewer .organSystem,.fewer .specimen{width:1%}.fewer td.specimen{min-width:130px}.fewer td.organSystem{min-width:150px}
-/* While a search or filter is on, a blue bar shows it. This and the row under it stay in view */
-#stick{display:flow-root;position:sticky;top:0;z-index:2;background:var(--bg)}
+/* The search and filters, the blue bar that shows while any are on, and the row under it stay in view. --tuck: how much of this scrolls away in a small window */
+#stick{display:flow-root;position:sticky;top:calc(-1*var(--tuck,0px));z-index:2;background:var(--bg);margin-top:-8px;padding-top:8px}
+main{overflow-anchor:none}main.held #results{min-height:calc(100vh - var(--stick,0px))}
 #status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--hl);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;margin-bottom:8px}#status b{margin-right:4px}
 #chips{display:contents}
 .chip{display:inline-flex;align-items:center;gap:6px;max-width:min(320px,100%);background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:2px 6px 2px 12px;font-size:14px;cursor:pointer}
@@ -163,8 +164,8 @@ dialog.case{width:min(1000px,calc(100vw - 24px));padding:36px 44px 0;font-size:2
 </header>
 <main>
   <div id="problem" role="alert" hidden></div>
-  <div id="tools"></div>
-  <div id="stick"><div id="status" hidden><b>Filtered</b><span id="chips"></span><button class="btn" id="clear">Clear all</button></div>
+  <div id="stick"><div id="tools"></div>
+  <div id="status" hidden><b>Filtered</b><span id="chips"></span><button class="btn" id="clear">Clear all</button></div>
   <div id="listBar"><span id="count" role="status"></span><span id="pickBtns" hidden><button class="btn" id="pickEdit">Edit</button><button class="btn danger" id="pickDelete">Delete</button></span><span id="tasks"><button class="btn" id="csvBtn">Save these as CSV</button><span id="columns"></span></span></div></div>
   <section id="results"></section>
 </main>
@@ -425,7 +426,7 @@ function fillMenu(f) {
 const nameOf = (k, v) => v === BLANK ? 'Blank' : v === FILLED ? 'Not blank' : values(k).find(o => norm(o) === v);
 function showFilters() {
   const q = $('#q').value.trim(), on = !!active();
-  const chip = (label, off) => h('button', {class:'chip', title:'Remove this filter', 'aria-label':'Remove filter ' + label, onclick:() => { off(); render(); $('#q').focus(); }}, h('span', {}, label), h('span', {'aria-hidden':'true'}, '×'));
+  const chip = (label, off) => h('button', {class:'chip', title:'Remove this filter', 'aria-label':'Remove filter ' + label, onclick:() => { off(); render(); toSearch(); }}, h('span', {}, label), h('span', {'aria-hidden':'true'}, '×'));
   $('#status').hidden = !on;
   $('#q').classList.toggle('on', !!q);
   $('#chips').replaceChildren(...(q ? [chip(`Search: ${q}`, () => { $('#q').value = ''; })] : []),
@@ -468,7 +469,9 @@ function render() {
     state.unsaved ? `${plural(state.unsaved, 'change')} not backed up` : state.lastBackup ? `Backed up ${day(state.lastBackup)}` : '';
   FILTERS.forEach(fillMenu);
   const key = JSON.stringify([$('#q').value.trim(), filters, needAll]);
-  if (key !== shownKey) { shownKey = key; pick.clear(); lastPick = null; } // a new search or filter unticks everything
+  const changed = key !== shownKey, at = changed ? scrollY : 0;
+  if (changed) { shownKey = key; pick.clear(); lastPick = null; } // a new search or filter unticks everything
+  if (at) $('main').classList.add('held'); // room to stay scrolled when few cases match, so an open filter menu doesn't move under the mouse
   $('#pickBtns').hidden = viewer || view !== 'table';
   if (none) return void $('#results').replaceChildren(h('div', {class:'empty'}, h('h2', {}, 'No cases yet'),
     h('p', {}, viewer ? 'This copy was made from an empty database.' : 'Add your first case, import from backup file or CSV, or load 30 made-up sample cases to see how the views work. You can remove them in one click. More details in Backup and sharing menu.'),
@@ -482,19 +485,29 @@ function render() {
   showFilters();
   $('#results').replaceChildren(!list.length ? h('div', {class:'empty'}, h('h2', {}, 'No matching cases'), h('p', {}, 'Try fewer words or clear a filter.')) : view === 'table' ? table(list) : browse(list));
   syncPick(); freezeTitles(true);
+  if (at) scrollTo(0, Math.min(at, listStart())); // a new search or filter shows its first case
 }
+let stickHeight = 0; // how much of the window the rows that stay in view take up
+const listStart = () => Math.floor($('#results').getBoundingClientRect().top + scrollY - stickHeight); // the furthest down the page can be with the first case in view
+const toSearch = () => $('#q').focus({preventScroll:true});
+// In a small window the search and filters scroll away, so go back up to them when one is chosen with the keyboard
+$('#tools').addEventListener('focusin', () => { if ($('#tools').getBoundingClientRect().top < 0) scrollTo(0, 0); });
 // Keeps the column titles in view. In a narrow window the table scrolls sideways, which switches off the browser's own way of doing it, so they are moved by hand.
 function freezeTitles(measure) {
   const box = $('.scroll'), head = box?.querySelector('thead');
   if (measure) {
-    document.documentElement.style.setProperty('--stick', $('#stick').offsetHeight + 'px');
+    const tools = $('#tools'), stays = tools.offsetHeight < 60 && innerHeight >= 500; // the filters fit on one line and leave enough room for cases
+    const tuck = stays ? 0 : tools.offsetTop + tools.offsetHeight + 11;
+    stickHeight = $('#stick').offsetHeight - tuck;
+    document.documentElement.style.setProperty('--tuck', tuck + 'px');
+    document.documentElement.style.setProperty('--stick', stickHeight + 'px');
     if (box) { box.classList.remove('fits'); box.classList.toggle('fits', box.scrollWidth <= box.clientWidth); }
   }
   if (!head) return;
-  const r = box.getBoundingClientRect(), by = box.classList.contains('fits') ? 0 : Math.max(0, Math.min($('#stick').offsetHeight - r.top - 1, r.height - head.offsetHeight - 2));
+  const r = box.getBoundingClientRect(), by = box.classList.contains('fits') ? 0 : Math.max(0, Math.min(stickHeight - r.top - 1, r.height - head.offsetHeight - 2));
   head.style.transform = by ? `translateY(${by}px)` : '';
 }
-addEventListener('scroll', () => freezeTitles(), {passive:true});
+addEventListener('scroll', () => { if (!scrollY) $('main').classList.remove('held'); freezeTitles(); }, {passive:true});
 addEventListener('resize', () => freezeTitles(true));
 new ResizeObserver(() => freezeTitles(true)).observe($('#stick'));
 function table(list) {
@@ -938,7 +951,7 @@ if (viewer) { $('nav [data-view=add]').remove(); $('#ownerBtns').remove(); }
 else { $('#dataBtn').onclick = dataDialog; $('#saveBtn').onclick = backup; $('#importBtn').onclick = () => importPicker(false).click(); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.view));
 $('#clear').onclick = clearAll;
-addEventListener('keydown', e => { if (e.key === '/' && !dlg.open && !e.target.matches('input,textarea,select')) { e.preventDefault(); $('#q').focus(); } });
+addEventListener('keydown', e => { if (e.key === '/' && !dlg.open && !e.target.matches('input,textarea,select')) { e.preventDefault(); toSearch(); } });
 addEventListener('beforeunload', e => { if (addForm?.dirty() || editing?.dirty()) e.preventDefault(); });
 boot().then(() => { render(); document.documentElement.dataset.ready = ''; });
 </script>
